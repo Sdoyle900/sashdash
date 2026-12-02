@@ -2283,7 +2283,7 @@ body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-o
 }
 .oc-req{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
 .oc-need{margin-top:6px;font-size:12.5px;color:#b45309;font-weight:600}.field-group.oc-ok .oc-need{display:none}
-.field-group.oc-bad textarea{border-color:#dc2626;box-shadow:0 0 0 3px #fee2e2}.field-group.oc-bad .oc-need{color:#b91c1c}.eh-chip{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer}.eh-chip.far{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}.s-sub+.eh-chip{margin-top:4px}.tt-pin.hand{outline:3px solid #fff;box-shadow:0 0 0 5px #7c3aed}.tt-pin.far{box-shadow:0 0 0 5px #dc2626}.eh-pop{display:flex;flex-direction:column;gap:6px;font-size:13px}.eh-list tr.eh-bad td{background:#fef2f2}.eh-list .btn-outline{font-size:12.5px;padding:4px 9px;display:inline-block;margin:2px 0;text-decoration:none}.eh-acts{text-align:right}#modal-root .modal:has(.eh-list){max-width:860px;width:min(860px,96vw)}.vn-reg{white-space:nowrap}.vn-chead{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.vn-chead .tag,.vn-kind{white-space:nowrap}.vn-chead .vn-kind{margin-left:auto}.vn-kmb{color:#334155;font-weight:700}.vn-drv{min-width:0}.vn-drv b{white-space:nowrap}.vn-ph{color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.vn-drv .vn-src{flex:0 0 auto;margin-left:auto}
+.field-group.oc-bad textarea{border-color:#dc2626;box-shadow:0 0 0 3px #fee2e2}.field-group.oc-bad .oc-need{color:#b91c1c}.ej-note{margin-top:6px;font-size:12.5px;color:#4338ca}.ej-note:empty{display:none}.eh-chip{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer}.eh-chip.far{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}.s-sub+.eh-chip{margin-top:4px}.tt-pin.hand{outline:3px solid #fff;box-shadow:0 0 0 5px #7c3aed}.tt-pin.far{box-shadow:0 0 0 5px #dc2626}.eh-pop{display:flex;flex-direction:column;gap:6px;font-size:13px}.eh-list tr.eh-bad td{background:#fef2f2}.eh-list .btn-outline{font-size:12.5px;padding:4px 9px;display:inline-block;margin:2px 0;text-decoration:none}.eh-acts{text-align:right}#modal-root .modal:has(.eh-list){max-width:860px;width:min(860px,96vw)}.vn-reg{white-space:nowrap}.vn-chead{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.vn-chead .tag,.vn-kind{white-space:nowrap}.vn-chead .vn-kind{margin-left:auto}.vn-kmb{color:#334155;font-weight:700}.vn-drv{min-width:0}.vn-drv b{white-space:nowrap}.vn-ph{color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.vn-drv .vn-src{flex:0 0 auto;margin-left:auto}
 .fy-gbtns .dept-btn{min-width:0}
 @media (min-width:721px) and (max-width:1300px){ .fy-gbtns .dept-btn{flex:1 1 0;padding-left:6px;padding-right:6px;gap:6px} .fy-gbtns .dept-btn .dc{padding:1px 6px} }
 @media (min-width:721px) and (max-width:1050px){ .fy-gbtns .dept-btn{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;text-align:center} .fy-gbtns .dept-btn .dc{font-size:11px;padding:0 6px;margin-top:1px} }.vn-kind{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}.vn-kind.van{background:#e0f2fe;color:#075985}.vn-kind.car{background:#fce7f3;color:#9d174d}.vn-kinds{display:flex;gap:6px;margin:0 0 10px}.rb-h{font-size:12.5px;font-weight:600;color:var(--slate);margin-left:8px}
@@ -2605,7 +2605,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-11-28-1215';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-02-1415';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -7094,7 +7094,8 @@ function editJob(id){ if(blockPreview()) return;
       <div class="field-group sf-wide"><label>Email address</label><input id="m-email" type="email" value="${esc(j.customer_email||'')}"></div></div>`:''}
     ${hasRoute&&deptOf(j)==='calls'?`<div class="slot-form">${availField(j)}</div>`:''}
     ${deptOf(j)==='calls'&&(siteOf(j)||{}).work_date?waFormHtml(j):''}
-    <div class="field-group"><label>${DEPT[deptOf(j)].one}</label><select id="m-site">${sites.filter(s=>s.serviceman_id===j.serviceman_id&&deptOf(s)===deptOf(j)).map(s=>`<option value="${s.id}" ${s.id===j.site_id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+    ${deptOf(j)==='sites'&&isOffice?`<div class="field-group"><label>Service man</label><select id="m-man" onchange="ejManPick(this.value)">${ejMen(j).map(t=>`<option value="${t.id}" ${t.id===j.serviceman_id?'selected':''}>${esc(t.full_name)}</option>`).join('')}</select></div>`:''}
+    <div class="field-group"><label>${DEPT[deptOf(j)].one}</label><select id="m-site">${ejSiteOpts(j.serviceman_id, deptOf(j), j.site_id)}</select><div class="ej-note s-sub" id="m-man-note"></div></div>
     <div class="field-group" style="margin-bottom:6px"><label>Replace the sheet <span class="optional">(optional — only if you uploaded the wrong one)</span></label></div>
     <label class="drop has-files" id="m-drop" for="m-file" data-empty="Drag the correct sheet here">
       <span class="drop-icon">🔄</span>
@@ -7113,6 +7114,8 @@ function editJob(id){ if(blockPreview()) return;
 async function saveJobEdit(){
   const j=jobs.find(x=>x.id===editingId) || (job&&job.id===editingId?job:null); if(!j) return closeModal();
   const row={title:$('m-title').value.trim()||j.title, ref_no:$('m-ref').value.trim()||null, site_id:$('m-site').value};
+  const newTid=$('m-man')?$('m-man').value:j.serviceman_id, manChange=newTid!==j.serviceman_id;   // 🔀 Update 132
+  if(!row.site_id) return toast(`${firstName(prof(newTid).full_name)} has no site yet — add one for him first, then move the job.`,6000);
   if(hasContact && $('m-ph')) Object.assign(row,{customer_phone:$('m-ph').value.trim()||null, customer_phone2:$('m-ph2').value.trim()||null, customer_email:$('m-email').value.trim()||null});
   if(hasRoute && $('m-eir')){ const r=readAvail(); if(r===false) return; Object.assign(row,r); }
   const waRow=waReadForm(); if(waRow) Object.assign(row,waRow);
@@ -7120,6 +7123,7 @@ async function saveJobEdit(){
   if(hasWa && j.wa_mobile && deptOf(j)==='calls'){ const nm=waMobileOf({...j, ...row}); if(nm!==j.wa_mobile){ waReset=true; Object.assign(row,{wa_status:null, wa_mobile:null, wa_go:null, wa_for:null, wa_time:null, wa_unread:false}); if(hasSms) row.wa_via=null; } }
   const btn=$('m-save'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving…';
   try{
+    if(pendingFiles.length && manChange){ btn.disabled=false; btn.textContent='Save'; return toast('Move the job to the other man first, then replace the sheet — one change at a time.',7000); }
     if(pendingFiles.length){
       if(!confirm('Replace the sheet? The old sheet and any marks the service man made on it will be deleted.')){ btn.disabled=false; btn.textContent='Save'; return; }
       const bytes=await buildUploadPdf(pendingFiles);
@@ -7132,6 +7136,19 @@ async function saveJobEdit(){
       if(error){ await sb.storage.from(BUCKET).remove([newPath]); throw error; }
       if(old.length) await sb.storage.from(BUCKET).remove(old);      // old files gone from the server
       await sb.from('comments').insert({job_id:j.id, author_id:me.id, body:'📄 The office replaced the order sheet with a corrected one.'});
+    } else if(manChange){
+      // 🔀 another service man: his files go to the new man's folder so he can open them (as 📅 Reschedule does)
+      const oldPre=filePrefix(deptOf(j),j.serviceman_id)+'/', newPre=filePrefix(deptOf(j),newTid)+'/';
+      const mv=async p=>{ if(!p||!p.startsWith(oldPre)) return p; const np=newPre+p.slice(oldPre.length); const r=await sb.storage.from(BUCKET).move(p,np); if(r.error) throw r.error; return np; };
+      Object.assign(row,{serviceman_id:newTid, pdf_path:await mv(j.pdf_path), marked_path:await mv(j.marked_path), tech_unread:true, last_activity_at:new Date().toISOString()});
+      const { data:ph }=await sb.from('comments').select('id,photo_path').eq('job_id',j.id).not('photo_path','is',null);
+      const moved=[]; for(const c of (ph||[])) moved.push({id:c.id, path:await mv(c.photo_path)});
+      const { error }=await sb.from('jobs').update(row).eq('id',j.id);
+      if(error) throw error;
+      for(const c of moved) await sb.from('comments').update({photo_path:c.path}).eq('id',c.id);
+      const from=sites.find(s=>s.id===j.site_id), to=sites.find(s=>s.id===row.site_id);
+      await sb.from('comments').insert({job_id:j.id, author_id:me.id, body:`🔀 Moved from ${prof(j.serviceman_id).full_name}${from?' ('+from.name+')':''} to ${prof(newTid).full_name}${to?' ('+to.name+')':''}`});
+      currentTechId=newTid; currentSiteId=row.site_id;
     } else {
       const { error }=await sb.from('jobs').update(row).eq('id',j.id);
       if(error) throw error;
@@ -7140,7 +7157,7 @@ async function saveJobEdit(){
     if(waReset) setTimeout(()=>toast('📲 New mobile number — WhatsApp set back to "Not sent yet". Press 📲 Send to message the new number.',7000),900);
     closeModal();
     if(job && job.id===j.id){ const swapped=!!row.pdf_path; Object.assign(job,row); delete job.markup; updateJobHeader(); if(swapped){ dirty=false; openJob(j.id); } }
-    await loadData(); rerenderCurrent(); toast(row.pdf_path?'Sheet replaced — old file removed':'Saved');
+    await loadData(); rerenderCurrent(); toast(manChange?`🔀 Moved to ${firstName(prof(newTid).full_name)} · ${(sites.find(s=>s.id===row.site_id)||{}).name||''} ✓`:row.pdf_path?'Sheet replaced — old file removed':'Saved');
   }catch(e){ btn.disabled=false; btn.textContent='Save'; toast('Error: '+(e.message||e),6000); }
 }
 
@@ -13325,6 +13342,15 @@ async function eirHandList(){ openModal(`<div class="eh-list"><h2>📍 Hand-plac
    ${rows.map(x=>{ const bad=x.km!=null&&x.km*1000>EIR_FAR; return `<tr class="${bad?'eh-bad':''}"><td style="white-space:nowrap"><b>${esc(x.e)}</b><div class="s-sub">${x.a?`${esc(x.a.town)} area`:''}</div></td><td>${esc(who(x.e).slice(0,2).join(', ')||'—')}</td><td style="white-space:nowrap">${x.km==null?'—':bad?`⚠️ <b>${x.km} km</b>`:`${x.km} km ✓`}</td>
      <td class="eh-acts"><a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}" target="_blank" rel="noopener">📍 Show</a> <button class="btn-outline" onclick="window._ehBack=1;eirResetAsk('${esc(x.e)}')">↩ Back to the Eircode</button></td></tr>`; }).join('')}</tbody></table>`:'<div class="empty">No pins have been dragged by hand.</div>'}
    <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Close</button></div></div>`); }
+
+// ════════ Update 132 — ✎ Edit job (Sites): move it to another service man and one of his sites ════════
+function ejMen(j){ const t=techs('sites'); return t.some(x=>x.id===j.serviceman_id)?t:[prof(j.serviceman_id),...t].filter(Boolean); }
+function ejSiteOpts(tid, d, cur){ const L=sites.filter(s=>s.serviceman_id===tid&&deptOf(s)===d);
+  return L.length?L.map(s=>`<option value="${s.id}" ${s.id===cur?'selected':''}>${esc(s.name)}</option>`).join(''):'<option value="">— no sites yet —</option>'; }
+function ejManPick(tid){ const j=jobs.find(x=>x.id===editingId)||job; if(!j) return;
+  $('m-site').innerHTML=ejSiteOpts(tid, deptOf(j), tid===j.serviceman_id?j.site_id:null);
+  const L=sites.filter(s=>s.serviceman_id===tid&&deptOf(s)===deptOf(j)), n=$('m-man-note');
+  n.innerHTML = tid===j.serviceman_id ? '' : L.length ? `🔀 The job, its sheet, mark-ups, chat and photos move to <b>${esc(firstName(prof(tid).full_name))}</b> — pick which of his sites.` : `⚠️ <b>${esc(firstName(prof(tid).full_name))}</b> has no site yet — add one for him first.`; }
 </script>
 </body>
 </html>
