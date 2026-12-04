@@ -2154,6 +2154,32 @@ button.pl-chip{cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}butt
  .u121job>.u92tag,.u121job>.u108dtag{margin-left:0}
  .ib-form .row2{grid-template-columns:1fr}
 }
+/* 🗓 Update 135 — Fitting diary page: a small month calendar in the corner + jobs / teams free on the day tabs */
+.u135corner{display:flex;align-items:flex-start;gap:18px}
+.u135mini{border:1px solid #e2d6b8;background:#fffdf6;border-radius:8px;padding:6px 8px;width:232px;box-sizing:border-box}
+.u135mini .h{display:flex;align-items:center;justify-content:space-between;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#7c2d12;margin-bottom:3px}
+.u135mini .h button{border:0;background:none;color:#9a3412;font-weight:900;cursor:pointer;font-size:15px;padding:0 6px;font-family:inherit}
+.u135mini .h button:hover{color:#ea580c}
+.u135mini .h .tday{font-size:10.5px;font-weight:800;border:1px solid #e2d6b8;border-radius:6px;padding:0 6px;color:#7c6a3e;font-family:inherit}
+.u135mini .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.u135mini .g i{font-style:normal;font-size:9px;font-weight:800;color:#9a8a5e}
+.u135mini .g button,.u135mini .g span{position:relative;border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:700;color:#1f2937;padding:3px 0 4px;border-radius:5px;cursor:pointer;line-height:1.2}
+.u135mini .g span{cursor:default;color:#d6ccb2}
+.u135mini .g button:hover{background:#f8f1de}
+.u135mini .g button.out{color:#c9bc9b}
+.u135mini .g button.has:after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:2px;background:#9a3412}
+.u135mini .g button.full:after{background:#dc2626;width:14px;margin-left:-7px}
+.u135mini .g button.sel{background:#1f2937;color:#fff}
+.u135mini .g button.sel.has:after{background:#fb923c}
+.u135mini .g button.today{outline:1.5px solid #ea580c;outline-offset:-1px}
+.u135mini .k{display:flex;gap:10px;justify-content:center;font-size:9.5px;color:#9a8a5e;margin-top:3px}
+.u135mini .k b{display:inline-block;width:4px;height:4px;border-radius:2px;background:#9a3412;vertical-align:middle;margin-right:3px}
+.u135mini .k b.r{width:12px;background:#dc2626}
+.u121tabs button .u135n{display:inline-block;margin-left:5px;min-width:16px;border-radius:8px;background:#9a3412;color:#fff;font-size:10px;font-weight:900;padding:0 4px;font-style:normal;line-height:16px;text-align:center}
+.u121tabs button.on .u135n{background:#ea580c}
+.u121tabs button .u135f{display:block;font-size:9.5px;color:#16a34a;font-weight:800;font-style:normal}
+.u121tabs button.on .u135f{color:#86efac}
+@media (max-width:760px){ .u135corner{flex-direction:column-reverse;align-items:flex-end;gap:8px} .u135mini{width:100%} }
 /* 🚐 Update 120 — Vans (office + office admin) */
 body:not(.vn-on) #view-vans{display:none!important}
 body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-on #view-fit{display:none!important}
@@ -2522,6 +2548,7 @@ body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-o
    QUALITY CHECK (✅ QC) ........................ qc*   (qcStart, qcRender, qcEd* = the office's checklist editor)
    LATER PRODUCTION UPDATES .................... u83* … u113*  (numbered by the update that added them)
    FITTING DIARY PAGE · SCANNED IN ............. u121*  (u121DayHtml, u121JobHtml, u121IbList, u121IbMain, u121Up, u121Split, u121Settings)
+   FITTING DIARY PAGE MONTH CALENDAR ........... u135*  (u135Mini, u135Day — used by u121DayHtml)
 
    HOW TO CHANGE THINGS (from the tidy-up on):
    • Change a function where it is. Don't add "const _x=F; F=function(){…}" wrappers any more.
@@ -2605,7 +2632,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-03-1200';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-04-1000';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -12937,7 +12964,7 @@ function u121SawHtml(oid){ const g=u121Saw(oid), can=u121Can();
 
 // ── 📅 the Day view: a diary page — the date in the corner, a row for each team ──
 function u121DayHtml(){ const v=fitDay, d=parseYmd(v), mon=mondayOf(d), T=fxTeamsShown(), can=u121Can(), td=v===todayYmd();
-  const tabs=[0,1,2,3,4,5].map(i=>{ const x=ymd(addDays(mon,i)), xd=parseYmd(x); return `<button class="${x===v?'on':''} ${x===todayYmd()?'today':''}" onclick="fitDay='${x}';fitRender()">${xd.toLocaleDateString('en-IE',{weekday:'short'})}<em>${xd.getDate()} ${xd.toLocaleDateString('en-IE',{month:'short'})}${x===todayYmd()?' · today':''}</em></button>`; }).join('');
+  const tabs=[0,1,2,3,4,5].map(i=>{ const x=ymd(addDays(mon,i)), xd=parseYmd(x), I=u135Day(x); return `<button class="${x===v?'on':''} ${x===todayYmd()?'today':''}" onclick="fitDay='${x}';u135CalM=null;fitRender()" title="${I.jobs} job${I.jobs===1?'':'s'} · ${I.free} team${I.free===1?'':'s'} free">${xd.toLocaleDateString('en-IE',{weekday:'short'})}<i class="u135n">${I.jobs}</i><em>${xd.getDate()} ${xd.toLocaleDateString('en-IE',{month:'short'})}${x===todayYmd()?' · today':''}</em><i class="u135f">${I.free} free</i></button>`; }).join('');   // Update 135: jobs + teams free
   let nJobs=0, nOut=0;
   const rows=T.map(t=>{ const bs=fitOnDay(t.n,v).sort((a,b)=>(a.time==='pm')-(b.time==='pm')).filter(b=>oaFind(b.oid)); nJobs+=bs.length; if(bs.length) nOut++;
     const van=t.n?fyVanTxt(t.n):'', men=(t.men||[]).filter(Boolean);
@@ -12947,7 +12974,7 @@ function u121DayHtml(){ const v=fitDay, d=parseYmd(v), mon=mondayOf(d), T=fxTeam
     return `<div class="u121row fx-cell" data-team="${t.n}" data-day="${v}">${team}<div class="u121jobs">${jobs}</div></div>`; }).join('')||'<div class="u121free">No teams shown — pick “All teams” or tick the teams in the Week view.</div>';
   const note=(fitData.daynotes&&fitData.daynotes[v])||'';
   return `<div class="u121pg"><div class="u121fold"></div><div class="u121hd"><div><div class="u121brand">Sean Doyle Windows · Fitting diary</div><div class="u121wk">Week ${u121WeekNo(d)} · ${d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</div><div class="u121tabs">${tabs}</div></div>
-    <div class="u121date"><div><div class="wd">${d.toLocaleDateString('en-IE',{weekday:'long'})}</div><div class="my">${d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</div>${td?'<span class="td">TODAY</span>':''}</div><div class="num">${d.getDate()}</div></div></div>
+    <div class="u135corner">${u135Mini(v)}<div class="u121date"><div><div class="wd">${d.toLocaleDateString('en-IE',{weekday:'long'})}</div><div class="my">${d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</div>${td?'<span class="td">TODAY</span>':''}</div><div class="num">${d.getDate()}</div></div></div></div>
    <div class="u121cols"><div>Team</div><div class="u121jc"><span>Time</span><span>Customer</span><span>Order sheet</span><span>Sheet no. › job no.</span><span>Status</span></div></div>
    ${rows}
    <div class="u121notes"><h4>📝 Notes for the day</h4>${can?`<textarea id="u121note" rows="3" placeholder="Anything for the day — yard, vans, materials…" onchange="u121NoteSet('${v}',this.value)">${esc(note)}</textarea>`:`<div style="font-family:'Comic Sans MS',cursive;color:#1e3a8a;white-space:pre-wrap">${esc(note)||'—'}</div>`}</div>
@@ -13440,6 +13467,26 @@ function dmFinPins(L, fin, pin){ return fin.map(x=>{ const st=dmSt(x.j), nm=(x.j
   return x.p; }); }
 function dmLegend(all){ const c=k=>all.filter(x=>dmSt(x.j)===k).length;
   return `<div class="dm-legend">${['done','rebook','not_home','todo','cancelled'].filter(k=>k!=='cancelled'||c(k)).map(k=>`<span><i style="background:${DM_COL[k]}"></i>${DM_LBL[k]} <b>${c(k)}</b></span>`).join('')}</div>`; }
+
+// ════════ Update 135 — 🗓 Fitting diary page: a small month calendar in the corner (beside the date) + jobs / teams free on the Mon–Sat tabs ════════
+let u135CalM=null;   // 'YYYY-MM-01' shown in the small calendar while ‹ › are used; null = the month of the day being looked at
+function u135Day(v){ const T=fxTeamsShown().filter(t=>t.n!==0); let jobs=0, busy=0;
+  T.forEach(t=>{ const n=fitOnDay(t.n,v).filter(b=>oaFind(b.oid)).length; jobs+=n; if(n) busy++; });
+  const nt=fitOnDay(0,v).filter(b=>oaFind(b.oid)).length;   // ❓ No team yet bookings count as jobs too
+  return {jobs:jobs+nt, busy, teams:T.length, free:T.length-busy}; }
+function u135Shift(n){ const d=parseYmd(u135CalM||ymd(new Date(parseYmd(fitDay).getFullYear(),parseYmd(fitDay).getMonth(),1))); u135CalM=ymd(new Date(d.getFullYear(),d.getMonth()+n,1)); fitRender(); }
+function u135Go(v){ fitDay=v; u135CalM=null; fitRender(); }
+function u135Mini(sel){ if(u135Mini.last!==sel){ u135CalM=null; u135Mini.last=sel; }   // a new day picked anywhere → its own month
+  const sd=parseYmd(sel), first=parseYmd(u135CalM||ymd(new Date(sd.getFullYear(),sd.getMonth(),1))), start=mondayOf(first), today=todayYmd();
+  let g=['M','T','W','T','F','S','S'].map(x=>`<i>${x}</i>`).join('');
+  for(let i=0;i<42;i++){ const d=addDays(start,i), v=ymd(d), inM=d.getMonth()===first.getMonth(), sun=d.getDay()===0;
+    if(i>=35&&!inM&&d.getDay()===1) break;
+    if(sun){ g+=`<span>${d.getDate()}</span>`; continue; }
+    const I=u135Day(v), tip=d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})+` — ${I.jobs} job${I.jobs===1?'':'s'}, ${I.free} of ${I.teams} team${I.teams===1?'':'s'} free`;
+    g+=`<button class="${inM?'':'out'} ${I.jobs?'has':''} ${I.jobs&&I.teams&&I.free===0?'full':''} ${v===sel?'sel':''} ${v===today?'today':''}" title="${tip}" onclick="u135Go('${v}')">${d.getDate()}</button>`; }
+  const other=first.getMonth()!==sd.getMonth()||first.getFullYear()!==sd.getFullYear();
+  return `<div class="u135mini"><div class="h"><button onclick="u135Shift(-1)" title="Previous month">‹</button><span>${first.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</span>${other?`<button class="tday" onclick="u135CalM=null;fitRender()" title="Back to the month of the day shown">↩</button>`:''}<button onclick="u135Shift(1)" title="Next month">›</button></div><div class="g">${g}</div>
+    <div class="k"><span><b></b>jobs booked</span><span><b class="r"></b>every team booked</span></div></div>`; }
 </script>
 </body>
 </html>
