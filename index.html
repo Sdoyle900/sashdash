@@ -2377,6 +2377,34 @@ body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-o
 .btn-wa.sms{background:#2563eb}.btn-wa.sms:hover{background:#1d4ed8}
 .wa-sms-off{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:14px;padding:14px 18px;margin:0 0 14px;color:#7f1d1d}
 .wa-sms-off b{font-size:15px}.wa-sms-off p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#991b1b}
+
+@media (min-width:721px){#view-oa .oa-stages.u136s{grid-template-columns:repeat(4,minmax(0,1fr))}#view-oa .oa-stages.u136s.u96s{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Update 136 — Office Administration: pages, fitting day + team, view-only diary, print days coming */
+.u136pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 14px}
+.u136pg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 16px;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.u136pg button span{font-weight:800;font-size:15px;color:#0f172a;display:flex;align-items:center;gap:8px}
+.u136pg button span i{font-style:normal;font-size:12px;background:#e2e8f0;color:#334155;border-radius:999px;padding:1px 8px}
+.u136pg button small{color:#64748b;font-size:12px}
+.u136pg button.on{background:#6d28d9;border-color:#6d28d9}.u136pg button.on span,.u136pg button.on small{color:#fff}.u136pg button.on span i{background:rgba(255,255,255,.25);color:#fff}
+.oa-table tr.u136day td{background:#f5f3ff;color:#4c1d95;font-weight:800;font-size:12.5px;letter-spacing:.3px;padding:7px 12px;border-top:1px solid #ddd6fe;cursor:default}
+.u136d{font-weight:800;color:#0f172a}.u136d.td{background:#16a34a;color:#fff;border-radius:6px;padding:1px 6px}
+.u136tm{font-size:11px;font-weight:800;color:#6d28d9;background:#ede9fe;border-radius:5px;padding:1px 5px}
+.u136nb{color:#94a3b8;font-style:italic;font-size:12.5px}
+.u136t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap}.u136t i{width:10px;height:10px;border-radius:3px;display:inline-block}.u136t .sub{font-weight:500}
+button.u136pr{padding:0 16px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:10px;font-weight:800;cursor:pointer;white-space:nowrap;font:inherit;font-weight:800}
+.u136dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5f3ff;border:1px dashed #c4b5fd;color:#4c1d95;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}.u136dbar button.u136pr{padding:8px 14px}
+.u136m{max-width:560px}.u136f{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}.u136f input{padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.u136o{display:flex;gap:6px}.u136o button{padding:6px 12px;border:1.5px solid #e2e8f0;border-radius:8px;background:#fff;font-weight:700;cursor:pointer}.u136o button.on{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.u136hd{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;padding:12px 16px;margin:2px 0 12px;border:1.5px solid}
+.u136hd>div{display:flex;flex-direction:column;gap:2px;min-width:0}.u136hd small{font-size:10.5px;font-weight:800;letter-spacing:.8px;opacity:.75}.u136hd b{font-size:19px}.u136hd span{font-size:13px}
+.u136hd .tms{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:700}.u136hd .tms i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.u136hd.bk{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.u136hd.dn{background:#f0fdfa;border-color:#99f6e4;color:#115e59}.u136hd.wt{background:#f5f3ff;border-color:#c4b5fd;color:#4c1d95}
+.u136hd button{white-space:nowrap}.u136st{font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.u136sum{font-size:13px;color:#475569;margin:4px 0 8px}
+.u136pv{max-height:52vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.u136pd{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}.u136pd span{display:flex;flex-wrap:wrap;gap:4px 12px}
+.u136pd em{font-style:normal;color:#334155;display:flex;align-items:center;gap:5px}.u136pd em i{width:9px;height:9px;border-radius:2px;display:inline-block}.u136pd em.no{color:#94a3b8;font-style:italic}
+.u136pv h2{font-size:15px;margin:14px 0 6px;color:#0f172a}.u136pv table{width:100%;border-collapse:collapse;font-size:12.5px}.u136pv td,.u136pv th{border:1px solid #cbd5e1;padding:5px 6px;text-align:left;vertical-align:top}.u136pv th{background:#f1f5f9}
 </style>
 </head>
 <body>
@@ -2632,7 +2660,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-04-1000';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-04-1420';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -9287,28 +9315,29 @@ function oaBtn(){
 // ── The OA main page ──
 function oaRender(){   // 6 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(){
-  const el=$('view-oa'); if(!el || !oaOn) return; oaLoad(); oaDiaryLoad();
+  const el=$('view-oa'); if(!el || !oaOn) return; oaLoad(); oaDiaryLoad(); try{ fitLoad(); }catch(e){}
   oaView='orders';   // Update 73: Office Administration has no diary — fitting dates come from the fitting manager
+  if(oaPg==='diary'){ el.innerHTML=`${oaDemoBar()}${u136Tabs()}${u136DiaryHtml()}`; return; }   // Update 136: 📖 the fitting diary, view only
   const inType=oaOrders.filter(o=>oaType==='all'||o.type===oaType);
   const cnt=k=>oaOrders.filter(o=>k==='all'||o.type===k).length;
   const q=oaQ.trim().toLowerCase(), qd=q.replace(/\s+/g,'');
-  const list=inType.filter(o=>!oaStage || (oaStage==='due' ? oaStageOf(o)==='ready'&&oaBal(o)>0 : oaStageOf(o)===oaStage))
+  const list=inType.filter(o=>!oaStage || (oaStage==='due' ? u136Stage(o)==='ready'&&oaBal(o)>0 : u136Stage(o)===oaStage))
     .filter(o=>!q || [o.name,o.siteName,o.siteAddr,o.phone,o.contact,o.eir,o.siteEir,o.rep,o.block,o.unitNo,oaUnit(o),...(o.pages||[])].join(' ').toLowerCase().includes(q) || [o.phone,o.contact,o.eir,o.siteEir].join(' ').toLowerCase().replace(/\s+/g,'').includes(qd))
-    .sort((a,b)=>new Date(oaStageAt(a))-new Date(oaStageAt(b)));
-  const sc=k=>inType.filter(o=>oaStageOf(o)===k).length, due=inType.filter(o=>oaStageOf(o)==='ready'&&oaBal(o)>0).length;
+    .filter(o=>(oaPg==='done')===u136Done(o)).sort(u136Sort);   // Update 136: 📅 Upcoming / ✅ Completed, in fitting-day order
+  const sc=k=>inType.filter(o=>u136Stage(o)===k).length, due=inType.filter(o=>u136Stage(o)==='ready'&&oaBal(o)>0).length;
   const typeBtn=(k,lab)=>`<button class="oa-type t-${k} ${oaType===k?'on':''}" onclick="oaType='${k}';oaStage='';oaRender()">${lab}<span class="n">${cnt(k)}</span></button>`;
   const stg=(k,ic,lab,n,cls)=>`<button class="oa-stage ${oaStage===k?'on':''} ${n&&cls?cls:''}" onclick="oaStage=oaStage==='${k}'?'':'${k}';oaRender()"><b>${n}</b><span>${ic} ${lab}</span></button>`;
   el.innerHTML=`
     ${oaDemoBar()}
+    ${u136Tabs(inType)}
     <div class="oa-types">${typeBtn('all','📋 All')}${typeBtn('private','👤 Private clients')}${typeBtn('builder','🔨 Builders')}${typeBtn('site','🏢 Sites')}</div>
-    <div class="oa-stages">
+    <div class="oa-stages u136s">
       ${stg('received','📥','New orders',sc('received'),'')}
       ${stg('account','👤','Account made',sc('account'),'')}
-      ${stg('factory','🏭','In manufacturing',sc('factory'),'')}
       ${stg('ready','🚚','Ready for fitting',sc('ready'),'warn')}
       ${stg('due','💶','Balance due (ready)',due,'due')}
     </div>
-    <div class="oa-tools"><input id="oa-q" placeholder="Search name, phone, Eircode, page no., site, rep…" value="${esc(oaQ)}" oninput="oaQ=this.value;oaRenderList()"><button class="btn-primary" onclick="oaNew()">＋ Log new order</button></div>
+    <div class="oa-tools"><input id="oa-q" placeholder="Search name, phone, Eircode, page no., site, rep…" value="${esc(oaQ)}" oninput="oaQ=this.value;oaRenderList()"><button class="u136pr" onclick="u136Print()">🖨 Print days coming</button><button class="btn-primary" onclick="oaNew()">＋ Log new order</button></div>
     <div id="oa-list"></div>`;
   oaRenderList(list);
 };
@@ -9324,12 +9353,15 @@ function oaRenderList(list){
   if(!list){ const pos=$('oa-q')?$('oa-q').selectionStart:null; oaRender(); const i=$('oa-q'); if(i){ i.focus(); if(pos!=null) i.setSelectionRange(pos,pos); } return; }
   const box=$('oa-list'); if(!box) return;
   if(!list.length){ box.innerHTML=`<div class="oa-empty">No orders here${oaQ?' matching "'+esc(oaQ)+'"':''}.</div>`; return; }
-  box.innerHTML=`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Stage</th><th class="hm">Order</th><th>Balance</th></tr></thead><tbody>${list.map(o=>{
-    const s=oaStageOf(o), sd=OA_STAGES.find(x=>x[0]===s), days=oaDays(oaStageAt(o)), t=OA_TYPES[o.type], pl=oaPlace(o.type==='builder'?o.siteEir:o.eir);
+  box.innerHTML=`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Fitting day</th><th class="hm">Team fitting</th><th>Stage</th><th class="hm">Order</th><th>Balance</th></tr></thead><tbody>${list.map((o,i)=>{
+    const s=u136Stage(o), sd=OA_STAGES.find(x=>x[0]===s), days=oaDays(oaStageAt(o)), t=OA_TYPES[o.type], pl=oaPlace(o.type==='builder'?o.siteEir:o.eir);
     const sub=o.type==='site' ? `${esc(o.name)} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}` : o.type==='builder' ? `Site: ${esc(o.siteAddr||'')}${o.siteEir?' · '+esc(o.siteEir):''}` : `${esc(o.phone||'')} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}`;
-    return `<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b><div class="sub">${t.icon} ${sub}</div></span></td>
+    const F=u136Fit(o), key=oaPg==='done'?(F.last||''):(F.next||''), pk=i?(x=>oaPg==='done'?(x.last||''):(x.next||''))(u136Fit(list[i-1])):null;
+    const head=key!==pk?`<tr class="u136day"><td colspan="8">${key?u136DayLab(key):'🕓 Not booked in yet — the fitting manager hasn\'t picked a day'}</td></tr>`:'';
+    return `${head}<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b><div class="sub">${t.icon} ${sub}</div></span></td>
       <td class="hm">Pg ${esc((o.pages||[]).filter(Boolean).join(' · ')||'—')}</td><td class="hm">${esc(o.rep||'—')}</td>
-      <td><span class="oa-pill s-${s} ${oaLate(o)?'late':''}" title="${oaLate(o)?'More than '+OA_LATE+' days at this stage':''}">${sd[1]} ${sd[2]}</span><div class="sub">${s==='paid'?'closed '+oaDate(oaStageAt(o)):days+' day'+(days===1?'':'s')}</div></td>
+      <td>${u136DayCell(o,F)}</td><td class="hm">${u136TeamCell(F)}</td>
+      <td><span class="oa-pill s-${s} ${oaLate(o)?'late':''}" title="${oaLate(o)?'More than '+OA_LATE+' days at this stage':''}">${s==='factory'?'🕓 Waiting to allocate':sd[1]+' '+sd[2]}</span><div class="sub">${s==='paid'?'closed '+oaDate(oaStageAt(o)):days+' day'+(days===1?'':'s')}</div></td>
       <td class="hm">${oaEur(o.total)}</td><td style="font-weight:700;color:${oaBal(o)>0?(s==='ready'?'#dc2626':'var(--navy)'):'#15803d'}">${oaBal(o)>0?oaEur(oaBal(o)):'✓ Paid'}</td></tr>`; }).join('')}</tbody></table>`;
 }
 
@@ -9408,13 +9440,13 @@ function oaSaveNew(){   // 2 parts, folded in the tidy-up (Stage 2) — each par
   const need=T==='site'?[['oa-name','contractor name'],['oa-sname','site name']]:[['oa-name',T==='builder'?'builder name':'name']];
   for(const [id,lab] of need){ if(!v(id)){ $(id).classList.add('need'); $(id).focus(); toast('Enter the '+lab); return; } }
   const pages=oaPages.map(p=>p.trim()).filter(Boolean); if(!pages.length){ toast('Enter at least one order book page number'); const i=document.querySelector('#oa-pages input'); if(i) i.focus(); return; }
-  const o={id:'oa'+Date.now().toString(36), type:T, name:v('oa-name'), phone:v('oa-phone'), eir:v('oa-eir').toUpperCase(), coords:v('oa-coords'), rep:v('oa-rep'), pages, total:+v('oa-total').replace(/[^\d.]/g,'')||0, payments:[], notes:[], stamps:{received:{at:now,by:v('oa-rep')||oaWho()}}};
+  const o={id:'oa'+Date.now().toString(36), type:T, name:v('oa-name'), phone:v('oa-phone'), eir:v('oa-eir').toUpperCase(), coords:v('oa-coords'), rep:v('oa-rep'), pages, total:+v('oa-total').replace(/[^\d.]/g,'')||0, payments:[], notes:[], stamps:{received:{at:now,by:v('oa-rep')||oaWho()}, account:{at:now,by:oaWho()}, factory:{at:now,by:oaWho()}}};   // Update 136: goes straight to the fitting manager
   if(T==='builder') Object.assign(o,{siteAddr:v('oa-saddr'), siteEir:v('oa-seir').toUpperCase(), siteCoords:v('oa-scoords')});
   if(T==='site') Object.assign(o,{siteName:v('oa-sname'), contact:v('oa-contact'), unitType:v('oa-utype'), block:v('oa-block'), unitNo:v('oa-unit')});
   const dep=+v('oa-dep').replace(/[^\d.]/g,'')||0; if(dep>0) o.payments.push({amt:dep,method:'Deposit',at:now,by:oaWho()});
   if(v('oa-note')) o.notes.push({at:now,by:oaWho(),text:v('oa-note')});
   if(oaScans._new){ o.scan={name:oaScans._new.files.length===1?oaScans._new.files[0].name:oaScans._new.files.length+' files'}; oaScans[o.id]=oaScans._new; delete oaScans._new; }
-  oaOrders.unshift(o); oaSave(); closeModal(); oaRender(); oaOpenOrder(o.id); toast('Order logged — 📥 Order received stamped');   // opens the new order straight away
+  oaOrders.unshift(o); oaSave(); closeModal(); oaRender(); oaOpenOrder(o.id); toast('Order logged — sent to the fitting manager');   // opens the new order straight away
 };
   const part1=function(){ try{ if(oaFormType==='private'){ const v=id=>($(id)?$(id).value.trim():''), M=u110Match(v('oa-name'),v('oa-phone'),v('oa-eir'));
       if(M.length&&!(u110Ok&&M.every(o=>u110Ok.includes(o.id)))){ u110Check(); const w=$('u110w'); if(w){ w.scrollIntoView({block:'center',behavior:'smooth'}); w.classList.add('u110shake'); setTimeout(()=>w.classList.remove('u110shake'),600); } toast('This customer already has an open order — add to it, or say it\'s a separate order'); return; } } }catch(e){ console.warn(e); }
@@ -9438,9 +9470,7 @@ function oaOpenOrder(id){   // 9 parts, folded in the tidy-up (Stage 2) — each
     return `<div class="oa-stamp"><b>${ic} ${lab}</b>not yet</div>`; }).join('');
   openModal(`<h2 style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${t.icon} ${esc(oaTitle(o))} <span class="oa-pill t-${o.type}">${t.label.replace(/s$/,'')}</span></h2>
     <div style="font-size:13px;color:var(--slate);margin:-6px 0 12px">Pg ${esc(o.pages.join(' · '))} · from ${esc(o.rep||'—')} · logged ${oaDate(o.stamps.received.at)}</div>
-    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--slate)">Job stamps</div>
-    <div class="oa-stamps">${stamps}</div>
-    ${si>0&&s!=='paid'?`<div style="margin:-8px 0 12px;text-align:right"><button class="btn-outline" style="padding:5px 10px;font-size:12px" onclick="oaUnstamp('${o.id}')">↩ Undo last stamp</button></div>`:''}
+    ${u136Head(o)}
     <div class="oa-kv">${det}${kv('Order book pages','Pg '+esc(o.pages.join(' · ')))}${kv('Order scan', oaScanKv(o))}</div>
     <div class="oa-links" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${coords?`<a class="btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}">📍 Map</a>`:''}${o.phone||o.contact?`<a class="btn-outline" href="tel:${esc((o.phone||o.contact).replace(/\s+/g,''))}">📞 Ring</a>`:''}</div>
     ${typeof fitOaBox==='function'?fitOaBox(o.id):''}
@@ -9466,7 +9496,7 @@ function oaOpenOrder(id){   // 9 parts, folded in the tidy-up (Stage 2) — each
     : `<div class="fx-money"><button class="btn-primary" style="background:#15803d;width:100%" onclick="fxMoneySet('${id}',true)">✔ Money collected</button><div class="oa-hint">Turns 💶 Money green on this job in the Fitting diary. Fitting never sees amounts.</div></div>`); };
   // OA order: Fitting box gets the cancel button / progress; order-type boxes; 🖨 Print order
   const part2=function(id){ part1.apply(this,arguments); const o=oaFind(id); if(!o) return; const m=document.querySelector('#modal-root .modal'); if(!m) return;
-  const st=m.querySelector('.oa-stamps'); if(st&&!m.querySelector('.fy-ot')) st.insertAdjacentHTML('afterend',`<div class="fy-otwrap"><span>Order</span>${fyOtBoxes(id,true)}</div>`);
+  const st=m.querySelector('.u136hd'); if(st&&!m.querySelector('.fy-ot')) st.insertAdjacentHTML('afterend',`<div class="fy-otwrap"><span>Order</span>${fyOtBoxes(id,true)}</div>`);
   const fb=[...m.querySelectorAll('.oa-box')].find(x=>/Fitting/.test((x.querySelector('h4')||{}).textContent||''));
   if(fb){ const b=fitBk(id), c=o.cancel;
     if(c&&(c.status==='open'||c.doneAt&&oaDays(c.doneAt)<14)) fb.insertAdjacentHTML('beforeend',`<div class="fy-cst ${c.status!=='open'?'done':''}"><b>🔴 Cancelled by customer — sent to the fitting manager</b><div>“${esc(c.why)}” · ${esc(c.newdTxt||'')} · by ${esc(c.by)} · ${oaDT(c.at)}</div><div class="fy-steps"><span class="on">✔ Sent</span><span class="${c.seenAt?'on':''}">${c.seenAt?'✔ Seen by fitting manager '+oaDT(c.seenAt):'⏳ Not seen yet'}</span><span class="${c.status!=='open'?'on':''}">${c.status!=='open'?esc(c.doneText||''):'⏳ New date not booked yet'}</span></div></div>`);
@@ -12907,7 +12937,7 @@ async function vnPhSend(){ const b=$('vnp-send'); if(!b||b.classList.contains('o
 function u121Mfg(){ return !!(fitData&&fitData.cfg&&fitData.cfg.mfg); }
 function u121Cfg(){ if(!fitData.cfg||typeof fitData.cfg!=='object') fitData.cfg={mfg:false}; return fitData.cfg; }
 function u121Admin(){ return !!(realMe&&realMe.role==='admin'&&!previewing&&!prodAs); }
-function u121Can(){ if(previewing) return false; if(typeof u98Ro==='function'&&u98Ro()) return false; return ['admin','prod_fit','prod_oa'].includes((realMe&&realMe.role)||''); }
+function u121Can(){ if(previewing||oaOn) return false; if(typeof u98Ro==='function'&&u98Ro()) return false; return ['admin','prod_fit','prod_oa'].includes((realMe&&realMe.role)||''); }
 let u121Focus=null;
 function u121WeekNo(d){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-n+3); const f=new Date(Date.UTC(t.getUTCFullYear(),0,4)); return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7); }
 
@@ -12946,7 +12976,7 @@ function u121PtSet(oid,k,on){ if(!u121Can()){ toast('The fitting manager sets th
 function u121PtBoxes(oid,big){ const s=u121Pt(oid);
   if(!u121Can()) return s.length?`<div class="fy-ot ro u121pt ${big?'big':''}">${s.map(k=>`<span class="on">✓ ${esc(u121PtName(k))}</span>`).join('')}</div>`:'<span class="u121none">—</span>';
   return `<div class="fy-ot u121pt ${big?'big':''}" onclick="event.stopPropagation()">${U121_PT.map(([k,l])=>`<label class="${s.includes(k)?'on':''}"><input type="checkbox" ${s.includes(k)?'checked':''} onchange="u121PtSet('${oid}','${k}',this.checked);this.parentNode.classList.toggle('on',this.checked)">${l}</label>`).join('')}</div>`; }
-function u121Ticks(oid){ const ot=fyOtBoxes(oid);
+function u121Ticks(oid){ const ot=oaOn?(S=>S.length?`<div class="fy-ot ro" title="Set by the fitting manager">${S.map(k=>`<span class="on">✓ ${fyOtName(k)}</span>`).join('')}</div>`:'')(fyOt(oid)):fyOtBoxes(oid);   // Update 136: view only in Office Administration
   return `<div class="u121ot"><span>ORDER</span>${ot||'<span class="u121none">—</span>'}</div><div class="u121ot"><span>PRODUCT</span>${u121PtBoxes(oid)}</div>`; }
 
 // ── 🪚 Gone to saw + the date (typed in, or today when the button is tapped) ──
@@ -13474,8 +13504,64 @@ function u135Day(v){ const T=fxTeamsShown().filter(t=>t.n!==0); let jobs=0, busy
   T.forEach(t=>{ const n=fitOnDay(t.n,v).filter(b=>oaFind(b.oid)).length; jobs+=n; if(n) busy++; });
   const nt=fitOnDay(0,v).filter(b=>oaFind(b.oid)).length;   // ❓ No team yet bookings count as jobs too
   return {jobs:jobs+nt, busy, teams:T.length, free:T.length-busy}; }
-function u135Shift(n){ const d=parseYmd(u135CalM||ymd(new Date(parseYmd(fitDay).getFullYear(),parseYmd(fitDay).getMonth(),1))); u135CalM=ymd(new Date(d.getFullYear(),d.getMonth()+n,1)); fitRender(); }
-function u135Go(v){ fitDay=v; u135CalM=null; fitRender(); }
+function u135Shift(n){ const d=parseYmd(u135CalM||ymd(new Date(parseYmd(fitDay).getFullYear(),parseYmd(fitDay).getMonth(),1))); u135CalM=ymd(new Date(d.getFullYear(),d.getMonth()+n,1)); (oaOn?oaRender:fitRender)(); }
+// ════════ Update 136 — 🧾 Office Administration: fitting day + team on every order, 📅 Upcoming / ✅ Completed,
+//          📖 the fitting diary (view only) and 🖨 Print days coming ════════
+let oaPg='up', u136N=5, u136From='';
+function u136Fit(o){ const B=((fitData&&fitData.bookings)||[]).filter(b=>b.oid===o.id);   // every booked day of this order, its teams and time
+  const days=[...new Set(B.flatMap(b=>fxDates(b)))].sort(), t=todayYmd();
+  return {B, days, teams:[...new Set(B.map(b=>b.team))].sort((a,b)=>a-b), next:days.find(d=>d>=t)||null, last:days.length?days[days.length-1]:null, time:(B.find(b=>!b.second)||B[0]||{}).time}; }
+function u136Stage(o){ const s=oaStageOf(o); return s==='factory'&&u136Fit(o).days.length?'ready':s; }   // booked on the fitting diary = 🚚 Ready for fitting
+function u136Head(o){ const S=o.stamps||{}, F=u136Fit(o), id=o.id; let st=''; try{ st=fitStatus(o); }catch(e){}
+  if(!F.days.length) return `<div class="u136hd wt"><div><small>FITTING DATE</small><b>🕓 Waiting to allocate</b><span>${S.factory?`Sent to the fitting manager ${oaDate(S.factory.at)} by ${esc(S.factory.by)} — no date picked yet`:'Logged before orders went straight to the fitting manager — not with him yet'}</span></div>${S.factory?'':`<button class="btn-primary" onclick="u96Both('${id}')">Send to fitting manager</button>`}</div>`;   // the button only ever shows on an order logged before Update 136
+  const v=F.next||F.last, done=!F.next, X=FIT_ST[st], tm=F.time==='pm'?'PM':F.time==='any'?'Any time':'AM';
+  const tms=F.teams.map(n=>{ if(+n===0) return '❓ No team yet'; const t=fitTeam(n)||{}; return `<i style="background:${t.col||'#64748b'}"></i>Team ${n}${t.leader?' · ⭐ '+esc(t.leader):''}`; }).join('&nbsp;&nbsp;');
+  return `<div class="u136hd ${done?'dn':'bk'}"><div><small>${done?'FITTED ON':'FITTING DATE'}</small><b>📅 ${parseYmd(v).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})} · ${tm}</b>
+    <span class="tms">${F.days.length>1?`${F.days.length} days · ${u136Short(F.days[0])} – ${u136Short(F.last)}&nbsp;&nbsp;·&nbsp;&nbsp;`:''}${tms}</span></div>${done&&X?`<span class="u136st" style="background:${X[2]};color:${X[3]}">${X[0]} ${X[1]}</span>`:v===todayYmd()?'<span class="u136st" style="background:#16a34a;color:#fff">TODAY</span>':''}</div>`; }
+function u136Done(o){ const F=u136Fit(o); if(F.next) return false; let st=''; try{ st=fitStatus(o); }catch(e){} return !!F.last||st==='fitted'||st==='sd'; }
+function u136Sort(a,b){ const A=u136Fit(a), B=u136Fit(b);
+  if(oaPg==='done') return (B.last||'').localeCompare(A.last||'');
+  if(!A.next!==!B.next) return A.next?-1:1;
+  if(A.next) return A.next.localeCompare(B.next)||((A.time==='pm')-(B.time==='pm'));
+  return new Date(oaStageAt(b))-new Date(oaStageAt(a)); }
+function u136DayLab(v){ const t=parseYmd(todayYmd()), d=parseYmd(v), lab=d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'});
+  return v===todayYmd()?'Today · '+lab:v===ymd(addDays(t,1))?'Tomorrow · '+lab:v===ymd(addDays(t,-1))?'Yesterday · '+lab:lab; }
+function u136Short(v){ return parseYmd(v).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'}); }
+function u136DayCell(o,F){ if(!F.days.length) return '<span class="u136nb">Not booked yet</span>';
+  const v=oaPg==='done'?F.last:(F.next||F.last), tm=F.time==='pm'?'PM':F.time==='any'?'Any time':'AM';
+  let st=''; try{ st=fitStatus(o); }catch(e){} const S=FIT_ST[st];
+  return `<b class="u136d ${v===todayYmd()?'td':''}">${u136Short(v)}</b> <span class="u136tm">${tm}</span>
+    <div class="sub">${F.days.length>1?`${F.days.length} days · ${u136Short(F.days[0])} – ${u136Short(F.last)}`:'1 day'}${oaPg==='done'&&S?` · <span style="color:${S[3]};font-weight:700">${S[0]} ${S[1]}</span>`:''}</div>`; }
+function u136TeamCell(F){ if(!F.teams.length) return '<span class="u136nb">—</span>';
+  return F.teams.map(n=>{ if(+n===0) return '<div class="u136t"><i style="background:#d97706"></i>❓ No team yet</div>'; const t=fitTeam(n)||{};
+    return `<div class="u136t"><i style="background:${t.col||'#64748b'}"></i>Team ${n}${t.leader?`<span class="sub"> · ⭐ ${esc(t.leader)}</span>`:''}</div>`; }).join(''); }
+function u136Tabs(inType){ const L=inType||oaOrders, up=L.filter(o=>!u136Done(o)).length, dn=L.length-up;
+  const b=(k,lab,n,sub)=>`<button class="${oaPg===k?'on':''}" onclick="oaPg='${k}';oaStage='';oaRender()"><span>${lab}${n!=null?`<i>${n}</i>`:''}</span><small>${sub}</small></button>`;
+  return `<div class="u136pg">${b('up','📅 Upcoming',inType?up:null,'fitting from today on · not booked yet')}${b('done','✅ Completed',inType?dn:null,'fitting day has passed · newest first')}${b('diary','📖 Fitting diary',null,'see the fitting manager\'s diary')}</div>`; }
+function u136DiaryHtml(){ fitLoad(); if(parseYmd(fitDay).getDay()===0) fitDay=ymd(addDays(parseYmd(fitDay),1));
+  const h=u121DayHtml().replace(/fxFromDiary\('([^']+)'\)/g,"oaOpenOrder('$1')").replace(/>Open job ›</g,'>Open order ›<').replace(/fitRender\(\)/g,'oaRender()');
+  return `<div class="u136dbar"><span>👁 <b>View only</b> — the fitting manager books and moves jobs. Tap <b>Open order ›</b> for the customer's order.</span><button class="u136pr" onclick="u136Print()">🖨 Print days coming</button></div>${h}`; }
+
+// 🖨 the days coming, one section per day — team, time, customer, where, phone, pages, rep, balance
+function u136Days(from,n){ const out=[]; let d=parseYmd(from); while(out.length<n){ if(d.getDay()!==0) out.push(ymd(d)); d=addDays(d,1); } return out; }
+function u136DayRows(v){ return ((fitData&&fitData.bookings)||[]).filter(b=>fxDates(b).includes(v)&&oaFind(b.oid))
+    .sort((a,b)=>(a.team||99)-(b.team||99)||((a.time==='pm')-(b.time==='pm'))); }
+function u136Print(){ fitLoad(); if(!u136From) u136From=todayYmd();
+  const D=u136Days(u136From,u136N), nj=D.reduce((a,v)=>a+u136DayRows(v).length,0);
+  const opt=k=>`<button class="${u136N===k?'on':''}" onclick="u136N=${k};u136Print()">${k} days</button>`;
+  openModal(`<div class="modal u136m"><h3>🖨 Print the days coming</h3>
+    <div class="u136f"><label>From <input type="date" value="${u136From}" onchange="u136From=this.value||todayYmd();u136Print()"></label><div class="u136o">${[3,5,10].map(opt).join('')}</div></div>
+    <div class="u136sum">${u136Short(D[0])} → ${u136Short(D[D.length-1])} · <b>${nj} fitting${nj===1?'':'s'}</b> · Sundays left out</div>
+    <div class="u136pv">${D.map(v=>{ const R=u136DayRows(v); return `<div class="u136pd"><b>${esc(u136DayLab(v))}</b><span>${R.length?R.map(b=>{ const o=oaFind(b.oid), t=b.team?fitTeam(b.team)||{}:null; return `<em><i style="background:${t?t.col||'#64748b':'#d97706'}"></i>${b.team?'Team '+b.team:'No team'} · ${esc(oaTitle(o))}</em>`; }).join(''):'<em class="no">nothing booked</em>'}</span></div>`; }).join('')}</div>
+    <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" onclick="u136PrintGo()">🖨 Print</button></div></div>`); }
+function u136PrintBody(D){ return D.map(v=>{ const R=u136DayRows(v);
+  return `<h2>${esc(u136DayLab(v))}<span style="font-weight:400;color:#64748b;font-size:12px"> · ${R.length} fitting${R.length===1?'':'s'}</span></h2>${R.length?`<table><tr><th style="width:118px">Team</th><th style="width:38px">Time</th><th>Customer</th><th>Where</th><th>Phone</th><th>Pages</th><th style="width:60px">Rep</th><th style="width:78px">Balance</th></tr>${R.map(b=>{ const o=oaFind(b.oid), t=b.team?fitTeam(b.team)||{}:null, ds=fxDates(b), eir=o.type==='builder'?o.siteEir:o.eir, pl=oaPlace(eir), bal=oaBal(o);
+      return `<tr><td>${t?`<b style="border-left:5px solid ${t.col||'#64748b'};padding-left:5px">Team ${b.team}</b>${t.leader?`<br><small>⭐ ${esc(t.leader)}</small>`:''}`:'❓ No team yet'}</td><td><b>${b.time==='pm'?'PM':b.time==='any'?'Any':'AM'}</b></td>
+        <td><b>${esc(oaTitle(o))}</b>${ds.length>1?`<br><small>Day ${ds.indexOf(v)+1} of ${ds.length}</small>`:''}${b.second?'<br><small>🔗 helping</small>':''}</td><td>${esc(pl||oaWhere(o)||'')}${eir?'<br><small>'+esc(eir)+'</small>':''}</td>
+        <td>${esc(o.phone||o.contact||'')}</td><td>${esc((o.pages||[]).filter(Boolean).join(', '))}</td><td>${esc(o.rep||'')}</td><td style="font-weight:700;color:${bal>0?'#b91c1c':'#15803d'}">${bal>0?oaEur(bal):'✓ Paid'}</td></tr>`; }).join('')}</table>`:'<div style="color:#64748b;font-size:12.5px;padding:2px 0 6px">No fittings booked.</div>'}`; }).join(''); }
+function u136PrintGo(){ const D=u136Days(u136From||todayYmd(),u136N); closeModal();
+  fyPrint('prod','📅 Fitting — the days coming',`${u136Short(D[0])} → ${u136Short(D[D.length-1])}`,`<style>@page{size:A4 landscape;margin:10mm}body{margin:10mm}h2{page-break-after:avoid}table{page-break-inside:auto}tr{page-break-inside:avoid}</style>${u136PrintBody(D)}`); }
+function u135Go(v){ fitDay=v; u135CalM=null; (oaOn?oaRender:fitRender)(); }
 function u135Mini(sel){ if(u135Mini.last!==sel){ u135CalM=null; u135Mini.last=sel; }   // a new day picked anywhere → its own month
   const sd=parseYmd(sel), first=parseYmd(u135CalM||ymd(new Date(sd.getFullYear(),sd.getMonth(),1))), start=mondayOf(first), today=todayYmd();
   let g=['M','T','W','T','F','S','S'].map(x=>`<i>${x}</i>`).join('');
