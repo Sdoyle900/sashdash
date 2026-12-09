@@ -2405,6 +2405,7 @@ button.u136pr{padding:0 16px;border:1.5px solid #c4b5fd;background:#f5f3ff;color
 .u136pd{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}.u136pd span{display:flex;flex-wrap:wrap;gap:4px 12px}
 .u136pd em{font-style:normal;color:#334155;display:flex;align-items:center;gap:5px}.u136pd em i{width:9px;height:9px;border-radius:2px;display:inline-block}.u136pd em.no{color:#94a3b8;font-style:italic}
 .u136pv h2{font-size:15px;margin:14px 0 6px;color:#0f172a}.u136pv table{width:100%;border-collapse:collapse;font-size:12.5px}.u136pv td,.u136pv th{border:1px solid #cbd5e1;padding:5px 6px;text-align:left;vertical-align:top}.u136pv th{background:#f1f5f9}
+.slot-jref{display:inline-block;margin:4px auto 0;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2611,7 +2612,7 @@ let origBytes = null, pdfDoc = null, pageViews = [];
 let strokes = [], dirty = false, marking = false, tool = 'line', colour = '#e11d48';
 let zoomLevel = 1, renderToken = 0, reloadTimer = null, realtime = null;
 
-const CONTACT_COLS = ',customer_phone,customer_phone2,customer_email'; let hasContact=true;
+const CONTACT_COLS = ',customer_phone,customer_phone2,customer_email'; let hasContact=true, hasJref=true;   // 📌 job_ref: Update 137
 const JOB_COLS = 'id,department,outcome,site_id,serviceman_id,title,ref_no,notes,pdf_path,pdf_bytes,marked_path,marked_bytes,completed,completed_at,admin_unread,tech_unread,last_activity_at,created_at';
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -2660,7 +2661,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-04-1420';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-08-1830';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -2935,8 +2936,9 @@ async function loadData(){
   const [pr, si, jo] = await Promise.all([
     sb.from('profiles').select('*').order('sort_order').order('full_name'),
     sb.from('sites').select('*').order('created_at'),
-    sb.from('jobs').select(JOB_COLS+(hasContact?CONTACT_COLS:'')+(hasRoute?ROUTE_COLS:'')+(hasHist?',hist_skip':'')+(hasWa?WA_COLS:'')+(hasWa&&hasSms?',wa_via':'')+(hasSig?',sig_path,sig_name,sig_at,sig_note':'')+(hasCrew?',est_minutes,crew':'')+(hasFollow?',followed_by':'')+(hasMat?MAT_COLS:'')+(hasWait?',wait_since,cancel_at':'')+(hasDoneBy?',done_by':'')+',comments(kind,author_id,photo_path,body,created_at)').order('created_at',{ascending:false})
+    sb.from('jobs').select(JOB_COLS+(hasContact?CONTACT_COLS:'')+(hasRoute?ROUTE_COLS:'')+(hasHist?',hist_skip':'')+(hasWa?WA_COLS:'')+(hasWa&&hasSms?',wa_via':'')+(hasJref?',job_ref':'')+(hasSig?',sig_path,sig_name,sig_at,sig_note':'')+(hasCrew?',est_minutes,crew':'')+(hasFollow?',followed_by':'')+(hasMat?MAT_COLS:'')+(hasWait?',wait_since,cancel_at':'')+(hasDoneBy?',done_by':'')+',comments(kind,author_id,photo_path,body,created_at)').order('created_at',{ascending:false})
   ]);
+  if(jo.error && hasJref && /job_ref/i.test(jo.error.message)){ hasJref=false; return loadData(); }   // database not updated yet (update-137)
   if(jo.error && hasSms && /wa_via/i.test(jo.error.message)){ hasSms=false; return loadData(); }   // database not updated yet (update-112)
   if(jo.error && hasWa && /wa_/i.test(jo.error.message)){ hasWa=false; return loadData(); }   // database not updated yet (update-21)
   if(jo.error && hasContact && /customer_/i.test(jo.error.message)){ hasContact=false; return loadData(); }
@@ -3873,7 +3875,7 @@ async function renderSearch(){
   const hits=new Map();   // job id -> what matched
   for(const j of list){
     const st=sites.find(x=>x.id===j.site_id)||{}, t=prof(j.serviceman_id);
-    const fields=[['Job',j.title],['Docket',j.ref_no],[st.work_date?'Day':D.one[0].toUpperCase()+D.one.slice(1), st.work_date?dayLong(st.work_date)+' '+st.work_date.split('-').reverse().join('/'):st.name],
+    const fields=[['Job',j.title],['Docket',j.ref_no],['Reference',j.job_ref],[st.work_date?'Day':D.one[0].toUpperCase()+D.one.slice(1), st.work_date?dayLong(st.work_date)+' '+st.work_date.split('-').reverse().join('/'):st.name],
       ['Address',[st.address,st.eircode].filter(Boolean).join(' ')],['Contact',siteContacts(st).map(c=>[c.name,c.position,c.phone].join(' ')).join(' ')],['Man',t.full_name+' '+(t.phone||'')],
       ['Phone',[j.customer_phone,j.customer_phone2].filter(Boolean).join(' ')],['Email',j.customer_email]];
     const hay=norm(fields.map(f=>f[1]).join(' '));
@@ -4668,7 +4670,7 @@ function slotCard(j,n){
   const h=`<div class="slot ${j.completed?'done':''} ${u?'unread':''} oc-${jobOutcome(j)||'none'} ${manLocked(j)?'locked':''}" data-job="${j.id}" onclick="openJob('${j.id}')">
     <div class="slot-top"><span class="slot-no">JOB ${n}</span>${u?'<span class="tag new">New</span>':''}${outcomeTag(j)}${crewBadge(j)}</div>
     <div class="slot-pdf">📄${(manNotes(j).notes||manNotes(j).photos)?'<span class="pdf-dot" title="Has notes">💬</span>':''}</div>
-    <div class="slot-title">${extra?esc(extra):'Work sheet'}</div>${j.ref_no?`<div class="slot-ref">Job no. ${esc(j.ref_no)}</div>`:''}${coverTag(j)?`<div class="slot-cov">${coverTag(j)}</div>`:''}${j.customer_phone||j.customer_phone2||j.eircode||j.avail?`<div class="slot-cc">${contactChips(j,true)}${eirChip(j)}${slotTown(j)}${isOffice?availChip(j):''}</div>`:''}${j.est_minutes?`<div class="slot-cc">${estChip(j)}</div>`:''}
+    <div class="slot-title">${extra?esc(extra):'Work sheet'}</div>${j.job_ref?`<div class="slot-jref" title="Job reference">📌 ${esc(j.job_ref)}</div>`:''}${j.ref_no?`<div class="slot-ref">Job no. ${esc(j.ref_no)}</div>`:''}${coverTag(j)?`<div class="slot-cov">${coverTag(j)}</div>`:''}${j.customer_phone||j.customer_phone2||j.eircode||j.avail?`<div class="slot-cc">${contactChips(j,true)}${eirChip(j)}${slotTown(j)}${isOffice?availChip(j):''}</div>`:''}${j.est_minutes?`<div class="slot-cc">${estChip(j)}</div>`:''}
     ${j.sig_at?`<div class="slot-cc">${sigChip(j)}</div>`:''}${histBadge(j)}${notesBadge(j)}${waBadges(j,n)}
     ${isOffice?`<div class="slot-actions"><button class="ja-btn" onclick="event.stopPropagation();printJob('${j.id}')" title="Print job, mark-ups &amp; conversation">🖨</button><button class="ja-btn" onclick="event.stopPropagation();openReschedule('${j.id}')" title="Reschedule to another day">📅</button>${hasShares?`<button class="ja-btn" onclick="event.stopPropagation();openShareModal({kind:'job',jobId:'${j.id}'})" title="Share with another service man">🤝</button>`:''}<button class="ja-btn" onclick="event.stopPropagation();editJob('${j.id}')" title="Rename / replace PDF">✎</button><button class="ja-btn red" onclick="event.stopPropagation();deleteJob('${j.id}')" title="Delete">🗑</button></div>`:''}
   </div>`;
@@ -4740,6 +4742,7 @@ function openSlotModal(fl){ if(blockPreview()||stopGuard(currentTechId)) return;
     <div class="slot-form">
       <div class="field-group"><label>Job number</label><input id="m-ref" placeholder="e.g. 4521" autocomplete="off"></div>
       <div class="field-group"><label>Customer name</label><input id="m-cust" placeholder="e.g. Mary Kelly" autocomplete="off"></div>
+      ${hasJref?`<div class="field-group sf-wide"><label>📌 Job reference <span class="optional">(optional — e.g. the site or house, for builders with several jobs)</span></label><input id="m-jref" placeholder="e.g. Willow Park – House 12" autocomplete="off" maxlength="60"></div>`:''}
       <div class="field-group"><label>Phone number</label><input id="m-ph" type="tel" placeholder="e.g. 087 123 4567" autocomplete="off"></div>
       <div class="field-group"><label>Second phone <span class="optional">(if any)</span></label><input id="m-ph2" type="tel" placeholder="optional" autocomplete="off"></div>
       <div class="field-group sf-wide"><label>Email address <span class="optional">(if any)</span></label><input id="m-email" type="email" placeholder="e.g. mary@gmail.com" autocomplete="off"></div>
@@ -4826,6 +4829,7 @@ async function slotUpload(n, imp){ if(blockPreview()) return;
     var newId=await doUpload({files:pendingFiles, title:`Job ${n}${cust?' – '+cust:''}`, ref, note, contact, route});
     if(dupLink.length && newId){ const st=sites.find(x=>x.id===currentSiteId)||{}; await linkBookedAgain(dupLink, newId, `Job ${n} on ${st.work_date?dayLabel(st.work_date):''}`); dupLink=[]; }
     if(waRow && newId) await sb.from('jobs').update(waRow).eq('id',newId);
+    const jref=jrefRead(); if(jref && newId) await sb.from('jobs').update({job_ref:jref}).eq('id',newId);   // 📌 Update 137
     pendingFiles=[]; closeModal(); toast(`Job ${n} sent to ${firstName(prof(currentTechId).full_name)} ✓`);
   }catch(e){ btn.disabled=false; btn.textContent='⬆ Try again'; return toast('Upload failed: '+(e.message||e),6000); }
   await loadData(); renderPortal();
@@ -6036,7 +6040,7 @@ function jaItems(){
 }
 function jaShown(all){ const q=norm(jaQ);
   return all.filter(x=>jaKindOk(x) && jaMatOk(x) && jaManOk(x) && (!jaCounty || (eirPlace(x.eircode)||{}).county===jaCounty) && jaCrewOk(x)
-    && (!q || norm([x.title,x.phone,x.eircode,eirPlaceText(x.eircode,true),x.note,(officeNotes[x.id]||{}).body,x.man?prof(x.man).full_name:''].join(' ')).includes(q))); }
+    && (!q || norm([x.title,(x.nc||x.j||{}).job_ref,x.phone,x.eircode,eirPlaceText(x.eircode,true),x.note,(officeNotes[x.id]||{}).body,x.man?prof(x.man).full_name:''].join(' ')).includes(q))); }
 const jaDays=iso=>{ const a=new Date(iso), b=new Date(); a.setHours(12,0,0,0); b.setHours(12,0,0,0); return Math.max(0,Math.round((b-a)/864e5)); };
 const jaWait=iso=>{ const d=jaDays(iso); return d===0?'today':d===1?'since yesterday':`${d} days`; };
 function jaPill(k){ const K=JA_KIND[k]; return `<span class="ja-pill k-${k}" style="--c:${K.c};--bg:${K.bg}">${k==='rebook'?'<span class="ico-blue"><svg class="ico-rb" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg></span>':K.ico} ${K.short}</span>`; }
@@ -6120,7 +6124,7 @@ function jaFiltersHtml(all,cnt,counties){
   const chip=(k,l,n,c)=>`<button class="ja-chip ${k==='all'?(jaKinds.size?'':'on'):(jaKinds.has(k)?'on':'')}" style="--c:${c}" onclick="jaToggleKind('${k}')" title="${k==='all'?'Show every type':'Click to switch on / off'}">${k!=='all'&&jaKinds.has(k)?'✓ ':''}${l} <b>${n}</b></button>`;
   return `<div class="ja-filters">${chip('all','All',all.length,'#0f172a')}${cnt('cancelled')?chip('cancelled','🔴 Cancelled',cnt('cancelled'),JA_KIND.cancelled.c):''}${chip('not_home','🚪 Not home',cnt('not_home'),JA_KIND.not_home.c)}${chip('rebook','<span class="ico-blue"><svg class="ico-rb" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></svg></span> Unfinished',cnt('rebook'),JA_KIND.rebook.c)}${chip('booked','📅 Booked in',cnt('booked'),JA_KIND.booked.c)}${chip('new','🆕 New calls',cnt('new'),JA_KIND.new.c)}
     ${jaCrewChips(all)}${matChips(all)}${jaManBox(all)}<select class="ja-county" onchange="jaCounty=this.value;jaSel.clear();renderAlloc()"><option value="">All counties</option>${counties.map(c=>`<option ${c===jaCounty?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    ${jaSortBtn()}<input class="ja-q" placeholder="🔍 Name, phone, town, Eircode…" value="${esc(jaQ)}" oninput="jaQ=this.value;clearTimeout(window.jaQT);window.jaQT=setTimeout(()=>{ jaRefreshList(); jaPins(jaShown(jaItems())); },200)"></div>`; }
+    ${jaSortBtn()}<input class="ja-q" placeholder="🔍 Name, reference, phone, town, Eircode…" value="${esc(jaQ)}" oninput="jaQ=this.value;clearTimeout(window.jaQT);window.jaQT=setTimeout(()=>{ jaRefreshList(); jaPins(jaShown(jaItems())); },200)"></div>`; }
 function jaSelBar(){ if(!jaSel.size) return ''; return `<div class="ja-sel"><b>${jaSel.size} selected${jaOnlySel?' <span class="ja-sel-note">— list shows these only, every pin stays on the map</span>':''}</b><button class="btn-outline" onclick="jaOnlySel=!jaOnlySel;$('ja-selbar').innerHTML=jaSelBar();jaRefreshList()">${jaOnlySel?'👁 Show all jobs':'☑ Show selected only'}</button><button class="btn-outline" onclick="jaSel.clear();jaOnlySel=false;renderAlloc()">Clear</button><button class="btn-primary" onclick="jaAllocate([...jaSel])">🗓 Allocate ${jaSel.size} job${jaSel.size===1?'':'s'} →</button></div>`; }
 // ⇅ click Waiting: longest wait first, click again: shortest first (booked-in jobs count as not waiting — soonest booking next)
 let jaSort=null;
@@ -6135,7 +6139,7 @@ function jaListHtml(shown){
   ${shown.map(x=>{ const K=JA_KIND[x.kind], t=x.man?prof(x.man):null, pl=eirPlace(x.eircode), d=jaDays(x.since);
     return `<tr class="ja-row ${jaSel.has(x.id)?'sel':''}" style="--c:${K.c};--bg:${K.bg}" data-id="${x.id}" onmouseenter="jaHover('${x.id}',1)" onmouseleave="jaHover('${x.id}',0)">
       <td class="ja-ck"><input type="checkbox" ${jaSel.has(x.id)?'checked':''} onclick="jaToggle('${x.id}')"></td>
-      <td><div class="ja-name">${esc(x.name)}</div><div class="ja-sub2">${jaPill(x.kind)} <span class="s-sub">${esc(x.phone||'no phone')}</span>${jaManTag(x)}${x.kind==='cancelled'?'<span class="ja-prio" title="Cancelled by the customer — the planner puts it in first">⭐ Priority</span>':''}</div>${(()=>{ const p=plOn()&&planItems.find(q=>q.id===x.id); return p?`<span class="ja-plan" title="In a proposed day — open the man's 🧩 Proposed tab">🧩 Proposed · ${esc(dayLabel(p.day))} · ${esc(firstName(prof(p.tid).full_name))}</span>`:''; })()}${(()=>{ const o=jaLater(x); if(!o) return '';
+      <td><div class="ja-name">${esc(x.name)}</div>${(x.nc||x.j||{}).job_ref?`<div class="slot-jref" title="Job reference">📌 ${esc((x.nc||x.j).job_ref)}</div>`:''}<div class="ja-sub2">${jaPill(x.kind)} <span class="s-sub">${esc(x.phone||'no phone')}</span>${jaManTag(x)}${x.kind==='cancelled'?'<span class="ja-prio" title="Cancelled by the customer — the planner puts it in first">⭐ Priority</span>':''}</div>${(()=>{ const p=plOn()&&planItems.find(q=>q.id===x.id); return p?`<span class="ja-plan" title="In a proposed day — open the man's 🧩 Proposed tab">🧩 Proposed · ${esc(dayLabel(p.day))} · ${esc(firstName(prof(p.tid).full_name))}</span>`:''; })()}${(()=>{ const o=jaLater(x); if(!o) return '';
         return `<div class="ja-again">📅 Booked again: <b>${esc(dayLabel(jobDay(o)))}</b> · ${esc(firstName(prof(o.serviceman_id).full_name))} (${esc((o.title||'').split(' – ')[0])}${custName(o)&&custName(o)!==x.name?' – '+esc(custName(o)):''})${isOffice&&!previewing?`<button class="btn-outline" onclick="jaLink('${x.id}','${o.id}')" title="Same phone and Eircode — take this one off the list (it stays in the history)">✓ Same job — take off list</button>`:''}</div>`; })()}</td>
       <td>${pl?`<b class="ja-town">${esc(pl.town)}${pl.exact?'':' area'}</b><div class="s-sub">Co. ${esc(pl.county)} · ${esc(normEir(x.eircode))}</div>${eirHandChip(x.eircode)}`:'<span class="s-sub">⚠ No Eircode</span>'}</td>
       <td class="ja-size">${(x.j||x.nc).est_minutes?`<b>⏱ ${esc(estLabel((x.j||x.nc).est_minutes))}</b>`:'<span class="s-sub">⏱ not set</span>'}<div>${crewMini(x.j||x.nc)}</div></td>
@@ -6258,7 +6262,7 @@ async function jaDoAllocate2(){
           const u=await sb.storage.from(BUCKET).upload(dest, f.data, {contentType:'application/pdf'}); if(u.error) throw u.error; }
         const row={id:newId, site_id:target.id, serviceman_id:tid, department:'calls', title:`Job ${n}${c.title?' – '+c.title:''}`, ref_no:c.ref_no||c.customer_phone||null, notes:c.notes||null,
           pdf_path:c.pdf_path?dest:null, pdf_bytes:c.pdf_bytes||0, customer_phone:c.customer_phone||null, customer_phone2:c.customer_phone2||null, customer_email:c.customer_email||null, eircode:c.eircode||null, avail:c.avail||null,
-          est_minutes:c.est_minutes||null, crew:c.crew||null, hist_skip:Array.isArray(c.hist_skip)?c.hist_skip:[], tech_unread:true, admin_unread:false, completed:false, last_activity_at:now, ...matCopy(c), ...(hasWait?{wait_since:c.created_at||now}:{})};
+          est_minutes:c.est_minutes||null, crew:c.crew||null, ...(c.job_ref?{job_ref:c.job_ref}:{}), hist_skip:Array.isArray(c.hist_skip)?c.hist_skip:[], tech_unread:true, admin_unread:false, completed:false, last_activity_at:now, ...matCopy(c), ...(hasWait?{wait_since:c.created_at||now}:{})};
         const ins=await sb.from('jobs').insert(row); if(ins.error) throw ins.error;
         await sb.from('new_calls').delete().eq('id',c.id); if(c.pdf_path) await sb.storage.from(BUCKET).remove([c.pdf_path]);
         if(hasONotes && officeNotes[c.id]){ await sb.from('office_notes').update({item_id:newId}).eq('item_id',c.id); officeNotes[newId]={...officeNotes[c.id], item_id:newId}; delete officeNotes[c.id]; }
@@ -6289,6 +6293,7 @@ function jaAddCalls(editId){ if(blockPreview()) return; dupLink=[];
     <div class="slot-form">
       <div class="field-group"><label>Job number</label><input id="m-ref" placeholder="e.g. 4521" autocomplete="off" value="${esc(c.ref_no||'')}"></div>
       <div class="field-group"><label>Customer name</label><input id="m-cust" placeholder="e.g. Mary Kelly" autocomplete="off" value="${esc(c.title||'')}"></div>
+      ${hasJref?`<div class="field-group sf-wide"><label>📌 Job reference <span class="optional">(optional — e.g. the site or house, for builders with several jobs)</span></label><input id="m-jref" placeholder="e.g. Willow Park – House 12" autocomplete="off" maxlength="60" value="${esc(c.job_ref||'')}"></div>`:''}
       <div class="field-group"><label>Phone number</label><input id="m-ph" type="tel" placeholder="e.g. 087 123 4567" autocomplete="off" value="${esc(c.customer_phone||'')}"></div>
       <div class="field-group"><label>Second phone <span class="optional">(if any)</span></label><input id="m-ph2" type="tel" placeholder="optional" autocomplete="off" value="${esc(c.customer_phone2||'')}"></div>
       <div class="field-group sf-wide"><label>Email address <span class="optional">(if any)</span></label><input id="m-email" type="email" placeholder="e.g. mary@gmail.com" autocomplete="off" value="${esc(c.customer_email||'')}"></div>
@@ -6322,13 +6327,15 @@ async function jaSaveCall(editId, again){
   const row={title:cust||null, ref_no:ref||phoneKey(ph)||null, customer_phone:ph||null, customer_phone2:$('m-ph2').value.trim()||null, customer_email:email||null,
     eircode:route?route.eircode:null, avail:route?route.avail:null, est_minutes:route?route.est_minutes:null, crew:route?route.crew:null,
     notes:$('m-notes').value.trim()||null, hist_skip:[...formSkip]};
+  if(hasJref && $('m-jref')) row.job_ref=jrefRead()||null;
   if(hasMat){ const c0=editId?(newCalls.find(x=>x.id===editId)||{}):{}, was=c0.mat_ready?'r':c0.mat_due||'', now=matForm.ready?'r':matForm.due||'';
     if(!editId) Object.assign(row, matFormRow()); else if(was!==now) Object.assign(row, {mat_ready:!!matForm.ready, mat_due:matForm.ready?null:(matForm.due||null), mat_what:(matForm.ready||matForm.due)?(c0.mat_what||null):null, mat_by:me.id, mat_at:new Date().toISOString()}); }
   if(!editId && dupGuard($('m-save'), [ref, ph, row.customer_phone2], editId, row.eircode||'', 'nc')) return;
   const btn=$('m-save'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving…';
   try{ const id=editId||uuid();
     if(pendingFiles.length){ const u=await jaPutFile(pendingFiles, id); row.pdf_path=u.path; row.pdf_bytes=u.bytes; }
-    const r=editId ? await sb.from('new_calls').update(row).eq('id',id) : await sb.from('new_calls').insert({id, ...row, created_by:me.id});
+    let r=editId ? await sb.from('new_calls').update(row).eq('id',id) : await sb.from('new_calls').insert({id, ...row, created_by:me.id});
+    if(r.error && 'job_ref' in row && /job_ref/i.test(r.error.message||'')){ delete row.job_ref; r=editId ? await sb.from('new_calls').update(row).eq('id',id) : await sb.from('new_calls').insert({id, ...row, created_by:me.id}); }
     if(r.error) throw r.error;
     if(dupLink.length){ await linkBookedAgain(dupLink, null, 'a new call'); dupLink=[]; await loadData(); }
   }catch(e){ btn.disabled=false; btn.textContent='✓ Save new call'; return toast('Not saved: '+(e.message||e)+(/column/i.test(e.message||'')?' — run update-25 in Supabase':''),7000); }
@@ -7147,6 +7154,7 @@ function editJob(id){ if(blockPreview()) return;
   openModal(`<h2>✎ Edit job</h2>
     <div class="field-group"><label>Job title</label><input id="m-title" value="${esc(j.title)}" /></div>
     <div class="field-group"><label>${deptOf(j)==='calls'?'Job number':'Docket / instruction no. <span class="optional">(optional)</span>'}</label><input id="m-ref" value="${esc(j.ref_no)}" /></div>
+    ${hasJref&&deptOf(j)==='calls'?`<div class="field-group"><label>📌 Job reference <span class="optional">(optional — e.g. the site or house, for builders with several jobs)</span></label><input id="m-jref" placeholder="e.g. Willow Park – House 12" autocomplete="off" maxlength="60" value="${esc(j.job_ref||'')}"></div>`:''}
     ${hasContact?`<div class="slot-form">
       <div class="field-group"><label>Phone number</label><input id="m-ph" type="tel" value="${esc(j.customer_phone||'')}"></div>
       <div class="field-group"><label>Second phone</label><input id="m-ph2" type="tel" value="${esc(j.customer_phone2||'')}"></div>
@@ -7178,6 +7186,7 @@ async function saveJobEdit(){
   if(hasContact && $('m-ph')) Object.assign(row,{customer_phone:$('m-ph').value.trim()||null, customer_phone2:$('m-ph2').value.trim()||null, customer_email:$('m-email').value.trim()||null});
   if(hasRoute && $('m-eir')){ const r=readAvail(); if(r===false) return; Object.assign(row,r); }
   const waRow=waReadForm(); if(waRow) Object.assign(row,waRow);
+  if(hasJref && $('m-jref')) row.job_ref=jrefRead()||null;   // 📌 Update 137
   let waReset=false;
   if(hasWa && j.wa_mobile && deptOf(j)==='calls'){ const nm=waMobileOf({...j, ...row}); if(nm!==j.wa_mobile){ waReset=true; Object.assign(row,{wa_status:null, wa_mobile:null, wa_go:null, wa_for:null, wa_time:null, wa_unread:false}); if(hasSms) row.wa_via=null; } }
   const btn=$('m-save'); btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving…';
@@ -7333,7 +7342,7 @@ function updateJobHeader(){
   if(!job) return; try{ promptBtnRefresh(); }catch(e){}
   const s=sites.find(x=>x.id===job.site_id)||{}, t=prof(job.serviceman_id);
   $('jv-title').textContent=job.title;
-  $('jv-sub').textContent=[DEPT[deptOf(job)].label, s.name, isOffice?t.full_name:null, isOffice&&job.done_by?`👤 Done by ${job.done_by}`:null, job.ref_no?('#'+job.ref_no):null].filter(Boolean).join(' · ');
+  $('jv-sub').textContent=[DEPT[deptOf(job)].label, s.name, isOffice?t.full_name:null, isOffice&&job.done_by?`👤 Done by ${job.done_by}`:null, job.ref_no?('#'+job.ref_no):null, job.job_ref?('📌 '+job.job_ref):null].filter(Boolean).join(' · ');
   $('jv-cc').innerHTML=contactChips(job)+eirChip(job)+(isOffice?availChip(job):'')+estChip(job)+crewChip(job)+sigChip(job); $('jv-cc').classList.toggle('hidden', !$('jv-cc').innerHTML);
   const cur=jobOutcome(job);
   document.querySelectorAll('#oc-group .done-btn').forEach(b=>{ const on=b.dataset.o===cur; b.classList.toggle('on',on); b.querySelector('.box').textContent=on?'✓':''; });
@@ -8088,8 +8097,10 @@ function waShowNum(d){ d=String(d||''); if(d.startsWith('353')){ const l='0'+d.s
 
 // ── names: "Job 3 – Tom Brennan" → "Tom" · "Mrs Byrne, Lucan" → "Mrs Byrne" · "Pat & Ann Kelly" → "Pat & Ann" ──
 function waCustName(j){ return String((j&&j.title)||'').replace(/^job\s*\d+\s*[-–·:]?\s*/i,'').trim(); }
+function jrefRead(){ const e=$('m-jref'); return e?String(e.value||'').replace(/[\r\n\t]+/g,' ').replace(/ {2,}/g,' ').trim().slice(0,60):''; }   // 📌 Update 137
 function waFirst(j){ if(j && j.wa_name) return j.wa_name;
   const n=waCustName(j).split(',')[0].trim(); if(!n) return '';
+  if(j && j.job_ref) return n.slice(0,40);   // 📌 Update 137: builders — the full name
   const w=n.split(/\s+/);
   if(/^(mr|mrs|ms|miss|dr)\.?$/i.test(w[0]) && w[1]) return w[0]+' '+w[w.length-1];
   if(w[1] && (w[1]==='&'||/^and$/i.test(w[1])) && w[2]) return w.slice(0,3).join(' ');
@@ -8437,20 +8448,20 @@ function waFormHtml(j){ if(!waUI()) return ''; j=j||{};
     <div class="field-group" style="margin:0"><label>Extra line <span class="optional">(optional)</span></label><input id="wa-extra" autocomplete="off" maxlength="120" placeholder="e.g. Please have the side gate open." value="${esc(j.wa_extra||'')}"></div></div>
     <div id="wa-prev"></div></div>`; }
 function waFormBind(ctx){ waFormCtx=ctx; if(!$('wa-form')) return;
-  ['wa-on','wa-name','wa-extra','m-cust','m-title','m-ph','m-ph2','m-ref','m-av','m-av-d','m-av-t'].forEach(id=>{ const e=$(id); if(e){ e.addEventListener('input',waFormPrev); e.addEventListener('change',waFormPrev); } });
+  ['wa-on','wa-name','wa-extra','m-jref','m-cust','m-title','m-ph','m-ph2','m-ref','m-av','m-av-d','m-av-t'].forEach(id=>{ const e=$(id); if(e){ e.addEventListener('input',waFormPrev); e.addEventListener('change',waFormPrev); } });
   waFormPrev(); }
 function waFormAvail(){ const s=$('m-av'); if(!s) return (waFormCtx&&waFormCtx.job&&waFormCtx.job.avail)||''; let v=s.value;
   if(v==='custom'){ const t=$('m-av-t'); v=($('m-av-d')||{}).value+':'+((t&&t.value)||'15:00'); } return v; }
 function waFormPrev(){
   const box=$('wa-prev'); if(!box || !waFormCtx) return;
   const cust=$('m-cust') ? $('m-cust').value : waCustName({title:($('m-title')||{}).value||''});
-  const auto=waFirst({title:'Job 1 – '+(cust||'')}), ni=$('wa-name'); if(ni) ni.placeholder=auto||'e.g. Mary';
+  const jr=jrefRead(), auto=waFirst({title:'Job 1 – '+(cust||''), job_ref:jr}), ni=$('wa-name'); if(ni) ni.placeholder=auto||'e.g. Mary';
   const name=(ni&&ni.value.trim())||auto||'there';
   const val=id=>($(id)||{}).value;
   const mob=waMobileOf({customer_phone:val('m-ph'), customer_phone2:val('m-ph2'), ref_no:val('m-ref')});
   if(!$('wa-on').checked){ box.innerHTML='<div class="wa-note">🔕 No WhatsApp messages for this job.</div>'; return; }
   const time=waWinFor({avail:waFormAvail()}, waFormCtx.n), j=waFormCtx.job, sent=j&&j.wa_status;
-  box.innerHTML=`<div class="wa-prev"><div class="b">${esc(waBookingText(name, waFormCtx.day?waDay(waFormCtx.day):'…', time, ($('wa-extra').value||'').trim()))}</div><div class="q"><span>✅ Confirm</span><span>❌ I can't make it</span></div></div>
+  box.innerHTML=`<div class="wa-prev"><div class="b">${esc(waBookingText(name+(jr?', job reference '+jr:''), waFormCtx.day?waDay(waFormCtx.day):'…', time, ($('wa-extra').value||'').trim()))}</div><div class="q"><span>✅ Confirm</span><span>❌ I can't make it</span></div></div>
     ${mob?waSchedHtml(name==='there'?'the customer':name, mob, waFormCtx.day, j)+(sent?'<div class="wa-note">Already sent — changes here apply to the next reminders.</div>':''):'<div class="wa-note">⚠ No mobile number — add one (08…) in a phone box, or the customer gets nothing.</div>'}`; }
 function waReadForm(){ if(!waUI() || !$('wa-on')) return null;
   const c=s=>String(s||'').replace(/[\r\n\t]+/g,' ').replace(/ {2,}/g,' ').trim();
