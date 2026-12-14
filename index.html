@@ -2134,6 +2134,27 @@ button.pl-chip{cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}butt
 .u121mbar .u121mb-cp{background:#f97316;color:#fff}.u121mbar .u121mb-how{background:rgba(255,255,255,.12);color:#fff}
 @media(max-width:600px){.u121mbar .u121mb-a{font-size:15px}.u121mbar button{flex:1 1 auto}}
 @media print{.u121mbar{display:none}}
+.dept-btn.d-team{border-color:#14b8a6}.dept-btn.d-team.on{background:#0f766e;border-color:#0f766e;color:#fff}.dept-btn.d-team.on .dc{background:rgba(255,255,255,.25);color:#fff}
+.tr-depts:has(.u141mt){flex-wrap:wrap!important}
+.u141mt{order:9;display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-basis:100%;margin-top:6px;padding:7px 10px;border-radius:10px;background:#ecfdf5;border:1.5px solid #a7f3d0;font-size:13px;font-weight:700;color:#065f46}
+.u141mt select{padding:4px 8px;border-radius:8px;border:1.5px solid #10b981;font-weight:800;font-family:inherit;background:#fff}.u141mt select:disabled{opacity:.5}
+.u141b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;border:1px solid #fdba74;white-space:nowrap;margin-top:4px}
+.u141lg{font-size:12.5px;font-weight:800;color:#115e59;line-height:1.35}.u141lg span{font-weight:600;color:#64748b}
+.u141box{margin:10px 0;border-radius:12px;padding:9px 12px;background:#f0fdfa;border:2px solid #2dd4bf;color:#134e4a;font-size:13.5px;line-height:1.5}
+.u141fl+.u141fl{margin-top:3px}.u141fl.red{color:#7f1d1d}.u141sub{font-size:12px;color:#64748b;margin-top:3px}
+.u141ask{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}.u141ask.o{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+.u141both{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e2e8f0;color:#334155}
+.cal-d.u141fd:not(.sel),.jc-d.u141fd:not(.on),.site-tab.u141tab:not(.active){background:repeating-linear-gradient(45deg,#ccfbf1,#ccfbf1 6px,#e6fffa 6px,#e6fffa 12px)!important;border-color:#14b8a6!important}
+.site-tab.u141tab.active{box-shadow:0 0 0 3px #14b8a6}.cal-d.sel .u141c{color:#ccfbf1}td.tm .u141b{white-space:normal}.site-tab.active .u141t{color:#ccfbf1}
+.u141c{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:#115e59;line-height:1.1}.u141t{display:block;font-size:10px;font-weight:800;color:#115e59}
+.cf-chip.u141chip{background:#ccfbf1;color:#115e59;border-color:#5eead4}.cf-chip.u141red{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.u141warn{margin:10px 0;border-radius:12px;padding:10px 12px;background:#fff7ed;border:2px solid #fb923c;color:#7c2d12;font-size:13.5px;line-height:1.45}
+.u141free{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.u141opt{display:block;margin-top:7px;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;font-weight:600;cursor:pointer;color:#0f172a}
+.u141opt.on{border-color:#0f766e;background:#f0fdfa}.u141opt small{display:block;color:#64748b;font-weight:600;margin-left:22px}
+.u141cs{margin:4px;padding:5px 7px;border-radius:8px;background:#ffedd5;border:1.5px dashed #fb923c;color:#9a3412;font-size:11px;font-weight:800;line-height:1.25}
+.u141clash{display:block;width:100%;text-align:left;margin-top:4px;padding:4px 7px;border-radius:8px;background:#fee2e2;border:1.5px solid #ef4444;color:#991b1b;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.25}
+.u141clash.ask{background:#fff7ed;border-color:#fb923c;color:#9a3412}.u141clash.both{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
 .u121mail{font-family:'Courier New',monospace;font-size:17px;font-weight:900;background:#0f172a;color:#fff;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;word-break:break-all}
 .u121mail button{margin-left:auto;font-family:inherit;font-size:12px;flex:none}
 .u121steps{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7;color:#334155}
@@ -2673,7 +2694,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-14-1000';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-14-1700';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -2986,6 +3007,7 @@ async function loadData(){
     else if(me.role==='service_office'){ sites=sites.filter(x=>deptOf(x)==='calls'); jobs=jobs.filter(x=>deptOf(x)==='calls'); }
     const fresh=profiles.find(x=>x.id===me.id); if(fresh) me=fresh;
   }
+  try{ await u141LoadFit(); }catch(e){}   // Update 141: a team leader's fitting days
   if(job){ const fresh=jobs.find(j=>j.id===job.id); if(fresh){ job={...job,...fresh}; updateJobHeader();
     if((fresh.comments||[]).filter(c=>c.kind==='message').length>shownMsgs) syncOpenChat(); } }
   })();
@@ -3082,11 +3104,11 @@ function renderDeptBar(){   // 8 parts, folded in the tidy-up (Stage 3) — each
   const part0=function(){
   const bar=$('dept-bar'); if(!bar||!me) return;
   const ds=deptsForMe(); if(!ds.includes(dept)) dept=ds[0];
-  if(ds.length<2 && !isOffice){ bar.classList.add('hidden'); return; }
+  if(ds.length+(u141My()?1:0)<2 && !isOffice){ bar.classList.add('hidden'); return; }   // Update 141: a man who leads a team also gets 🚚 Team n
   bar.classList.remove('hidden');
   bar.innerHTML=`<div class="dept-inner">${ds.map(d=>{
     const dj=dJobs(d).filter(j=>isOffice||j.serviceman_id===me.id||coverOf(j).includes(me.id)), open=dj.filter(j=>!j.completed).length, news=dj.some(unreadForMe);
-    return `<button class="dept-btn ${d===dept?'on':''} d-${d}" onclick="setDept('${d}')" title="${isOffice?'Go to the '+DEPT[d].label+' main page':DEPT[d].label}">${news?'<span class="dot"></span>':''}<span class="di">${DEPT[d].icon}</span>${DEPT[d].label}<span class="dc">${open}</span></button>`;}).join('')}</div>`;
+    return `<button class="dept-btn ${d===dept?'on':''} d-${d}" onclick="setDept('${d}')" title="${isOffice?'Go to the '+DEPT[d].label+' main page':DEPT[d].label}">${news?'<span class="dot"></span>':''}<span class="di">${DEPT[d].icon}</span>${DEPT[d].label}<span class="dc">${open}</span></button>`;}).join('')}${u141Btn(false)}</div>`;
 };
   const part1=function(){ const r=part0.apply(this,arguments); try{ oaBtn(); }catch(e){ console.warn(e); } return r; };
   const part2=function(){ const r=part1.apply(this,arguments); try{ fitBtn(); }catch(e){ console.warn(e); } return r; };
@@ -3104,7 +3126,7 @@ function renderDeptBar(){   // 8 parts, folded in the tidy-up (Stage 3) — each
   try{ fySplitBar(); }catch(e){ console.warn(e); } try{ fyBrandHeader(); }catch(e){} };
   // department bar: a team login has none (just its phone); the yard has one button
   const part6=function(){ const r=part5.apply(this,arguments), R=u83R(); if(!R) return r; const bar=$('dept-bar'); if(!bar) return r;
-  if(R.kind==='team'){ bar.classList.add('hidden'); bar.innerHTML=''; }
+  if(R.kind==='team'){ if(u141On) u141Bar(bar); else { bar.classList.add('hidden'); bar.innerHTML=''; } }   // Update 141: a service man leading a team keeps his buttons
   if(R.kind==='yard'){ const b=bar.querySelector('.d-fit'); if(b){ b.innerHTML='<span class="di">📦</span>Yard loading'; b.setAttribute('onclick',"fitOpen('load')"); b.title='Yard loading'; } }
   return r; };
   const part7=function(){ const r=part6.apply(this,arguments); u112Draw(); return r; };
@@ -3123,7 +3145,8 @@ function setDept(){   // 4 parts, folded in the tidy-up (Stage 3) — each part 
 };
   const part1=function(){ oaOff(); return part0.apply(this,arguments); };
   const part2=function(){ fitOff(); return part1.apply(this,arguments); };
-  const part3=function(){ if(u83Home()) return; return part2.apply(this,arguments); };
+  const part3=function(){ if(u141On){ u141On=false; try{ u84Classes(); }catch(e){} }   // Update 141: back from 🚚 Team n to his service jobs
+  if(u83Home()) return; return part2.apply(this,arguments); };
   return part3.apply(this,arguments);
 }
 
@@ -3153,7 +3176,7 @@ function renderDashboardFor(){   // 2 parts, folded in the tidy-up (Stage 3) —
     return `<div class="tech-card ${noJobs(t.id)?'nj':''}" data-tid="${t.id}" style="--c:${esc(t.colour)}" onclick="openPortal('${t.id}')">
       ${nNew?`<span class="new-pill">${nNew} new</span>`:''}
       <div class="row" style="flex-wrap:nowrap"><div class="avatar">${esc(initials(t.full_name))}</div>
-        <div style="min-width:0"><div class="name">${esc(t.full_name||'Unnamed')}${noJobs(t.id)?'<span class="nj-tag">🚫 No new jobs</span>':''}${dept==='calls'&&isOffice?(()=>{ const ds=[...new Set(jobs.filter(j=>j.serviceman_id===t.id&&deptOf(j)==='calls'&&isOpenJob(j)&&+j.crew>1&&((siteOf(j)||{}).work_date||'')>=todayYmd()).map(j=>siteOf(j)))].filter(s=>chCount(t.id,s.work_date)<Math.max(...jobs.filter(j=>j.site_id===s.id&&isOpenJob(j)).map(j=>+j.crew||1))-1); return ds.length?`<div class="cf-line"><span class="cf-chip c2" title="Book extra men: ${esc(ds.map(s=>dayLabel(s.work_date)).join(' · '))}">🚩 Extra men: ${ds.length===1?esc(dayLabel(ds[0].work_date)):ds.length+' days'}</span></div>`:''; })():''}${dept==='calls'?(()=>{ const w=[...new Set(Object.keys(crewHelp).filter(k=>crewHelp[k].men.includes(t.id)&&k.split('|')[1]>=todayYmd()).map(k=>k.split('|')[1]))]; return w.length?`<div class="cf-line"><span class="cf-chip with" title="Extra man: ${esc(w.map(dayLabel).join(' · '))}">🤝 Extra man: ${w.length===1?esc(dayLabel(w[0])):w.length+' days'}</span></div>`:''; })():''}${plOn()&&planItems.some(p=>p.tid===t.id)?`<span class="pl-cardtag">🧩 ${new Set(planItems.filter(p=>p.tid===t.id).map(p=>p.day)).size} days proposed</span>`:''}${dept==='calls'&&!noJobs(t.id)&&unmarkedJobs(t.id).length?`<span class="um-tag" title="Jobs on earlier days with no result — he can't open today's jobs until they're marked">🔒 ${unmarkedJobs(t.id).length} not marked</span>`:''}<span class="oc-chip ${ocUnread(t.id)?'':'hidden'}" data-oc-tech="${t.id}">💬 ${ocUnread(t.id)}</span></div><div class="phone">${t.phone?esc(t.phone):'&nbsp;'}</div></div></div>
+        <div style="min-width:0"><div class="name">${esc(t.full_name||'Unnamed')}${noJobs(t.id)?'<span class="nj-tag">🚫 No new jobs</span>':''}${dept==='calls'&&isOffice?u141Card(t.id):''}${dept==='calls'&&isOffice?(()=>{ const ds=[...new Set(jobs.filter(j=>j.serviceman_id===t.id&&deptOf(j)==='calls'&&isOpenJob(j)&&+j.crew>1&&((siteOf(j)||{}).work_date||'')>=todayYmd()).map(j=>siteOf(j)))].filter(s=>chCount(t.id,s.work_date)<Math.max(...jobs.filter(j=>j.site_id===s.id&&isOpenJob(j)).map(j=>+j.crew||1))-1); return ds.length?`<div class="cf-line"><span class="cf-chip c2" title="Book extra men: ${esc(ds.map(s=>dayLabel(s.work_date)).join(' · '))}">🚩 Extra men: ${ds.length===1?esc(dayLabel(ds[0].work_date)):ds.length+' days'}</span></div>`:''; })():''}${dept==='calls'?(()=>{ const w=[...new Set(Object.keys(crewHelp).filter(k=>crewHelp[k].men.includes(t.id)&&k.split('|')[1]>=todayYmd()).map(k=>k.split('|')[1]))]; return w.length?`<div class="cf-line"><span class="cf-chip with" title="Extra man: ${esc(w.map(dayLabel).join(' · '))}">🤝 Extra man: ${w.length===1?esc(dayLabel(w[0])):w.length+' days'}</span></div>`:''; })():''}${plOn()&&planItems.some(p=>p.tid===t.id)?`<span class="pl-cardtag">🧩 ${new Set(planItems.filter(p=>p.tid===t.id).map(p=>p.day)).size} days proposed</span>`:''}${dept==='calls'&&!noJobs(t.id)&&unmarkedJobs(t.id).length?`<span class="um-tag" title="Jobs on earlier days with no result — he can't open today's jobs until they're marked">🔒 ${unmarkedJobs(t.id).length} not marked</span>`:''}<span class="oc-chip ${ocUnread(t.id)?'':'hidden'}" data-oc-tech="${t.id}">💬 ${ocUnread(t.id)}</span></div><div class="phone">${t.phone?esc(t.phone):'&nbsp;'}</div></div></div>
       <div class="tech-nums">
         ${dept==='calls'?`<div><b>${tj.length}</b><span>Jobs</span></div>`:`<div><b>${sites.filter(s=>s.serviceman_id===t.id).length}</b><span>${D.many}</span></div>`}
         <div><b>${tj.filter(j=>!j.completed).length}</b><span>Open</span></div>
@@ -4016,11 +4039,12 @@ function renderPortal(){
       <button class="btn-outline cal-toggle ${calOpen()?'on':''}" onclick="toggleCal()" title="Show / hide the month calendar">🗓 ${calOpen()?'Hide calendar':'Calendar'}</button>
       ${isOffice?`${weeks.length?`<button class="btn-danger" onclick="deleteWeek()">🗑 Delete week</button>`:''}<button class="btn-primary wk-new" onclick="openWeekModal()">📅 New 6-day week</button>`:''}
     </div>`;
+    html+=u141PortalBox(currentTechId, calWeek);   // Update 141
     if(calOpen()) html+=monthCalendar(mySites, tJobs, site);
   }
   if(!isOffice && dept==='sites') html+=`<button class="order-req-btn" onclick="openOrderRequest()"><span>📋</span>Order request<small>Scan an order and send it to the office</small></button>`+myOrdersBar();
   html+=`<div class="site-label">${dept==='calls'?'Days':D.many}</div><div class="site-tabs ${dept==='calls'?'':'wrap'}">${visible.map(s=>{const sj=tabJobs(s);const o=sj.filter(j=>!j.completed).length;const u=sj.some(unreadForMe);const shd=s.serviceman_id!==currentTechId, cov=!shd&&s.work_date&&cJobs.some(j=>{const x=siteOf(j);return x&&x.work_date===s.work_date;});
-      return `<button class="site-tab ${s.id===currentSiteId?'active':''} ${shd?'shared':''}" onclick="setSite('${s.id}')" title="${o} open job${o===1?'':'s'}${shd?' — shared from '+esc(firstName(prof(s.serviceman_id).full_name)):''}${cov?' — includes jobs you are covering':''}">${u?'<span class="dot"></span>':''}${cov?'<span class="cov-dot" title="Covering">🤝</span>':''}${s.work_date?`<span class="day-tab"><b>${parseYmd(s.work_date).toLocaleDateString('en-IE',{weekday:'short'})}</b><small>${parseYmd(s.work_date).toLocaleDateString('en-IE',{day:'numeric',month:'short'})}</small></span>${s.work_date===todayYmd()?'<span class="today">TODAY</span>':''}`:`<span class="pin">${shd?'🤝':D.pin}</span>${esc(s.name)}${shd?`<small class="cov-of">${esc(firstName(prof(s.serviceman_id).full_name))}'s</small>`:''}`} <span class="cnt">${o}</span></button>`;}).join('')}
+      return `<button class="site-tab ${s.id===currentSiteId?'active':''} ${shd?'shared':''} ${dept==='calls'&&s.work_date&&u141FitOn(currentTechId,s.work_date).length?'u141tab':''}" onclick="setSite('${s.id}')" title="${o} open job${o===1?'':'s'}${shd?' — shared from '+esc(firstName(prof(s.serviceman_id).full_name)):''}${cov?' — includes jobs you are covering':''}">${u?'<span class="dot"></span>':''}${cov?'<span class="cov-dot" title="Covering">🤝</span>':''}${s.work_date?`<span class="day-tab"><b>${parseYmd(s.work_date).toLocaleDateString('en-IE',{weekday:'short'})}</b><small>${parseYmd(s.work_date).toLocaleDateString('en-IE',{day:'numeric',month:'short'})}</small></span>${s.work_date===todayYmd()?'<span class="today">TODAY</span>':''}${dept==='calls'&&u141FitOn(currentTechId,s.work_date).length?'<span class="u141t">🚚 fitting</span>':''}`:`<span class="pin">${shd?'🤝':D.pin}</span>${esc(s.name)}${shd?`<small class="cov-of">${esc(firstName(prof(s.serviceman_id).full_name))}'s</small>`:''}`} <span class="cnt">${o}</span></button>`;}).join('')}
     ${isOffice&&dept!=='calls'?`<button class="site-tab add" onclick="openSiteModal()">＋ New ${D.one}</button>`:''}</div>`;
 
   if(!site){
@@ -6219,8 +6243,9 @@ function jaAllocRender(){
     const v=ymd(d), out=d.getMonth()!==m0.getMonth(), past=v<today;
     if(past){ cells+=`<div class="jc-d past ${out?'out':''}"><b>${d.getDate()}</b></div>`; continue; }
     const L=tid?load(tid,v):null, cls=!L?'':L.n===0?'free':(L.n>=6||L.hrs>=480)?'full':L.n>=4?'busy':'';
-    cells+=`<button class="jc-d ${cls} ${matDayNo(items,v)?'matno':''} ${out?'out':''} ${jaAlloc.day===v?'on':''} ${v===today?'today':''}" onclick="jaAlloc.day='${v}';jaAllocRender()" title="${esc(dayLong(v))}">
-      <b>${d.getDate()}</b>${L?`<small>${L.n?`${L.n} job${L.n===1?'':'s'}<br>${hrsLabel(L.hrs)}`:'free'}</small>`:''}</button>`;
+    const fd=tid&&u141FitOn(tid,v).length;   // Update 141: he's 🚚 fitting that day
+    cells+=`<button class="jc-d ${cls} ${fd?'u141fd':''} ${matDayNo(items,v)?'matno':''} ${out?'out':''} ${jaAlloc.day===v?'on':''} ${v===today?'today':''}" onclick="jaAlloc.day='${v}';jaAllocRender()" title="${esc(dayLong(v))}">
+      <b>${d.getDate()}</b>${L?`<small>${L.n?`${L.n} job${L.n===1?'':'s'}<br>${hrsLabel(L.hrs)}`:'free'}</small>`:''}${fd?'<i class="u141c">🚚 fitting</i>':''}</button>`;
   }
   const mv=k=>ymd(new Date(m0.getFullYear(), m0.getMonth()+k, 1));
   const cal=`<div class="jc"><div class="jc-head"><button class="wk-nav" onclick="jaAlloc.month='${mv(-1)}';jaAllocRender()" ${ymd(new Date(m0.getFullYear(),m0.getMonth(),0))<today?'disabled':''} aria-label="Previous month">‹</button>
@@ -6230,7 +6255,7 @@ function jaAllocRender(){
     <div class="jc-grid">${['Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span class="jc-w">${x}</span>`).join('')}${cells}</div>
     <div class="jc-key"><span class="k free"></span>free <span class="k"></span>1–3 jobs <span class="k busy"></span>4–5 <span class="k full"></span>6+ or a full day${items.some(x=>matOf(x.id).due&&!matOf(x.id).ready)&&hasMat?' <span class="k matno"></span>📦 before the material is ready':''}</div></div>`;
   // the chosen day for every man — tap one to switch
-  const dayMen=jaAlloc.day?`<div class="jc-men"><span>📅 ${esc(dayLong(jaAlloc.day))}:</span>${men.map(t=>{ const L=load(t.id,jaAlloc.day); return `<button class="jc-m ${t.id===tid?'on':''}" onclick="jaAlloc.tid='${t.id}';jaAllocRender()"><span class="avatar sm" style="--c:${esc(t.colour)}">${esc(initials(t.full_name))}</span>${esc(firstName(t.full_name))} <small>${L.n?`${L.n} · ${hrsLabel(L.hrs)}`:'free'}</small></button>`; }).join('')}</div>`:'';
+  const dayMen=jaAlloc.day?`<div class="jc-men"><span>📅 ${esc(dayLong(jaAlloc.day))}:</span>${men.map(t=>{ const L=load(t.id,jaAlloc.day); return `<button class="jc-m ${t.id===tid?'on':''}" onclick="jaAlloc.tid='${t.id}';jaAllocRender()"><span class="avatar sm" style="--c:${esc(t.colour)}">${esc(initials(t.full_name))}</span>${esc(firstName(t.full_name))} <small>${u141FitOn(t.id,jaAlloc.day).length?'🚚 fitting':L.n?`${L.n} · ${hrsLabel(L.hrs)}`:'free'}</small></button>`; }).join('')}</div>`:'';
   const already=tid&&jaAlloc.day?dayJobs(tid,jaAlloc.day):[];
   const towns=already.map(j=>{ const p=eirPlace(j.eircode); return p?p.town:null; }).filter(Boolean);
   openModal(`<h2>🗓 Allocate ${items.length===1?esc(items[0].name):items.length+' jobs'}</h2>
@@ -6239,6 +6264,7 @@ function jaAllocRender(){
     ${(()=>{ const ps=plOn()?items.map(x=>planItems.find(q=>q.id===x.id)).filter(Boolean):[]; return ps.length&&!jaAlloc.keepOrder?`<div class="ja-al-plan">🧩 ${ps.map(p=>`<b>${esc(p.name)}</b> is in ${esc(firstName(prof(p.tid).full_name))}'s proposed ${esc(dayLabel(p.day))}`).join('<br>')} — allocating it here takes it off the proposal, so it's never booked twice.</div>`:''; })()}
     <div class="field-group"><label>Service man</label><div class="ja-men">${men.map(t=>`<button class="team-chip ${t.id===tid?'active':''}" onclick="jaAlloc.tid='${t.id}';jaAllocRender()"><span class="avatar sm" style="--c:${esc(t.colour)}">${esc(initials(t.full_name))}</span>${esc(firstName(t.full_name))}</button>`).join('')}</div></div>
     <div class="field-group"><label>Day</label>${cal}${dayMen}</div>
+    ${tid&&jaAlloc.day?u141AllocWarn(tid,jaAlloc.day,men,load):''}
     ${tid&&jaAlloc.day?`<div class="ja-al-day">📅 <b>${esc(firstName(prof(tid).full_name))} · ${esc(dayLong(jaAlloc.day))}</b> already has <b>${already.length} job${already.length===1?'':'s'}</b>${towns.length?` — ${esc([...new Set(towns)].join(', '))}`:''}. ${items.length===1?'This one':'These'} will be Job ${already.length+1}${items.length>1?`–${already.length+items.length}`:''}.
       <br>⏱ Day after this: about <b>${hrsLabel(already.reduce((a,j)=>a+(+j.est_minutes||60),0)+items.reduce((a,x)=>a+(+(x.j||x.nc).est_minutes||60),0))}</b> of work${already.reduce((a,j)=>a+(+j.est_minutes||60),0)+items.reduce((a,x)=>a+(+(x.j||x.nc).est_minutes||60),0)>480?' <span class="ja-warn">— more than a full day</span>':''}${items.some(x=>+(x.j||x.nc).crew>1)?` · <span class="ja-warn">${CREW_ICON[Math.max(...items.map(x=>+(x.j||x.nc).crew||1))]} ${Math.max(...items.map(x=>+(x.j||x.nc).crew||1))}-man job — make sure he has help that day</span>`:''}</div>`:''}
     <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" id="m-save" ${tid&&jaAlloc.day?'':'disabled'} onclick="jaDoAllocate()">🗓 Allocate${tid&&jaAlloc.day?` to ${esc(firstName(prof(tid).full_name))} · ${esc(dayLabel(jaAlloc.day))}`:''}</button></div>`);
@@ -6848,9 +6874,10 @@ function monthCalendar(mySites, tJobs, site){
   for(let i=0;i<42;i++){
     const d=addDays(start,i), v=ymd(d), inMonth=d.getMonth()===first.getMonth(), sun=d.getDay()===0, c=counts[v];
     if(i>=35 && !inMonth && d.getDay()===1) break;               // don't draw an empty last row
-    const cls=['cal-d', inMonth?'':'out', sun?'sun':'', v===today?'today':'', site&&site.work_date===v?'sel':'', byDate[v]?'has':'', c&&c.open?'busy':''].filter(Boolean).join(' ');
+    const fd=!sun&&dept==='calls'&&u141FitOn(currentTechId,v).length;   // Update 141: 🚚 fitting day
+    const cls=['cal-d', inMonth?'':'out', sun?'sun':'', v===today?'today':'', site&&site.work_date===v?'sel':'', byDate[v]?'has':'', c&&c.open?'busy':'', fd?'u141fd':''].filter(Boolean).join(' ');
     cells+= sun ? `<div class="${cls}"><span>${d.getDate()}</span></div>`
-      : `<button class="${cls}" onclick="jumpToDate('${v}')" title="${d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})}${c?` — ${c.open} open, ${c.done} done`:''}"><span>${d.getDate()}</span>${c?`<em class="${c.news?'news':''}">${c.open+c.done}</em>`:''}</button>`;
+      : `<button class="${cls}" onclick="jumpToDate('${v}')" title="${d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})}${c?` — ${c.open} open, ${c.done} done`:''}"><span>${d.getDate()}</span>${c?`<em class="${c.news?'news':''}">${c.open+c.done}</em>`:''}${fd?`<i class="u141c">🚚 Team ${u141FitOn(currentTechId,v)[0].team}</i>`:''}</button>`;
   }
   return `<div class="month-cal">
     <div class="mc-head"><button class="wk-nav" onclick="calShift(-1)" aria-label="Previous month">‹</button>
@@ -7264,7 +7291,7 @@ function openTeamModal(){   // 2 parts, folded in the tidy-up (Stage 3) — each
         <option value="admin" ${p.role==='admin'?'selected':''}>Office (full access)</option></select>
       <div class="tr-depts ${p.role!=='serviceman'?'muted':''}">
         <label><input type="checkbox" class="tr-sites" ${p.on_sites!==false?'checked':''}> 🏗️ Sites</label>
-        <label><input type="checkbox" class="tr-calls" ${p.on_calls!==false?'checked':''}> 🏠 Service Department</label>${loginRow(p)}
+        <label><input type="checkbox" class="tr-calls" ${p.on_calls!==false?'checked':''}> 🏠 Service Department</label>${p.role==='serviceman'&&'lead_team' in p?u141MtRow(p):''}${loginRow(p)}
         ${p.role==='serviceman'&&'no_new_jobs' in p?`<button type="button" class="tr-stop ${p.no_new_jobs?'on':''}" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'🚫 No new jobs':'✅ Taking new jobs'" title="On: he can't be given new jobs or days. His old jobs keep his name.">${p.no_new_jobs?'🚫 No new jobs':'✅ Taking new jobs'}</button>`:''}</div></div>`).join('')}
     <div class="help"><b>Adding a service man</b><br>
       1. In Supabase go to <b>Authentication → Users → Add user → Create new user</b>.<br>
@@ -7296,10 +7323,12 @@ function openTeamModal(){   // 2 parts, folded in the tidy-up (Stage 3) — each
 async function saveTeam(){
   $('m-save').disabled=true;
   const rows=[...document.querySelectorAll('.team-row')];
+  { const lt=rows.map(r=>r.querySelector('.tr-lead')&&r.querySelector('.tr-lead').checked?+r.querySelector('.tr-leadn').value:0).filter(Boolean); if(new Set(lt).size<lt.length){ $('m-save').disabled=false; return toast('Two men can\'t lead the same fitting team — pick a different team',6000); } }   // Update 141
   for(const [i,r] of rows.entries()){
     const c=r.querySelector('input[type=color]'), n=r.querySelector('input[type=text]'), ph=r.querySelector('input[type=tel]');
     const row={colour:c.value, full_name:n.value.trim(), sort_order:i,
       on_sites:r.querySelector('.tr-sites').checked, on_calls:r.querySelector('.tr-calls').checked};
+    const lt=r.querySelector('.tr-lead'); if(lt) row.lead_team=lt.checked?+r.querySelector('.tr-leadn').value:null;   // Update 141
     const rs=r.querySelector('.tr-role'); if(!rs.disabled) row.role=rs.value;
     const st=r.querySelector('.tr-stop'); if(st) row.no_new_jobs=st.classList.contains('on');
     if(hasDivision){ const sec=r.closest('.td-sec'); if(sec) row.division=sec.dataset.div; }
@@ -9711,7 +9740,7 @@ function fitOpen(v){ if(!fitAllowed()) return;
   if(job){ if(dirty && !confirm('You have unsaved mark-up on this sheet. Leave without saving?')) return; dirty=false; closeJob(); }
   if(jaOpen){ document.body.classList.remove('ja-wide'); jaOpen=false; jaSel.clear(); if(jaMap){ jaMap.remove(); jaMap=null; jaMarkers.clear(); } }
   oaOff(); fitLoad(); fitOn=true; fitView=(v&&v!=='main')?v:'diary'; document.body.classList.add('fit-on'); $('view-fit').classList.remove('hidden');
-  renderDeptBar(); fitRender(); window.scrollTo(0,0); }
+  renderDeptBar(); fitRender(); window.scrollTo(0,0); try{ u141LoadFitSide(); }catch(e){} }   // Update 141
 // fitBtn: replaced in a later update — the earlier version could never run and was removed in the tidy-up (Stage 2)
 function fitBtn(){ const bar=$('dept-bar'); if(!bar||!fitAllowed()) return; const inner=bar.querySelector('.dept-inner'); if(!inner) return;
   if(fitOn) inner.querySelectorAll('.dept-btn.on').forEach(b=>b.classList.remove('on'));
@@ -10000,7 +10029,7 @@ function fitUnsend(oid){ const j=fitFJw(oid); j.sentSD=null; fitSave(); fitRende
 // fitTeamsHtml: replaced in a later update — the earlier version could never run and was removed in the tidy-up (Stage 2)
 function fitTeamsHtml(){
   return `<div class="fx-h"><h2>👥 Teams</h2><span class="sub" style="color:var(--slate)">20 logins (team1 … team20) — the names inside each team change any time</span><span class="spacer"></span><button class="btn-outline" onclick="fitGo('log')">🕘 Team changes</button></div>
-  <table class="oa-table"><thead><tr><th>Team</th><th>Team leader</th><th>Men (up to 4)</th><th style="width:220px">🚐 Vehicle</th><th>Size</th><th>Status</th><th></th></tr></thead><tbody>${fitData.teams.map(t=>`<tr style="${t.inuse?'':'opacity:.55'}"><td style="border-left:5px solid ${t.inuse?t.col:'#cbd5e1'}"><b>Team ${t.n}</b><div class="sub">login: team${t.n}</div></td><td>${t.leader?'⭐ '+esc(t.leader)+`<div class="sub">${esc(t.phone)}</div>`:'<span class="sub">No leader set</span>'}</td><td>${t.men.filter(Boolean).map(m=>`<span class="pill p-grey">${esc(m)}</span>`).join(' ')}</td><td>${fyVan(t.n)?`<b>${esc(fyVan(t.n).name)}</b><div class="sub">${esc(fyVan(t.n).reg)}</div>`:'<span class="sub">—</span>'}</td><td>${t.inuse?'👷 '+fitSize(t):'—'}</td><td>${t.inuse?'<span class="pill p-book">● In use</span>':'<span class="pill p-grey">Not in use</span>'}</td><td><button class="btn-outline ft-sm" onclick="fitTeamEdit(${t.n})">${t.inuse?'✎ Edit':'✎ Set up'}</button></td></tr>`).join('')}</tbody></table>
+  <table class="oa-table"><thead><tr><th>Team</th><th>Team leader</th><th>Men (up to 4)</th><th style="width:220px">🚐 Vehicle</th><th>Size</th><th>Status</th><th></th></tr></thead><tbody>${fitData.teams.map(t=>`<tr data-team="${t.n}" style="${t.inuse?'':'opacity:.55'}"><td style="border-left:5px solid ${t.inuse?t.col:'#cbd5e1'}"><b>Team ${t.n}</b><div class="sub">${u141LeadOf(t.n)?'login: '+esc(firstName(u141LeadOf(t.n).full_name))+'\'s own':'login: team'+t.n}</div></td><td>${t.leader?'⭐ '+esc(t.leader)+`<div class="sub">${esc(t.phone)}</div>`:'<span class="sub">No leader set</span>'}${u141LeadOf(t.n)?'<div><span class="u141b">🏠 also Service Department</span></div>':''}</td><td>${t.men.filter(Boolean).map(m=>`<span class="pill p-grey">${esc(m)}</span>`).join(' ')}</td><td>${fyVan(t.n)?`<b>${esc(fyVan(t.n).name)}</b><div class="sub">${esc(fyVan(t.n).reg)}</div>`:'<span class="sub">—</span>'}</td><td>${t.inuse?'👷 '+fitSize(t):'—'}</td><td>${t.inuse?'<span class="pill p-book">● In use</span>':'<span class="pill p-grey">Not in use</span>'}</td><td><button class="btn-outline ft-sm" onclick="fitTeamEdit(${t.n})">${t.inuse?'✎ Edit':'✎ Set up'}</button></td></tr>`).join('')}</tbody></table>
   <div class="fx-h" style="margin-top:22px"><h2>🚐 Vehicles</h2><span class="sub" style="color:var(--slate)">The company vans — each team picks its van from this list (✎ Edit on the team)</span><span class="spacer"></span><button class="btn-primary" style="background:#0f766e" onclick="fyVanForm()">＋ Add vehicle</button></div>
   <table class="oa-table"><thead><tr><th>Vehicle</th><th style="width:180px">Registration</th><th>Note</th><th style="width:200px">On team</th><th style="width:150px"></th></tr></thead><tbody>${fyVans().map(v=>{ const t=fitData.teams.find(x=>x.van===v.id); return `<tr><td><b>🚐 ${esc(v.name)}</b></td><td>${esc(v.reg)}</td><td>${esc(v.note||'')}</td><td>${t?`Team ${t.n} · ⭐ ${esc(t.leader)}`:'<span class="sub">spare</span>'}</td><td><button class="btn-outline ft-sm" onclick="fyVanForm('${v.id}')">✎ Edit</button> <button class="btn-outline ft-sm" ${t?'disabled title="Take it off the team first"':''} onclick="fyVanDel('${v.id}')">🗑</button></td></tr>`; }).join('')||'<tr><td colspan="5" class="sub">No vehicles yet — ＋ Add vehicle.</td></tr>'}</tbody></table>`; }
 function fitTeamEdit(n){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
@@ -10013,7 +10042,8 @@ function fitTeamEdit(n){   // 2 parts, folded in the tidy-up (Stage 2) — each 
    <div class="oa-warn" style="background:#f0fdfa;color:#115e59">Jobs already booked keep the names that were on the team when they were booked. Changes apply from now.</div>
    <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" style="background:#0f766e" onclick="fitTeamSave(${n})">💾 Save team</button></div>`); fitTeamWarn(n); };
   const part1=function(n){ part0.apply(this,arguments); const t=fitTeam(n), w=$('fte-w'); if(!w) return;
-  w.insertAdjacentHTML('beforebegin',`<div class="field-group" style="margin-top:8px"><label>🚐 Vehicle</label><select id="fte-van" onchange="fyVanWarn(${n})"><option value="">No vehicle</option>${fyVans().map(v=>{ const o=fitData.teams.find(x=>x.van===v.id&&x.n!==n); return `<option value="${v.id}" ${t.van===v.id?'selected':''}>${esc(v.name)} · ${esc(v.reg)}${o?' — on Team '+o.n:''}</option>`; }).join('')}</select><div id="fte-vw"></div></div>`); };
+  try{ u141EditLead(n); }catch(e){ console.warn(e); }   // Update 141: is the leader one of the service men?
+  w.insertAdjacentHTML('beforebegin',`<div class="field-group" style="margin-top:8px"><label>🚐 Vehicle</label><select id="fte-van" onchange="fyVanWarn(${n})"><option value="">No vehicle</option>${u141VehOpts(n,t)}${fyVans().filter(v=>!/^vn:/.test(v.id)).length&&u141Veh&&u141Veh.length?'<optgroup label="🚐 Fitting vans (added on 👥 Teams)">':''}${fyVans().filter(v=>!/^vn:/.test(v.id)).map(v=>{ const o=fitData.teams.find(x=>x.van===v.id&&x.n!==n); return `<option value="${v.id}" ${t.van===v.id?'selected':''}>${esc(v.name)} · ${esc(v.reg)}${o?' — on Team '+o.n:''}</option>`; }).join('')}</select><div id="fte-vw"></div></div>`); };
   return part1.apply(this,arguments);
 }
 function fitTeamWarn(n){ const w=$('fte-w'); if(!w) return; const names=[$('fte-l').value,...[0,1,2,3].map(i=>$('fte-m'+i).value)].map(s=>s.trim()).filter(Boolean), out=[];
@@ -10031,8 +10061,11 @@ function fitTeamSave(n){   // 2 parts, folded in the tidy-up (Stage 2) — each 
   Object.assign(t,{leader,phone:$('fte-p').value.trim(),men,col:$('fte-col').value,inuse});
   fitSave(); closeModal(); fitRender(); toast(JSON.stringify([t.leader,t.men,t.inuse])===before?'Saved':'Team '+n+' saved — logged in 🕘 Team changes'); };
   const part1=function(n){ const sel=$('fte-van'), id=sel?sel.value:undefined, t=fitTeam(n), was=t.van||'';
+  const lmEl=$('fte-lm'), lm=lmEl&&!lmEl.disabled?lmEl.value:undefined, lmWas=(u141LeadOf(n)||{}).id||'';   // Update 141
   part0.apply(this,arguments);
   if(id===undefined||!$('modal-root')||$('modal-root').innerHTML.trim()) return;   // the team didn't save (e.g. no leader)
+  if(lm!==undefined&&lm!==lmWas) u141SetLead(n,lm||null);   // Update 141: the service man who leads this team
+  if(id&&/^vn:/.test(id)) u141VehIn(id);   // Update 141: a vehicle from the 🚗 Vehicles list
   if(id!==was){ fitData.teams.forEach(x=>{ if(x.n!==n&&x.van===id&&id){ x.van=''; fitData.log.unshift({at:fxNow(),by:oaWho(),text:`Team ${x.n} · 🚐 vehicle moved to Team ${n}`}); } });
     t.van=id; const v=fyVans().find(x=>x.id===id); fitData.log.unshift({at:fxNow(),by:oaWho(),text:`Team ${n} · 🚐 ${v?v.name+' · '+v.reg:'no vehicle'}`}); fitSave(); fitRender(); } };
   return part1.apply(this,arguments);
@@ -10817,10 +10850,10 @@ function fxWeekHtml(){   // 2 parts, folded in the tidy-up (Stage 2) — each pa
         runs.forEach(r=>items.push({b,c0:r[0],span:r.length,pm:b.time==='pm'})); });
       items.sort((a,b)=>a.c0-b.c0||(a.pm-b.pm)||(b.span-a.span));
       const lanes=[]; items.forEach(it=>{ let L=lanes.findIndex(l=>l.every(x=>it.c0>=x.c0+x.span||x.c0>=it.c0+it.span)); if(L<0){ lanes.push([]); L=lanes.length-1; } lanes[L].push(it); it.lane=L; });
-      const cells=days.map((v,i)=>{ const busy=items.some(it=>i>=it.c0&&i<it.c0+it.span); return `<div class="ft-cell fx-cell fy-bgc ${v===todayYmd()?'ft-today':''}" style="grid-column:${i+1}" data-team="${T.n}" data-day="${v}">${busy?'':'<div class="free">free</div>'}</div>`; }).join('');
+      const cells=days.map((v,i)=>{ const busy=items.some(it=>i>=it.c0&&i<it.c0+it.span); return `<div class="ft-cell fx-cell fy-bgc ${v===todayYmd()?'ft-today':''}" style="grid-column:${i+1}" data-team="${T.n}" data-day="${v}">${u141Cell(T.n,v,busy)}${busy?'':'<div class="free">free</div>'}</div>`; }).join('');
       const blocks=items.map(it=>`<div class="fy-slot" style="grid-column:${it.c0+1} / span ${it.span};grid-row:${it.lane+1}">${fxBlk(it.b,it.span)}</div>`).join('');
       const van=fyVanTxt(T.n);
-      return `<tr><td class="tm" style="border-left:5px solid ${T.col}"><b>Team ${T.n}</b><span>⭐ ${esc(T.leader)} · 👷 ${fitSize(T)}</span>${van?`<span class="fy-van">${esc(van)}</span>`:''}</td><td colspan="6" class="fy-trow-td"><div class="fy-trow"><div class="fy-bg">${cells}</div><div class="fy-fg">${blocks}</div></div></td></tr>`; }).join('');
+      return `<tr><td class="tm" style="border-left:5px solid ${T.col}"><b>Team ${T.n}</b><span>⭐ ${esc(T.leader)} · 👷 ${fitSize(T)}</span>${van?`<span class="fy-van">${esc(van)}</span>`:''}${u141Tm(T.n,days)}</td><td colspan="6" class="fy-trow-td"><div class="fy-trow"><div class="fy-bg">${cells}</div><div class="fy-fg">${blocks}</div></div></td></tr>`; }).join('');
   return `<div class="board fxboard"><table><thead><tr><th style="width:150px">Team</th>${days.map(v=>`<th style="cursor:pointer" onclick="fitDay='${v}';fxDV='day';fitRender()">${fitDL(v)}${v===todayYmd()?' · today':''}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="7" class="sub">No teams shown — tick a team on the left.</td></tr>'}</tbody></table></div>`; };
   const part1=function(){ return part0.apply(this,arguments).replace(/<td class="tm" style="border-left:5px solid #d97706"><b>Team 0<\/b><span>[^<]*<\/span>/,`<td class="tm f6tm" style="border-left:5px dashed #d97706"><b>${F6_LAB}</b><span>booked — pick a team</span>`).replace('<tr><td class="tm f6tm"','<tr class="f6row"><td class="tm f6tm"'); };
   return part1.apply(this,arguments);
@@ -10854,7 +10887,8 @@ function fxDropAsk(bid,team,day){   // 2 parts, folded in the tidy-up (Stage 2) 
   const part0=function(bid,team,day){ const b=fitData.bookings.find(x=>x.id===bid); if(!b) return; if(b.team===team&&fxDates(b)[0]===day) return; const o=oaFind(b.oid), T=fitTeam(team);
   if(b.second){ if(b.team===team){ b.only=[day]; b.start=day; b.days=1; fitSave(); fitRender(); toast('2nd crew moved to '+fitDL(day)); return; } }
   const main=b.second?fitBk(b.oid):b, ds=fxDates(main);
-  fxDropSt={bid:main.id,team,day,mode:team===main.team?'move':'add',ticks:ds.includes(day)?[day]:[ds[0]],floor:'keep'};
+  fxDropSt={bid:main.id,team,day,mode:team===main.team?'move':'add',ticks:ds.includes(day)?[day]:[ds[0]],floor:'change'};
+  if(fxDropSt.mode==='move'||(main.team===0&&team!==0)){ fxDropSt.mode='move'; fxDropGo(); return; }   // Update 140 — it just moves
   fxDropForm(); };
   // dragging a ❓ card onto a team = pick that team (move, not a 2nd crew)
   const part1=function(bid,team,day){ part0.apply(this,arguments); const b=fitData.bookings.find(x=>x.id===bid);
@@ -10869,7 +10903,7 @@ function fxDropForm(){   // 2 parts, folded in the tidy-up (Stage 2) — each pa
    ${other?`<div class="shch"><label class="${s.mode==='add'?'on':''}"><input type="radio" ${s.mode==='add'?'checked':''} onchange="fxDropSt.mode='add';fxDropForm()"> ➕ <b>Add Team ${s.team} as a 2nd crew</b><small>Team ${b.team} stays on it</small></label><label class="${s.mode==='move'?'on':''}"><input type="radio" ${s.mode==='move'?'checked':''} onchange="fxDropSt.mode='move';fxDropForm()"> ➡ <b>Move it to Team ${s.team}</b><small>Team ${b.team} comes off it</small></label></div>`:''}
    ${s.mode==='add'&&other?`<div class="field-group" style="margin-top:12px"><label>Which days is Team ${s.team} on?</label><div class="fx-filters" style="margin:0">${ds.map(v=>`<button class="${s.ticks.includes(v)?'on':''}" onclick="fxDropTick('${v}')">${s.ticks.includes(v)?'✔ ':''}${fitDL(v)}</button>`).join('')}</div><div class="oa-hint" style="margin-top:6px">Each crew only sees its own days on its phone.</div></div>
      <div class="field-group"><label>Team ${s.team} start time</label><select id="fx-dr-time"><option value="am">8:00 start</option><option value="pm">Afternoon</option><option value="any">Any time</option></select></div>`
-   :`<div class="fx-kv" style="margin:12px 0"><div>From</div><div>Team ${b.team} · ${fitDL(ds[0])}${ds.length>1?' – '+fitDL(ds.slice(-1)[0]):''}</div><div>To</div><div><b>Team ${s.team} · ${fitDL(nd[0])}${nd.length>1?' – '+fitDL(nd.slice(-1)[0]):''}</b></div><div>Crew</div><div>${esc(fitCrewTxt(T))}</div></div>${clash.length?`<div class="oa-warn">📅 Team ${s.team} already has another job on ${clash.map(fitDL).join(', ')} — it will be their 2nd job that day.</div>`:''}${s.day!==ds[0]?fyFloorQ(b,s.day,s.floor,"fxDropSt.floor"):''}`}
+   :`<div class="fx-kv" style="margin:12px 0"><div>From</div><div>Team ${b.team} · ${fitDL(ds[0])}${ds.length>1?' – '+fitDL(ds.slice(-1)[0]):''}</div><div>To</div><div><b>Team ${s.team} · ${fitDL(nd[0])}${nd.length>1?' – '+fitDL(nd.slice(-1)[0]):''}</b></div><div>Crew</div><div>${esc(fitCrewTxt(T))}</div></div>${clash.length?`<div class="oa-warn">📅 Team ${s.team} already has another job on ${clash.map(fitDL).join(', ')} — it will be their 2nd job that day.</div>`:''}`}
    <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" style="background:#0f766e" onclick="fxDropGo()">${s.mode==='add'&&other?`🔗 Add Team ${s.team} — ${s.ticks.length} day${s.ticks.length===1?'':'s'}`:'📅 Move job'}</button></div>`); fxModal('oa-wide'); };
   const part1=function(){ part0.apply(this,arguments); const s=fxDropSt, b=s&&fitData.bookings.find(x=>x.id===s.bid); const m=document.querySelector('#modal-root .modal');
   if(m&&b&&(b.team===0||s.team===0)){ const sh=m.querySelector('.shch'); if(sh) sh.remove(); } };
@@ -10881,7 +10915,7 @@ function fxDropGo(){ const s=fxDropSt, b=fitData.bookings.find(x=>x.id===s.bid),
     fitData.bookings=fitData.bookings.filter(x=>!(x.oid===b.oid&&x.second&&x.team===s.team));
     fitData.bookings.push({id:'b'+Date.now().toString(36),oid:b.oid,team:s.team,start:only[0],days:only.length,only,time:tm,second:true,crew:{leader:T.leader,men:T.men.slice()}});
     j.chat.push({who:'',at:now,text:`🔗 Team ${s.team} added as a 2nd crew on ${only.map(fitDL).join(', ')} by ${oaWho()}`,evt:true}); toast(`Team ${s.team} added as a 2nd crew`); }
-  else { fyMove(b,s.team,s.day,s.floor); toast('Moved'); }
+  else { fyMove(b,s.team,s.day,s.floor); const cl=u141Apply(b.oid); toast(`📅 Moved to Team ${s.team} · ${fitDL(s.day)}`+(cl?` — ${cl}`:''),cl?8000:undefined); }
   fitSave(); closeModal(); fitRender(); }
 // ⋮ drag the right edge to stretch / shorten
 function fxGrip(e,bid){ e.preventDefault(); e.stopPropagation(); const b=fitData.bookings.find(x=>x.id===bid); if(!b) return;
@@ -10999,7 +11033,7 @@ function fyOtSet(){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
 let fyND=null;
 function fyNewDate(){   // 3 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(bid){ const b=fitData.bookings.find(x=>x.id===bid); if(!b) return; const first=fxDates(b)[0];
-  fyND={bid,day:first,team:b.team,floor:'keep',month:ymd(new Date(parseYmd(first).getFullYear(),parseYmd(first).getMonth(),1))}; fyNDForm(); };
+  fyND={bid,day:first,team:b.team,floor:'change',month:ymd(new Date(parseYmd(first).getFullYear(),parseYmd(first).getMonth(),1))}; fyNDForm(); };
   const part1=function(){ if(u83Dept()) return u83No(); return part0.apply(this,arguments); };
   const part2=function(){ if(u85K()) return toast('The fitting manager does that'); return part1.apply(this,arguments); };
   return part2.apply(this,arguments);
@@ -11016,8 +11050,7 @@ function fyNDForm(){   // 4 parts, folded in the tidy-up (Stage 2) — each part
    <div class="fy-g2"><div><div class="field-group"><label>New install date</label><div class="fy-calh"><button class="wk-nav" onclick="fyND.month='${mv(-1)}';fyNDForm()">‹</button><b>${m.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</b><button class="wk-nav" onclick="fyND.month='${mv(1)}';fyNDForm()">›</button></div>
      <div class="fy-cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="fy-dw">${x}</div>`).join('')}${cal}</div><div class="oa-hint">Number = jobs Team ${s.team} already has that day · outlined = the job's days now · Sundays can't be picked</div></div></div>
    <div><div class="field-group"><label>Crew</label><div class="fy-crews">${crew}</div></div></div></div>
-   ${s.day!==ds[0]?fyFloorQ(b,s.day,s.floor,'fyND.floor'):''}
-   <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" style="background:#0f766e" onclick="fyNDGo()">📅 Book Team ${s.team} · ${fitDL(nd[0])}${nd.length>1?' – '+fitDL(nd.slice(-1)[0]):''}</button></div>
+   ${s.team?u141BookBox(s.team,nd,b.oid):''}<div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" style="background:#0f766e" onclick="fyNDGo()">📅 Book Team ${s.team} · ${fitDL(nd[0])}${nd.length>1?' – '+fitDL(nd.slice(-1)[0]):''}</button></div>
    <div class="oa-hint" style="text-align:right">Office Administration's diary moves too. Only the fitting manager changes dates.</div>`); fxModal('oa-wide'); setTimeout(()=>{ const c=document.querySelector('.fy-crew.on'); if(c) c.scrollIntoView({block:'nearest'}); },0); };
   // 📅 Change date / crew (👷 Pick team): "❓ No team yet" as the first choice; picking a team keeps the dates
   const part1=function(){ part0.apply(this,arguments); const m=document.querySelector('#modal-root .modal'); if(!m) return; const s=fyND, list=m.querySelector('.fy-crews'); if(!list) return;
@@ -11033,7 +11066,7 @@ function fyNDGo(){   // 2 parts, folded in the tidy-up (Stage 2) — each part r
   const same=s.team===b.team&&s.day===fxDates(b)[0]; if(same&&!(o.cancel&&o.cancel.status==='open')){ closeModal(); return; }
   const cx=o.cancel&&o.cancel.status==='open'; if(!same) fyMove(b,s.team,s.day,s.floor,cx?'customer cancelled':'');
   if(cx){ o.cancel.status='rebooked'; o.cancel.doneAt=fxNow(); o.cancel.doneBy=oaWho(); o.cancel.doneText=`📅 New date: ${fitDL(fxDates(b)[0])}${fxDates(b).length>1?' – '+fitDL(fxDates(b).slice(-1)[0]):''} · Team ${b.team}`; if(!o.cancel.seenAt) o.cancel.seenAt=fxNow(); oaSave(); }
-  fitSave(); closeModal(); fitRender(); toast(`Booked: ${b.team===0?'❓ No team yet':'Team '+b.team} · ${fitDL(fxDates(b)[0])}`); };
+  u141Apply(b.oid); fitSave(); closeModal(); fitRender(); toast(`Booked: ${b.team===0?'❓ No team yet':'Team '+b.team} · ${fitDL(fxDates(b)[0])}`); };
   const part1=function(){ const s=fyND, b=s&&fitData.bookings.find(x=>x.id===s.bid), oid=b&&b.oid, had=oid&&fitFJ(oid).hold; const r=part0.apply(this,arguments); try{ if(had&&fitBk(oid)){ u93Clear(oid); fitSave(); } }catch(e){} return r; };
   return part1.apply(this,arguments);
 }
@@ -11279,7 +11312,7 @@ function prodLoad(){   // 3 parts, folded in the tidy-up (Stage 2) — each part
   const part2=async function(){ const r=await part1.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u91&&u83Can('state')){ prodLoad.u91=1; if(u91Dedupe()){ prodQueue(); prodRefresh(); } } }catch(e){ console.warn(e); } return r; };
   return part2.apply(this,arguments);
 }
-function prodRefresh(){ try{ renderDeptBar(); }catch(e){} try{ if(oaOn&&!document.querySelector('#modal-root .modal')) oaRender(); }catch(e){} try{ if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }catch(e){} prodPill(); }
+function prodRefresh(){ try{ u141Sync(); }catch(e){} try{ renderDeptBar(); }catch(e){} try{ if(oaOn&&!document.querySelector('#modal-root .modal')) oaRender(); }catch(e){} try{ if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }catch(e){} prodPill(); }
 function prodGate(el){ if(prodSt==='ready') return false; if(prodSt==='idle') setTimeout(()=>prodLoad(),0);
   el.innerHTML=prodSt==='nosql'
     ?`<div class="prod-gate"><div style="font-size:40px">🗄</div><h2>One step before Office Administration and Fitting can be used</h2><p>Run <b>update-74-production.sql</b> in Supabase → <b>SQL Editor</b> (once), then reload SashDash.</p><p class="sub">Office Administration and Fitting now save to the SashDash database instead of this browser. The sample data is gone.</p><button class="btn-outline" onclick="prodSt='idle';prodLoad()">↻ Try again</button></div>`
@@ -11575,7 +11608,8 @@ const PROD_ROLES={
   prod_alu:{kind:'dept',lab:'🔲 Aluminium',badge:'ALUMINIUM',btn:'Aluminium',ic:'🔲',depts:['alu'],tabs:[5]}};
 [1,2,3,4,5].forEach(n=>PROD_ROLES['prod_tab'+n]={kind:'tab',tab:n,lab:`📱 Tablet ${n} · ${U83_TABN[n]}`,badge:'TABLET '+n});
 function u83Role(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=function(){ return realMe&&PROD_ROLES[realMe.role]?realMe.role:null; };
+  const part0=function(){ if(u141On&&u141My()) return 'prod_team'+u141My();   // Update 141: a service man on his 🚚 Team n tab works as that team
+  return realMe&&PROD_ROLES[realMe.role]?realMe.role:null; };
   // {id, role, full_name} — the Production login Sean / Kenny is looking through; changes still save as them (realMe)
   const part1=function(){ if(prodAs&&realMe&&realMe.role==='admin'&&!previewing) return prodAs.role; return part0.apply(this,arguments); };
   return part1.apply(this,arguments);
@@ -11790,7 +11824,7 @@ function u85Cell(n){ if(u85Err==='sql') return `<div class="u85pw"><small>Run <b
     <div class="r"><button class="new" onclick="u85NewAsk(${n})">🔄 New password</button>${by?`<small>changed ${by}</small>`:''}</div></div>`; }
 function u85TeamsDom(){ const v=$('view-fit'); if(!v||!u85CanLogins()) return; const tb=v.querySelector('table.oa-table'); if(!tb||tb.querySelector('.u85h')) return;
   const hr=tb.querySelector('thead tr'); if(!hr) return; const th=document.createElement('th'); th.className='u85h'; th.style.width='270px'; th.textContent='🔐 Login · password'; hr.insertBefore(th,hr.children[4]||null);
-  tb.querySelectorAll('tbody tr').forEach(tr=>{ const m=tr.innerHTML.match(/login: team(\d+)/); const td=document.createElement('td'); if(m) td.innerHTML=u85Cell(+m[1]); tr.insertBefore(td,tr.children[4]||null); }); }
+  tb.querySelectorAll('tbody tr').forEach(tr=>{ const m=tr.dataset.team?[0,tr.dataset.team]:tr.innerHTML.match(/login: team(\d+)/); const td=document.createElement('td'); if(m) td.innerHTML=u141LeadOf(+m[1])?u141LoginCell(+m[1]):u85Cell(+m[1]); tr.insertBefore(td,tr.children[4]||null); }); }   // Update 141: a team led by a service man uses his own login
 function u85Log(text){ try{ (fitData.log=fitData.log||[]).unshift({at:new Date().toISOString(),by:oaWho(),text}); fitSave(); }catch(e){} }
 let u85Last='';
 function u85Copy(n){ try{ navigator.clipboard.writeText('Login: team'+n+'\nPassword: '+u85Last); toast('📋 Login and password copied'); }catch(e){ toast('Could not copy'); } }
@@ -12298,6 +12332,7 @@ function u108Html(o){   // 2 parts, folded in the tidy-up (Stage 2) — each par
       <div class="field-group"><label>Start</label><div class="fx-filters" style="margin:0"><button class="${F.time!=='pm'?'on':''}" onclick="u108F['${oid}'].time='am';fitRender()">🌅 Morning</button><button class="${F.time==='pm'?'on':''}" onclick="u108F['${oid}'].time='pm';fitRender()">🌇 Afternoon</button></div></div></div>
     <div class="field-group"><label>How long · crew size</label><div style="display:flex;gap:8px"><select onchange="fxDraft('${oid}').days=+this.value;fitSave();fitRender()">${[0.5,1,2,3,4,5].map(x=>`<option value="${x}" ${+d.days===x?'selected':''}>⏱ ${fitDaysTxt(x)}</option>`).join('')}</select><select onchange="fxDraft('${oid}').men=+this.value;fitSave()">${[1,2,3,4].map(x=>`<option value="${x}" ${+d.men===x?'selected':''}>👷 ${x}-man</option>`).join('')}</select></div></div>
     <div class="field-group"><label>Crew <span class="optional">— who's free ${dates.length>1?'those days':'that day'}</span></label><div class="u108teams">${teams}</div></div>
+    ${F.team?u141BookBox(F.team,dates,oid):''}
     <div class="ta-go" style="gap:8px"><button class="btn-primary" style="background:#be185d;flex:1" ${!F.team||day===0?'disabled':''} onclick="u108Book('${oid}')">📅 ${b?'Move to':'Book'} ${F.team?'Team '+F.team+' · '+fitDL(F.start):'— pick a crew'}</button>${b?`<button class="btn-outline" onclick="u108Un('${oid}')">✕ Unbook</button>`:''}</div>
     <div class="sub" style="margin-top:6px;font-size:12px">or <a href="#" onclick="event.preventDefault();u87Start('${oid}')">pick the day on the 📅 Diary</a> · the job still needs <b>🏭 Allocate to departments</b> before the factory sees it</div>`; };
   const part1=function(o){ let h=part0.apply(this,arguments); const F=u108Form(o.id);
@@ -12308,7 +12343,7 @@ function u108Html(o){   // 2 parts, folded in the tidy-up (Stage 2) — each par
   return part1.apply(this,arguments);
 }
 function u108Book(oid){ const F=u108Form(oid), d=fxDraft(oid), j=fitFJw(oid), was=j.isNew;
-  fitAllocate(oid); if(!fitAl) return; fitAl.team=F.team; fitAl.start=F.start; fitAl.time=F.time; fitAl.days=d.days||1; j.men=d.men; fitAlSave(); j.isNew=u121Mfg()?was:false; fitSave(); u108Tab='book'; fitRender(); }   // Update 121: Manufacturing hidden → booked = off To allocate
+  fitAllocate(oid); if(!fitAl) return; fitAl.team=F.team; fitAl.start=F.start; fitAl.time=F.time; fitAl.days=d.days||1; j.men=d.men; fitAlSave(); j.isNew=u121Mfg()?was:false; u141Apply(oid); fitSave(); u108Tab='book'; fitRender(); }   // Update 121: Manufacturing hidden → booked = off To allocate
 function u108Un(oid){ if(!confirm('Take this booking off the diary?')) return; const b=fitBk(oid); if(!b) return; fitData.bookings=fitData.bookings.filter(x=>x.id!==b.id); fxLog(oid,'📅',oaWho(),'Booking taken off (To allocate)'); delete u108F[oid]; fitSave(); fitRender(); toast('Unbooked'); }
 
 
@@ -13100,6 +13135,113 @@ function u121MfgSet(on){ if(!u121Admin()) return; if(on&&!confirm('Turn 🏭 Man
 let u121Ib=[], u121IbSt='idle', u121IbChan=null, u121IbClean=false; const u121IbUrl={};
 const U121_MAIL='sdw.orders.scan@gmail.com';
 function u121Mail(){ return (fitData&&fitData.cfg&&fitData.cfg.mail)||U121_MAIL; }
+// ════════ Update 141 — a service man who also leads a fitting team · 🚗 Vehicles list on 👥 Teams ════════
+// profiles.lead_team = the team he leads (set in Service → 👥 Manage team, or ✎ Edit Team in Fitting).
+// His own phone gets a 🚚 Team n button beside Service Department; tapping it shows that team's phone (no teamN login).
+// The Service Department sees his fitting days (svc_fit_days); Fitting sees his service calls (fit_lead_calls).
+let u141On=false, u141Fit=null, u141FitAt=0, u141Men=null, u141LC=null, u141Veh=null, u141VehErr='', u141SideAt=0, u141Busy=false, u141Pend={};
+function u141My(){ if(!realMe||realMe.role!=='serviceman'||previewing) return 0; const p=(typeof prof==='function'&&prof(realMe.id))||realMe; return +(p.lead_team||realMe.lead_team)||0; }
+// ── his phone ──
+function u141Go(){ const n=u141My(); if(!n) return;
+  if(job){ if(dirty&&!confirm('You have unsaved mark-up on this sheet. Leave without saving?')) return; dirty=false; closeJob(); }
+  u141On=true; try{ u84Classes(); }catch(e){} fitPhJob=null; fitPhTeam=n; fitOpen('phone'); window.scrollTo(0,0); }
+function u141Btn(on){ const n=u141My(); if(!n) return '';
+  const c=typeof fitData!=='undefined'&&fitData&&prodSt==='ready'?new Set(fitData.bookings.filter(b=>b.team===n&&fxDates(b).some(v=>v>=todayYmd())).map(b=>b.oid)).size:null;
+  return `<button class="dept-btn d-team ${on?'on':''}" onclick="u141Go()" title="Team ${n} — your fitting jobs"><span class="di">🚚</span>Team ${n}${c!=null?`<span class="dc">${c}</span>`:''}</button>`; }
+function u141Bar(bar){ const ds=deptsForMe(); bar.classList.remove('hidden');
+  bar.innerHTML=`<div class="dept-inner">${ds.map(d=>{ const dj=dJobs(d).filter(j=>j.serviceman_id===me.id||coverOf(j).includes(me.id)), open=dj.filter(j=>!j.completed).length, news=dj.some(unreadForMe);
+    return `<button class="dept-btn d-${d}" onclick="setDept('${d}')" title="${DEPT[d].label}">${news?'<span class="dot"></span>':''}<span class="di">${DEPT[d].icon}</span>${DEPT[d].label}<span class="dc">${open}</span></button>`; }).join('')}${u141Btn(true)}</div>`;
+  try{ fySplitBar(); }catch(e){} }
+// ── Service Department: his fitting days ──
+async function u141LoadFit(force){ if(!sb||!realMe) return; const r0=realMe.role; if(!['admin','service_office'].includes(r0)&&!u141My()){ u141Fit=[]; return; }
+  if(!force&&u141Fit&&Date.now()-u141FitAt<120000) return; u141FitAt=Date.now();
+  try{ const r=await sb.rpc('svc_fit_days',{p_from:ymd(addDays(new Date(),-35)),p_to:ymd(addDays(new Date(),150))}); u141Fit=r.error?[]:(r.data||[]); }catch(e){ u141Fit=[]; } }
+function u141FitOn(tid,v){ return (u141Fit||[]).filter(x=>x.man===tid&&x.day===v); }
+function u141FitWk(tid,mon){ if(!mon) return []; return [0,1,2,3,4,5].map(i=>ymd(addDays(parseYmd(mon),i))).map(v=>({v,f:u141FitOn(tid,v)})).filter(x=>x.f.length); }
+function u141Calls(tid,v){ return jobs.filter(j=>j.serviceman_id===tid&&deptOf(j)==='calls'&&(siteOf(j)||{}).work_date===v); }
+function u141PortalBox(tid,mon){ const w=u141FitWk(tid,mon); if(!w.length) return '';
+  const rows=w.map(x=>{ const c=u141Calls(tid,x.v).length, ask=x.f.some(f=>f.ask==='ask'), both=x.f.some(f=>f.ask==='both');
+    return `<div class="u141fl ${c&&ask?'red':''}">🚚 <b>${esc(dayLabel(x.v))}</b> — fitting with Team ${x.f[0].team} · ${esc([...new Set(x.f.map(f=>f.title))].join(', '))}${c?(ask?` <span class="u141ask">📣 The fitting manager asked: move ${isOffice?'his':'your'} ${c} call${c>1?'s':''}</span>`:both?` <span class="u141both">${isOffice?'he does his':'you do your'} ${c} call${c>1?'s':''} too</span>`:` <span class="u141ask o">⚠ also ${c} service call${c>1?'s':''}</span>`):''}</div>`; }).join('');
+  return `<div class="u141box">${rows}<div class="u141sub">${isOffice?`Booked by the fitting manager — don't give ${esc(firstName(prof(tid).full_name))} service calls on those days.`:`Tap <b>🚚 Team ${w[0].f[0].team}</b> at the top for the fitting job.`}</div></div>`; }
+function u141Card(tid){ const mon=ymd(mondayOf(new Date())), w=[...u141FitWk(tid,mon),...u141FitWk(tid,ymd(addDays(parseYmd(mon),7)))].filter(x=>x.v>=todayYmd()); if(!w.length) return '';
+  const ask=w.filter(x=>x.f.some(f=>f.ask==='ask')&&u141Calls(tid,x.v).length);
+  return `<div class="cf-line"><span class="cf-chip u141chip" title="Fitting: ${esc(w.map(x=>dayLabel(x.v)).join(' · '))}">🚚 Team ${w[0].f[0].team}: ${w.length===1?esc(dayLabel(w[0].v)):w.length+' days'}</span>${ask.length?`<span class="cf-chip u141red" title="The fitting manager asked you to move his calls on ${esc(ask.map(x=>dayLabel(x.v)).join(', '))}">📣 Move calls: ${esc(dayLabel(ask[0].v))}${ask.length>1?' +'+(ask.length-1):''}</span>`:''}</div>`; }
+function u141AllocWarn(tid,v,men,load){ const f=u141FitOn(tid,v); if(!f.length) return '';
+  const free=men.filter(t=>t.id!==tid&&!u141FitOn(t.id,v).length&&!noJobs(t.id)).map(t=>({t,L:load(t.id,v)})).sort((a,b)=>a.L.hrs-b.L.hrs).slice(0,4);
+  return `<div class="u141warn">🚚 <b>${esc(firstName(prof(tid).full_name))} is fitting with Team ${f[0].team} on ${esc(dayLong(v))}</b><br>${esc([...new Set(f.map(x=>x.title))].join(', '))} · booked by the fitting manager${free.length?`<div class="u141free"><span>Free that day:</span>${free.map(x=>`<button class="jc-m" onclick="jaAlloc.tid='${x.t.id}';jaAllocRender()"><span class="avatar sm" style="--c:${esc(x.t.colour)}">${esc(initials(x.t.full_name))}</span>${esc(firstName(x.t.full_name))} <small>${x.L.n?x.L.n+' job'+(x.L.n>1?'s':''):'free'}</small></button>`).join('')}</div>`:''}<div class="u141sub">You can still give it to ${esc(firstName(prof(tid).full_name))} if he's doing both.</div></div>`; }
+// ── Service → 👥 Manage team ──
+function u141MtRow(p){ const on=!!p.lead_team;
+  return `<label class="u141mt" onclick="event.stopPropagation()"><input type="checkbox" class="tr-lead" ${on?'checked':''} onchange="this.parentNode.querySelector('.tr-leadn').disabled=!this.checked"> 🚚 Fitting team — ⭐ leads <select class="tr-leadn" ${on?'':'disabled'}>${Array.from({length:20},(_,i)=>`<option value="${i+1}" ${+p.lead_team===i+1?'selected':''}>Team ${i+1}</option>`).join('')}</select><span style="font-weight:600;color:#047857">one login · his phone shows his service jobs <u>and</u> the team's fitting jobs</span></label>`; }
+// ── Fitting: who leads, his service calls, the vehicles ──
+async function u141LoadFitSide(force){ if(!sb||!realMe||u141Busy||previewing||!['admin','prod_fit','prod_oa'].includes(realMe.role)) return;
+  if(!force&&Date.now()-u141SideAt<180000) return; u141Busy=true; u141SideAt=Date.now(); const before=JSON.stringify([u141Men,u141LC,u141Veh]);
+  try{ const f=ymd(addDays(new Date(),-35)), t=ymd(addDays(new Date(),150));
+    const [m,c,v]=await Promise.all([sb.rpc('fit_lead_men'),sb.rpc('fit_lead_calls',{p_from:f,p_to:t}),sb.rpc('fit_vehicle_list')]);
+    u141Men=m.error?null:(m.data||[]); u141LC=c.error?[]:(c.data||[]); u141Veh=v.error?null:(v.data||[]);
+    u141VehErr=v.error?(/fit_vehicle_list|function|schema cache/i.test(v.error.message)?'run update-141 in Supabase first':v.error.message):'';
+  }catch(e){ console.warn(e); } u141Busy=false; u141Sync();
+  if(JSON.stringify([u141Men,u141LC,u141Veh])!==before&&fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }
+setInterval(()=>{ try{ if(fitOn) u141LoadFitSide(); }catch(e){} },180000);
+function u141Sync(){ if(!u141Men||prodAs||typeof fitData==='undefined'||!fitData||prodSt!=='ready'||!u83Can('state')) return; let ch=false;
+  u141Men.forEach(m=>{ if(!m.lead_team) return; const t=fitTeam(m.lead_team); if(t&&m.full_name&&t.leader!==m.full_name){ fitData.log.unshift({at:fxNow(),by:oaWho(),text:`Team ${t.n} · leader: ${m.full_name} (🏠 service man)${t.leader?' (was '+t.leader+')':''}`}); t.leader=m.full_name; ch=true; } });
+  if(ch) fitSave(); }
+function u141LeadOf(n){ return (u141Men||[]).find(m=>+m.lead_team===+n)||null; }
+function u141CallsOn(n,v){ return (u141LC||[]).find(c=>+c.team===+n&&c.day===v)||null; }
+function u141LoginCell(n){ const L=u141LeadOf(n); return `<div class="u141lg">🔐 Uses ${esc(firstName(L.full_name))}'s own login<br><span>his phone shows Service Department and 🚚 Team ${n} — no team${n} login needed</span></div>`; }
+// ✎ Edit Team
+function u141LeadHint(n,L){ return L?`Team ${n}'s jobs show on <b>${esc(firstName(L.full_name))}'s own phone</b> (a 🚚 Team ${n} tab beside Service Department) — no team${n} login needed. The Service Department sees his fitting days.`:`Pick a service man and Team ${n}'s jobs go on his own phone — no team${n} login needed.`; }
+function u141EditLead(n){ const l=$('fte-l'); if(!l) return; const g=l.closest('.fx-g2'); if(!g) return; const L=u141LeadOf(n), men=u141Men;
+  const h=!men?`<div class="oa-hint" style="margin:-4px 0 10px">🏠 A service man can lead this team once <b>update-141</b> is run in Supabase.</div>`
+    :`<div class="field-group"><label>🏠 Is the leader one of the service men?</label><select id="fte-lm" onchange="u141LeadPick(${n})" ${prodAs?'disabled':''}><option value="">No — type his name above</option>${men.map(m=>`<option value="${m.id}" ${L&&L.id===m.id?'selected':''}>${esc(m.full_name)} — 🏠 Service man${m.lead_team&&+m.lead_team!==n?' (leads Team '+m.lead_team+' now)':''}</option>`).join('')}</select><div class="oa-hint" id="fte-lmh">${u141LeadHint(n,L)}</div></div>`;
+  g.insertAdjacentHTML('afterend',h);
+  if(L){ l.readOnly=true; const sub=document.querySelector('#modal-root .modal .sub'); if(sub&&/stays the same/.test(sub.textContent)) sub.innerHTML=`Login: <b>${esc(firstName(L.full_name))}'s own</b> — Team ${n}'s jobs show on his phone.`; } }
+function u141LeadPick(n){ const s=$('fte-lm'), l=$('fte-l'), m=(u141Men||[]).find(x=>x.id===s.value);
+  if(m){ l.value=m.full_name; l.readOnly=true; } else l.readOnly=false; const h=$('fte-lmh'); if(h) h.innerHTML=u141LeadHint(n,m||null); fitTeamWarn(n); }
+async function u141SetLead(n,id){ try{ const r=await sb.rpc('set_team_lead',{p_team:n,p_man:id});
+    if(r.error){ toast('⚠ Leader not linked: '+r.error.message+(/set_team_lead|function|schema cache/i.test(r.error.message)?' — run update-141 in Supabase first':''),9000); return; }
+    const m=(u141Men||[]).find(x=>x.id===id); u85Log(m?`Team ${n} · 🏠 led by ${m.full_name} — his own login`:`Team ${n} · leader is no longer a service man`);
+    try{ if(realMe.role==='admin') loadData(); }catch(e){} await u141LoadFitSide(true); fitRender(); }catch(e){ console.warn(e); } }
+// 🚗 vehicles from the Vehicles page
+function u141VehName(v){ return v.make||(v.kind==='car'?'Car':'Van'); }
+function u141VehOpts(n,t){ let h=''; const cur=t.van&&/^vn:/.test(t.van)?fyVans().find(v=>v.id===t.van):null;
+  if(u141Veh&&u141Veh.length) h=`<optgroup label="🚗 From your Vehicles list">${u141Veh.map(v=>{ const id='vn:'+v.id, o=fitData.teams.find(x=>x.van===id&&x.n!==n); return `<option value="${id}" ${t.van===id?'selected':''}>${v.kind==='car'?'🚗':'🚐'} ${esc(u141VehName(v))} · ${esc(v.reg)}${o?' — on Team '+o.n:''}</option>`; }).join('')}</optgroup>`;
+  else if(u141VehErr) h=`<option disabled>🚗 Vehicles list — ${esc(u141VehErr)}</option>`;
+  else if(!u141Veh) h=`<option disabled>🚗 Vehicles list loading…</option>`;
+  else h=`<option disabled>🚗 No vehicles on the Vehicles page yet</option>`;
+  if(cur&&!(u141Veh||[]).some(v=>'vn:'+v.id===cur.id)) h+=`<option value="${cur.id}" selected>${esc(cur.name)} · ${esc(cur.reg)}</option>`;
+  return h; }
+function u141VehIn(id){ const v=(u141Veh||[]).find(x=>'vn:'+x.id===id); if(!v) return; const vans=fyVans(), e=vans.find(x=>x.id===id), name=u141VehName(v);
+  if(!e) vans.push({id,name,reg:v.reg,note:'🚗 from the Vehicles list'}); else Object.assign(e,{name,reg:v.reg}); }
+// 📅 Fitting diary: the leader's service calls
+function u141Cell(n,v,busy){ const c=u141CallsOn(n,v), L=u141LeadOf(n); if(!c||!L||busy) return '';
+  return `<div class="u141cs" title="${esc(c.names||'')}">🏠 ${esc(firstName(L.full_name))}: ${c.n} service call${c.n>1?'s':''}</div>`; }
+function u141Tm(n,days){ const L=u141LeadOf(n); if(!L) return '';
+  const out=days.map(v=>{ const c=u141CallsOn(n,v); if(!c) return ''; const bs=fitData.bookings.filter(b=>b.team===n&&fxDates(b).includes(v)); if(!bs.length) return '';
+    const how=bs.map(b=>b.svcAsk&&b.svcAsk.how).find(Boolean)||'';
+    return `<button class="u141clash ${how}" onclick="event.stopPropagation();u141Ask(${n},'${v}')" title="${esc(c.names||'')} — click to choose">${how==='ask'?'📣':how==='both'?'✓':'⚠'} ${esc(fitDL(v).split(',')[0])}: ${c.n} service call${c.n>1?'s':''}${how==='ask'?' — asked to move':how==='both'?' — does both':' — clash'}</button>`; }).join('');
+  return `<span class="u141b">🏠 ${esc(firstName(L.full_name))} also on service</span>${out}`; }
+function u141Opts(key,cur,nm){ const on=k=>cur===k?'on':'', ck=k=>cur===k?'checked':'', ch=k=>`u141Pend['${key}']='${k}';this.closest('.u141opts').querySelectorAll('.u141opt').forEach(l=>l.classList.toggle('on',l.contains(this)))`;
+  return `<div class="u141opts"><label class="u141opt ${on('ask')}"><input type="radio" name="u141-${key}" value="ask" ${ck('ask')} onchange="${ch('ask')}"> <b>Ask the Service Department to move his calls</b><small>they see 📣 on ${esc(nm)}'s day and give the calls to another man or day</small></label>
+   <label class="u141opt ${on('both')}"><input type="radio" name="u141-${key}" value="both" ${ck('both')} onchange="${ch('both')}"> <b>${esc(nm)} does both</b><small>his calls stay with him</small></label></div>`; }
+function u141BookBox(n,dates,key){ const L=u141LeadOf(n); if(!L) return ''; const cs=dates.map(v=>({v,c:u141CallsOn(n,v)})).filter(x=>x.c); if(!cs.length) return '';
+  const nm=firstName(L.full_name), b=fitData.bookings.find(x=>x.oid===key&&x.team===n&&x.svcAsk);
+  return `<div class="u141warn">🏠 <b>${esc(nm)} has service calls: ${cs.map(x=>`${x.c.n} on ${esc(fitDL(x.v))}`).join(', ')}</b><div class="u141sub">${esc(cs.map(x=>x.c.names).join(' · '))}</div>${u141Opts(key,u141Pend[key]||(b&&b.svcAsk.how)||'ask',nm)}</div>`; }
+function u141Ask(n,v){ const c=u141CallsOn(n,v), L=u141LeadOf(n); if(!c||!L) return; const bs=fitData.bookings.filter(b=>b.team===n&&fxDates(b).includes(v)); if(!bs.length) return;
+  const key='d'+n+v.replace(/-/g,''), how=bs.map(b=>b.svcAsk&&b.svcAsk.how).find(Boolean)||'ask'; u141Pend[key]=how;
+  openModal(`<h2>🏠 ${esc(firstName(L.full_name))} has ${c.n} service call${c.n>1?'s':''} on ${esc(fitDL(v))}</h2><div class="u141sub" style="margin:-6px 0 10px">${esc(c.names||'')}</div>
+   <div class="fx-kv" style="margin-bottom:8px"><div>Fitting</div><div><b>Team ${n}</b> · ${bs.map(b=>esc(oaTitle(oaFind(b.oid)||{})||'')).join(', ')}</div></div>${u141Opts(key,how,firstName(L.full_name))}
+   <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" style="background:#0f766e" onclick="u141AskSet(${n},'${v}','${key}')">💾 Save</button></div>`); }
+function u141AskSet(n,v,key){ const how=u141Pend[key]||'ask'; delete u141Pend[key];
+  fitData.bookings.filter(b=>b.team===n&&fxDates(b).includes(v)).forEach(b=>{ u141Pend[b.oid]=how; u141Apply(b.oid); });
+  fitSave(); closeModal(); fitRender(); toast(how==='ask'?'📣 The Service Department is asked to move his calls':'✓ He does both'); }
+// after a booking: note the clash on the booking (the Service Department sees it through svc_fit_days)
+function u141Apply(oid){ let msg=''; try{ fitData.bookings.filter(b=>b.oid===oid&&b.team).forEach(b=>{ const L=u141LeadOf(b.team), cd=L?fxDates(b).filter(v=>u141CallsOn(b.team,v)):[];
+      if(!cd.length){ if(b.svcAsk) delete b.svcAsk; return; }
+      const same=!!b.svcAsk&&JSON.stringify(b.svcAsk.days)===JSON.stringify(cd), how=u141Pend[oid]||(same?b.svcAsk.how:'ask'); if(same&&how===b.svcAsk.how) return;
+      b.svcAsk={how,days:cd,at:fxNow(),by:oaWho()}; const k=cd.reduce((a,v)=>a+u141CallsOn(b.team,v).n,0), nm=firstName(L.full_name);
+      msg=how==='ask'?`📣 ${nm} has ${k} service call${k>1?'s':''} then — the Service Department is asked to move them`:`${nm} does his ${k} service call${k>1?'s':''} too`;
+      fxLog(oid,'🏠',oaWho(),msg); }); delete u141Pend[oid]; }catch(e){ console.warn(e); } return msg; }
+
 // Update 139 — the scan-to-email address shown big at the top of 📥 To allocate, so everyone knows where to send orders
 function u121MailBar(){ return `<div class="u121mbar"><span class="u121mb-ic">📧</span><div class="u121mb-tx"><div class="u121mb-t">Email or scan orders to</div><div class="u121mb-a">${esc(u121Mail())}</div><div class="u121mb-s">PDFs or photos of the order sheets · from the copier, a phone or any email · they land in 📥 Scanned in below within about 5 minutes</div></div><button class="u121mb-cp" onclick="u121MailCopy()">📋 Copy address</button><button class="u121mb-how" onclick="u121MailBox()">How to set up the copier</button></div>`; }
 function u121MailCopy(){ const a=u121Mail(); try{ navigator.clipboard.writeText(a).then(()=>toast('📋 Copied '+a),()=>toast('✉ '+a,6000)); }catch(e){ toast('✉ '+a,6000); } }
