@@ -678,7 +678,7 @@
     :is(#view-oa,#view-fit,.fxm) .fy-lrow{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;margin-bottom:8px}:is(#view-oa,#view-fit,.fxm) .fy-lrow>span{font-weight:800;font-size:13px;color:var(--slate)}:is(#view-oa,#view-fit,.fxm) .fy-lrow input,:is(#view-oa,#view-fit,.fxm) .fy-lrow select{padding:9px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:15px}
     :is(#view-oa,#view-fit,.fxm) .fy-lpick{display:flex;gap:6px;flex-wrap:wrap}:is(#view-oa,#view-fit,.fxm) .fy-lpick button{border:2px solid var(--border);background:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;cursor:pointer;color:var(--navy)}:is(#view-oa,#view-fit,.fxm) .fy-lpick button.on{border-color:#dc2626;background:#dc2626;color:#fff}:is(#view-oa,#view-fit,.fxm) .fy-lpick button.on .fy-rb{color:#fff}
     :is(#view-oa,#view-fit,.fxm) .fy-yph{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}:is(#view-oa,#view-fit,.fxm) .fy-yph img{width:70px;height:54px;object-fit:cover;border-radius:6px}:is(#view-oa,#view-fit,.fxm) .fy-yadd{border:2px dashed #94a3b8;background:#fff;border-radius:8px;padding:10px 12px;font-weight:800;cursor:pointer;text-transform:none!important;letter-spacing:0!important;font-size:14px;color:var(--navy);margin:0}
-    :is(#view-oa,#view-fit,.fxm) .afy{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px}:is(#view-oa,#view-fit,.fxm) .aft{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;padding:6px 8px;font-size:12.5px}:is(#view-oa,#view-fit,.fxm) .afy>b,:is(#view-oa,#view-fit,.fxm) .aft>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+    :is(#view-oa,#view-fit,.fxm) .afq{font-size:12.5px;line-height:1.45;margin:2px 0}:is(#view-oa,#view-fit,.fxm) .afq>b{color:#9a3412}:is(#view-oa,#view-fit,.fxm) .afy{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px}:is(#view-oa,#view-fit,.fxm) .aft{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;padding:6px 8px;font-size:12.5px}:is(#view-oa,#view-fit,.fxm) .afy>b,:is(#view-oa,#view-fit,.fxm) .aft>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
     :is(#view-oa,#view-fit,.fxm) /* team phone */
     .fy-phw{margin-top:5px;background:#fef3c7;color:#92400e;border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:800}:is(#view-oa,#view-fit,.fxm) .fy-phw.red{background:#dc2626;color:#fff}
     :is(#view-oa,#view-fit,.fxm) .ft-phh .fy-logo .fy-lt{font-size:15px}
@@ -2694,7 +2694,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-14-1700';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-14-1730';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -10307,7 +10307,7 @@ function fitReport(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
    <h2>What was fitted</h2><table><tr><th>Item</th><th>Qty</th><th>Job no.</th></tr>${j.lines.map(l=>`<tr><td>${esc(fxProdTxt(l).replace(/^\S+ /,''))}</td><td>${l.qty||1}</td><td>${esc(l.nums.join(' · '))}</td></tr>`).join('')}</table>
    ${j.sig?`<h2>Customer sign-off</h2><div class="box">${j.sig.name?'Signed by '+esc(j.sig.name):'Not signed — '+esc(j.sig.reason||'')} · ${oaDT(j.sig.at)}${j.sig.img?`<br><img src="${j.sig.img}" style="height:90px;margin-top:6px">`:''}</div>`:''}
    ${j.chat.some(m=>(m.photos||[]).length)?`<h2>Photos</h2>${j.chat.flatMap(m=>m.photos||[]).map(p=>`<img class="photo" src="${p}">`).join('')}`:''}
-   <h2>Conversation</h2>${j.chat.map(m=>m.evt?`<div class="evt">${esc(m.text)} · ${oaDT(m.at)}</div>`:`<div class="msg"><b>${esc(m.who)}</b> <span style="color:#64748b">${oaDT(m.at)}</span><br>${esc(m.text||'')}</div>`).join('')||'<div>No messages.</div>'}`); };   // replaced the original
+   ${fitConvHtml(j)}`); };   // replaced the original
   const part1=function(oid){ const j=fitFJ(oid);
   if(j&&j.qc&&qcHasSheet(j)&&!qcImg[qcImgKey(oid)]&&!qcCapturing){ const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to see the report'); return; }
     w.document.write('<p style="font-family:Arial;padding:20px">⏳ Getting the report ready — drawing the job sheet with the team\'s highlights…</p>');
@@ -10315,11 +10315,21 @@ function fitReport(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
   if(!j||!j.qc) return part0.apply(this,arguments);
   const keep=fyPrint; fyPrint=function(div,title,sub,body){ let b=body; const qh=qcReportHtml(oid), sg=qcSignBlock(j);
       b=b.replace(/<h2>Customer sign-off<\/h2><div class="box">[\s\S]*?<\/div>/,'');
-      const at=b.search(/<h2>(Photos|Conversation)<\/h2>/); b=(at>=0?b.slice(0,at)+qh+b.slice(at):b+qh).replace('<!--QC-SIGN-->',sg); b+=qcSheetPage(oid);
+      const at=b.search(/<h2>(Photos|Conversation)<\/h2>/); b=(at>=0?b.slice(0,at)+qh+b.slice(at):b+qh).replace('<!--QC-SIGN-->',sg);
       return keep.call(this,div,title,sub,b); };
   try{ return part0.apply(this,arguments); }finally{ fyPrint=keep; } };
   return part1.apply(this,arguments);
 }
+
+// Update 142: the printed report's Conversation — only messages typed by a fitter (team phone) or the service department.
+// The automatic lines (booked, moved, quality check, all done, result cleared…) and office messages are left out; nothing left → no section.
+function fitConvKind(m){ if(!m||m.evt) return null; const w=String(m.who||'');
+  if(/^Team \d+/.test(w)) return 'fit';
+  if(/service dep/i.test(w)||(typeof profiles!=='undefined'&&profiles.some(p=>p.role==='service_office'&&p.full_name&&w.startsWith(p.full_name)))) return 'svc';
+  return null; }
+function fitConvHtml(j){ const M=(j.chat||[]).filter(m=>fitConvKind(m)&&((m.text||'').trim()||(m.photos||[]).length)); if(!M.length) return '';
+  const tag=k=>k==='fit'?'<span style="background:#ccfbf1;color:#0f766e;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:4px;margin-left:4px">FITTER</span>':'<span style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:4px;margin-left:4px">SERVICE DEPT</span>';
+  return `<h2>Conversation</h2>${M.map(m=>`<div class="msg"><span style="color:#64748b">${esc(m.who)}${tag(fitConvKind(m))} · ${oaDT(m.at)}</span><br>${esc(m.text||'')}${(m.photos||[]).length?`<br>${m.photos.map(p=>`<img class="photo" src="${p}">`).join('')}`:''}</div>`).join('')}`; }
 
 // ── links into Office Administration ──
 function fitOaBox(oid){ if(!fitData) try{ fitLoad(); }catch(e){ return ''; } const o=oaFind(oid); if(!o||!o.stamps.factory) return ''; const b=fitBk(oid), j=fitFJ(oid), st=fitStatus(o);
@@ -10729,10 +10739,11 @@ function fxAfterHtml(){ const os=fyAfterList(), c=k=>os.filter(o=>fyAfterSt(o)==
     const acts= st==='fitted'?`<button class="btn-outline ft-sm" onclick="fitReport('${o.id}')">🖨 Report</button>`: st==='sd'?`<button class="btn-outline ft-sm" onclick="fitOpenJob('${o.id}')">Open</button>`:`<button class="btn-outline ft-sm" onclick="${b&&!['unf','snag'].includes(real)?`fyNewDate('${b.id}')`:`fitAllocate('${o.id}')`}">🗓 Re-book team</button><br><button class="btn-primary ft-sm" style="background:#be185d;margin-top:4px" onclick="fitSendSD('${o.id}')">➡ Mark for service dept</button>${y?`<br><button class="btn-outline ft-sm" style="margin-top:4px" onclick="fyYardClear('${o.id}')">✓ Yard note sorted</button>`:''}`;
     const team= j.out&&j.out.text?`<div class="aft"><b>🔧 Team ${b?b.team:''} on the day${j.out.at?' · '+oaDT(j.out.at):''}</b>${{unf:'⟲ Unfinished',snag:'⚠ Snag',done:'✅ All done'}[j.outcome]||''} — “${esc(j.out.text)}”${(j.out.photos||[]).length?' · 📷 '+j.out.photos.length:''}${j.sig&&j.sig.name?' · ✍️ signed':''}</div>`:'';
     const yard= y?`<div class="afy"><b>📝 From the yard · ${esc(y.by)} · ${oaDT(y.at)}</b>${esc(y.what)} — ${esc(y.line)} · “${esc(y.text)}”${(y.photos||[]).length?' · 📷 '+y.photos.length:''}</div>`:'';
+    const qcL=(j.qc&&j.qc.lines)||[], qcf=qcL.filter(qcBad).map(l=>`<div class="afq"><b>⚑ ${qcL.indexOf(l)+1}. ${esc(l.t)} — ${qcAnsTxt(l.ans)}</b>${l.note?' · '+esc(l.note):''}</div>`).join('');   // Update 142: the QC check's flagged lines
     return `<tr class="r ft-${st}" onclick="if(!event.target.closest('button'))fitOpenJob('${o.id}')"><td><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle"><b>${esc(oaTitle(o))}</b><div class="sub">${t.icon} ${t.label.replace(/s$/,'')} · Pg ${esc((o.pages||[]).join(' · '))}</div><div class="sub">${esc(oaPlace(o.type==='builder'?o.siteEir:o.eir)||oaWhere(o))}</div></span></td>
       <td>${b?`👷 Team ${b.team}<div class="sub">${esc(b.crew&&b.crew.leader||'')}</div>`:''}</td><td>${b?fxDates(b).map(fitDL).join('<br>'):''}</td>
       <td>${res}${y&&!['unf','snag','sd','fitted'].includes(real)?'<div class="sub" style="margin-top:4px">from the yard note — not fitted yet</div>':''}${j.sig?`<div class="sub" style="margin-top:4px">${j.sig.name?'✍️ Signed · '+esc(j.sig.name):'⚠️ Not signed'}</div>`:''}</td>
-      <td>${yard}${team}${!yard&&!team?'<span class="sub">—</span>':''}${j.sentSD?`<div class="sub">marked ${oaDate(j.sentSD.at)}</div>`:''}</td><td>${acts}</td></tr>`; }).join('');
+      <td>${yard}${team}${qcf}${!yard&&!team&&!qcf?'<span class="sub">—</span>':''}${j.sentSD?`<div class="sub">marked ${oaDate(j.sentSD.at)}</div>`:''}</td><td>${acts}</td></tr>`; }).join('');
   return `<div class="fx-h"><h2>🔧 After install</h2><span class="sub" style="color:var(--slate)">Every job a team has been out to — fitted, unfinished and snags — plus anything the yard flagged when loading</span></div>
    <div class="fx-filters">${f('all','All')}${f('unf','<span class="fy-rb">⟲</span> Re-book unfinished','background:#dbeafe;border-color:#93c5fd')}${f('snag','⚠ Snag','background:#fef3c7;border-color:#fcd34d')}${f('sd','🛠️ Marked for service dept','background:#fce7f3;border-color:#f9a8d4')}${f('fitted','✅ Fitted','background:#dcfce7;border-color:#86efac')}</div>
    <table class="oa-table"><thead><tr><th style="width:280px">Job</th><th style="width:140px">Team</th><th style="width:120px">Fitting day</th><th style="width:200px">Result</th><th>Yard note / team's report</th><th style="width:180px"></th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="sub">Nothing here.</td></tr>'}</tbody></table>
@@ -11906,7 +11917,8 @@ function u86Report(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
   try{ fitReport(oid); }finally{ fyPrint=keep; } if(!cap){ w.close(); return; }
   let body=cap.body, conv=''; const ci=body.indexOf('<h2>Conversation</h2>'); if(ci>=0){ conv=body.slice(ci+'<h2>Conversation</h2>'.length); body=body.slice(0,ci); }
   const R=u90Reports(oid), b=fitBk(oid);
-  const reps=`<h2 class="rh">🔧 Fitter's reports</h2>${R.length?R.map(x=>`<div class="rep ${x.cls}"><div class="rd">${new Date(x.at).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}<b>${new Date(x.at).toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'})}</b></div><div class="rt2">${esc(x.text)}</div></div>`).join(''):'<div class="box">No report from the team yet.</div>'}`;
+  const repTxt=t=>{ const k=String(t||'').indexOf(' — '); return k>0?`<b>${esc(t.slice(0,k))}</b>${esc(t.slice(k))}`:esc(t); };   // Update 142: the result word bold, the rest normal
+  const reps=`<h2 class="rh">🔧 Fitter's reports</h2>${R.length?R.map(x=>`<div class="rep ${x.cls}"><div class="rd">${new Date(x.at).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${new Date(x.at).toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'})}</div><div class="rt2">${repTxt(x.text)}</div></div>`).join(''):'<div class="box">No report from the team yet.</div>'}`;
   let photos=''; { const pi=body.indexOf('<h2>Photos</h2>'); if(pi>=0){ photos=body.slice(pi); body=body.slice(0,pi); } }   // photos go after the job sheets
   const wf=body.indexOf('<h2>What was fitted</h2>'), te=wf>=0?body.indexOf('</table>',wf):-1; if(te>=0) body=body.slice(0,te+8)+reps+body.slice(te+8); else { const kvEnd=body.indexOf('</div>',body.indexOf('<div class="kv">'))+6; body=body.slice(0,kvEnd)+reps+body.slice(kvEnd); }
   const S=u86Sheets(oid).filter(s=>s.n>0), parts=[];
@@ -11916,9 +11928,9 @@ function u86Report(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
       parts.push(`<div class="sh"><h3>📄 ${esc(s.name)}${H.length>1?` — page ${i+1} of ${H.length}`:''} · ✏️ marked up by the team</h3><img src="${pc.toDataURL('image/jpeg',.82)}"></div>`); }); }
   const sheets=parts.length?`<h2>Job sheets with the team's mark-ups</h2>${parts.join('')}`:'';
   const css=`${FY_PRINT_CSS}
-   h2.rh{font-size:19px;margin-top:14px}.rep{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:2px solid #cbd5e1;border-left-width:8px;border-radius:8px;padding:12px 14px;margin:8px 0;break-inside:avoid}
-   .rep .rd{font-size:13px;color:#475569}.rep .rd b{display:block;font-size:22px;color:#0f172a}.rep .rt2{font-size:19px;font-weight:700;line-height:1.35;color:#0f172a}
-   .rep.snag{border-color:#f59e0b;background:#fffbeb}.rep.unf{border-color:#3b82f6;background:#eff6ff}.rep.ok{border-color:#16a34a;background:#f0fdf4}.rep.clr{border-color:#94a3b8;background:#f8fafc}.rep.clr .rt2{font-size:15px;font-weight:600;color:#475569}
+   h2.rh{font-size:16px;margin-top:14px}.rep{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;border:1px solid #cbd5e1;border-left-width:4px;border-radius:6px;padding:4px 10px;margin:4px 0;break-inside:avoid}
+   .rep .rd{font-size:11px;color:#64748b;white-space:nowrap}.rep .rt2{font-size:12.5px;font-weight:400;line-height:1.35;color:#0f172a}
+   .rep.snag{border-color:#f59e0b;background:#fffbeb}.rep.unf{border-color:#3b82f6;background:#eff6ff}.rep.ok{border-color:#16a34a;background:#f0fdf4}.rep.clr{border-color:#94a3b8;background:#f8fafc}.rep.clr .rt2{color:#475569}
    .rph{margin:0 0 10px 164px}.sh{break-inside:avoid;margin:12px 0}.sh h3{font-size:14px;margin:0 0 6px}.sh img{width:100%;max-height:245mm;object-fit:contain;border:1px solid #cbd5e1}
    .conv .msg{font-size:15px;padding:8px 0;line-height:1.45}.conv .evt{font-size:14px;padding:6px 9px;margin:5px 0;line-height:1.4;color:#334155}.conv{break-before:auto}
    img.photo{cursor:zoom-in;width:200px;height:150px}.lb{display:none;position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}.lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px;background:#fff}.lbb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lbb button{font-size:15px;font-weight:700;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;background:#fff}.lbb #lbm{color:#fff;font-size:14px}@media print{.lb{display:none!important}}`;
@@ -12457,7 +12469,8 @@ const QC_DEF=[['Windows missing','yes',1,1],['Doors missing','yes',1,1],['Plasti
   ['Glass broken / scratched','yes',1,1],['Handles OK','no',1,1],['Rubber gaskets OK on windows & doors','no',1,1],['Knocker / letterbox / knob missing','yes',1,1],
   ['Floors covered','no',1,0],['Alarm / blinds down (replacement works)','no',0,0],['Check finished floor level','',1,0],['Sign at front entrance','no',0,0],
   ['Any cladding needed','yes',1,1],['All fitted OK','no',1,0]];
-const QC_COLS=['#facc15','#f472b6','#4ade80','#60a5fa'];
+const QC_COLS=['#facc15','#f472b6','#4ade80','#60a5fa','#fb923c','#c084fc'], QC_COLN=['Yellow','Pink','Green','Blue','Orange','Purple'];   // Update 142: each flag gets its own colour, in order
+const QC_MAXPG=40;   // pages of the job sheet loaded for the quality check (was 8 before Update 142)
 function qcDefault(){ return {lines:QC_DEF.map((x,i)=>({id:'q'+(i+1),t:x[0],flag:x[1],req:!!x[2],pdf:!!x[3]})),comments:true,client:true,fitter:true,snag:false,at:null,by:''}; }
 PROD_STATE_KEYS.push('qc');
 function qcT(){ const q=fitData&&fitData.qc; return (q&&Array.isArray(q.lines))?q:qcDefault(); }
@@ -12481,7 +12494,7 @@ html.qc-open,html.qc-open body{overflow:hidden!important}
 #qc-root .qc-hint{margin:12px 14px 0;font-size:13px;color:#475569}#qc-root .qc-hint.f{color:#9a3412;font-weight:700}
 #qc-root .qc-tools{position:sticky;top:0;z-index:3;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #e2e8f0;margin-top:10px}
 #qc-root .qc-tool{display:flex;align-items:center;gap:5px;padding:9px 12px;border-radius:9px;font-weight:800;font-size:14px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font-family:inherit}#qc-root .qc-tool.on{background:#0f172a;color:#fff;border-color:#0f172a}
-#qc-root .qc-dot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1;cursor:pointer;padding:0}#qc-root .qc-dot.on{box-shadow:0 0 0 3px #0f172a}
+#qc-root .qc-coln{font-size:12.5px;font-weight:700;color:#475569}#qc-root .qc-dot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1;cursor:pointer;padding:0}#qc-root .qc-dot.on{box-shadow:0 0 0 3px #0f172a}
 #qc-root .qc-sheetbox{margin:8px 10px 0}#qc-root .qc-sheet{position:relative;background:#fff;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden}#qc-root .qc-sheet img,#qc-root .qc-sheet canvas.pg{display:block;width:100%}
 #qc-root .qc-ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
 #qc-root .qc-scroll{overflow-x:auto;overflow-y:hidden;border-radius:6px;-webkit-overflow-scrolling:touch}#qc-root .qc-scroll .qc-sheet{min-width:100%}
@@ -12584,20 +12597,22 @@ function qcStart(){ const f=fitOut, o=oaFind(f.oid); if(!o) return; const T=qcT(
   closeModal(); qcRender(); qcSheetLoad(); }
 function qcClose(){ if(!confirm('Stop the quality check for now?\n\nYour answers are kept on this phone. The job isn\'t finished until you sign off.')) return; qcDraftSave(); qcSheetPark(); $('qc-root')&&$('qc-root').remove(); document.documentElement.classList.remove('qc-open'); QW=null; fitRender(); }
 function qcN(){ return QW.lines.length; }
-function qcColFor(li){ const used=[]; QW.marks.forEach(m=>{ if(m.li!==li&&!used.includes(m.li)) used.push(m.li); }); const own=QW.marks.find(m=>m.li===li); if(own) return own.col; return QC_COLS[used.length%QC_COLS.length]; }
+function qcColFor(li){ const F=QW.lines.filter(l=>qcBad(l)&&l.pdf); let r=F.findIndex(l=>l.id===li); if(r<0) r=F.length; return QC_COLS[r%QC_COLS.length]; }   // 1st flag yellow, 2nd pink, 3rd green …
+function qcColName(c){ const i=QC_COLS.indexOf(c); return i<0?'':QC_COLN[i]; }
+function qcRecolour(){ QW.marks.forEach(m=>{ m.col=qcColFor(m.li); }); }
 function qcRender(){ if(!QW) return; let root=$('qc-root'); if(!root){ document.body.insertAdjacentHTML('beforeend','<div id="qc-root"></div>'); root=$('qc-root'); } document.documentElement.classList.add('qc-open');
-  qcSheetPark(); const o=oaFind(QW.oid), N=qcN(), i=QW.i; QW.max=Math.max(QW.max,i);
+  qcSheetPark(); qcRecolour(); const o=oaFind(QW.oid), N=qcN(), i=QW.i; QW.max=Math.max(QW.max,i);
   const dots=`<div class="qc-dots">${QW.lines.map((l,x)=>`<i class="${x===i?'c':qcBad(l)?'f':l.ans?'d':''} ${x>QW.max?'x':''}" title="${x+1}. ${esc(l.t)}" onclick="qcJump(${x})"></i>`).join('')}</div>`;
   const top=`<div class="qc-top"><div><small>${esc(fitWho(true))} · ${esc(o?oaTitle(o):'')}</small><b>✅ Quality check</b></div><button class="qc-x" onclick="qcClose()">✕ Stop</button></div>`;
   let body='', foot='';
   if(i<N){ const l=QW.lines[i], bad=qcBad(l), sh=bad&&l.pdf, mine=QW.marks.filter(m=>m.li===l.id).length;
-    if(sh&&!QW.col) QW.col=qcColFor(l.id);
+    if(sh) QW.col=qcColFor(l.id);
     const ab=(a,lab)=>`<button class="qc-ab ${l.ans===a?'on':''} ${l.ans===a&&bad?'bad':''} ${a==='na'?'na':''}" onclick="qcAns('${a}')">${lab}</button>`;
     const legend=()=>{ const ids=[...new Set(QW.marks.map(m=>m.li))]; return ids.length?`<div class="qc-keys">${ids.map(id=>{ const x=QW.lines.findIndex(q=>q.id===id), m=QW.marks.find(q=>q.li===id); return `<span><i class="qc-sw" style="background:${m.col}"></i>${x+1} · ${esc((QW.lines[x]||{}).t||'')}${id===l.id?' — this question':' (locked)'}</span>`; }).join('')}</div>`:''; };
     body=`<div class="qc-qn"><span class="qc-b">${i+1} of ${N}</span><span class="t ${bad?'f':''}">${bad?'⚑ '+esc(l.t)+' — '+qcAnsTxt(l.ans):l.req?'Required':'Optional — can be skipped'}${l.extra?' · added for this job':''}</span></div>${dots}
      <div class="qc-q">${esc(l.t)}${l.req?' <span class="r">*</span>':''}</div><div class="qc-abs">${ab('yes','Yes')}${ab('no','No')}${ab('na','N/A')}</div>
      ${bad?`<div class="qc-hint f">⚑ ${sh?'Highlight it on the job sheet, and/or say what\'s wrong below.':'Say what\'s wrong below — add a photo if it helps.'}</div>`:l.ans?'<div class="qc-hint">✔ Note and photo are optional.</div>':''}
-     ${sh?`<div class="qc-tools"><span class="qc-tool on" title="Highlighter">▮ Highlighter</span>${QC_COLS.map(c=>`<button class="qc-dot ${QW.col===c?'on':''}" style="background:${c}" onclick="qcCol('${c}')" title="Colour"></button>`).join('')}<span style="flex:1"></span><button class="qc-tool" id="qc-undo" onclick="qcUndo()" ${mine?'':'disabled style="opacity:.45"'}>↶ Undo</button></div>
+     ${sh?`<div class="qc-tools"><span class="qc-tool on" title="Highlighter">▮ Highlighter</span><span class="qc-dot on" style="background:${QW.col}" title="This flag's colour"></span><span class="qc-coln">${qcColName(QW.col)} — this flag's colour</span><span style="flex:1"></span><button class="qc-tool" id="qc-undo" onclick="qcUndo()" ${mine?'':'disabled style="opacity:.45"'}>↶ Undo</button></div>
        <div class="qc-sheetbox" id="qc-slot"></div><div id="qc-legend">${legend()}</div><div class="qc-hint" style="margin-top:6px">📄 ${QW.sheetRef&&QW.sheetRef.v>1?'Job sheet v'+QW.sheetRef.v+' (the latest)':'Job sheet'} · one finger highlights · two fingers zoom and move · ＋ to zoom in for finer marks</div>`:(!bad&&QW.marks.length?legend().replace('class="qc-keys"','class="qc-keys" title="Marked on the job sheet so far"'):'')}
      ${l.ans?`<div class="qc-np"><textarea class="${bad?'f':''}" placeholder="${bad?'What\'s wrong? e.g. which window, what\'s needed':'Note (optional)'}" oninput="qcNote(this.value)">${esc(l.note||'')}</textarea>
        <div class="qc-phs">${(l.photos||[]).map((p,x)=>`<span class="rm"><img src="${p}"><b onclick="qcPhDel(${x})">✕</b></span>`).join('')}<label class="qc-btn" for="qc-pf">📷 ${(l.photos||[]).length?'Add another':'Add photo'}</label><input type="file" id="qc-pf" accept="image/*" multiple style="display:none" onchange="qcPhotos(this.files)"></div></div>`:''}
@@ -12620,15 +12635,14 @@ function qcPhDel(x){ const l=QW.lines[QW.i]; l.photos.splice(x,1); qcDraftSave()
 function qcAddLine(){ const t=(prompt('What else needs checking on this job?')||'').trim(); if(!t) return;
   const bad=confirm(`"${t}"\n\nIs this something that should be OK?\n\nOK = it's a problem when the answer is No (e.g. "Sills sealed")\nCancel = it's a problem when the answer is Yes (e.g. "Trims missing")`);
   QW.lines.push({id:'x'+Date.now().toString(36),t,flag:bad?'no':'yes',req:true,pdf:true,ans:null,note:'',photos:[],extra:true}); QW.max=Math.max(QW.max,qcN()-1); qcDraftSave(); qcRender(); toast(`Added as line ${qcN()} of ${qcN()}`); }
-function qcCol(c){ QW.col=c; const l=QW.lines[QW.i]; QW.marks.forEach(m=>{ if(m.li===l.id) m.col=c; }); qcDraftSave(); qcRender(); }
 function qcUndo(){ const l=QW.lines[QW.i]; for(let x=QW.marks.length-1;x>=0;x--) if(QW.marks[x].li===l.id){ QW.marks.splice(x,1); break; } qcDraftSave(); qcInkDraw(); qcBits(); }
 
 // ── the job sheet: rendered once per check, every page, kept in a holder and moved onto each question that needs it ──
 function qcSheetSrc(oid){ const L=(typeof u88Latest==='function')?u88Latest(oid):{key:'scan',v:1}; return {key:L.key,v:L.v||1,blob:L.blob||null}; }   // the same latest job sheet the team sees on the phone — never cutting lists
 async function qcSrc(oid,ref){ return u86Src(oid,ref&&ref.blob?ref.blob:'scan'); }
 // pages of the sheet: rendered sharp for the zoom it's shown at, but never more than about 28 million pixels in all (phones run out of memory)
-async function qcDoc(src){ if(src&&(/pdf/.test(src.type||'')||!/image/.test(src.type||''))){ if(!window.pdfjsLib) throw new Error('The PDF viewer didn\'t load — check the internet');
-    const doc=await pdfjsLib.getDocument(src.url).promise, n=Math.min(doc.numPages,8), pg=[]; for(let p=1;p<=n;p++) pg.push(await doc.getPage(p)); return {pdf:true,pg}; }
+async function qcDoc(src,max){ if(src&&(/pdf/.test(src.type||'')||!/image/.test(src.type||''))){ if(!window.pdfjsLib) throw new Error('The PDF viewer didn\'t load — check the internet');
+    const doc=await pdfjsLib.getDocument(src.url).promise, n=Math.min(doc.numPages,max||QC_MAXPG), pg=[]; for(let p=1;p<=n;p++) pg.push(await doc.getPage(p)); return {pdf:true,pg}; }
   if(src){ const im=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src.url; }); if(!im) throw new Error('Couldn\'t open the picture'); return {pdf:false,im}; }
   return null; }
 async function qcDraw(d,W){ const out=[];
@@ -12708,8 +12722,8 @@ function qcFinish(){ const q=QW; if(!q) return; const miss=q.lines.findIndex(l=>
     if(cant) sig={name:'',reason:$('qc-why').value,at:now};
     else { if(!(c&&c._ink)) return toast('The customer needs to sign — or tap "Customer can\'t sign?"'); if(!name){ $('qc-cname').focus(); return toast('Enter the customer\'s name'); } sig={name,img:c.toDataURL('image/png'),at:now}; } }
   if(q.set.fitter){ const c=$('qc-fpad'), name=($('qc-fname').value||'').trim(); if(!(c&&c._ink)) return toast('The team leader needs to sign'); if(!name){ $('qc-fname').focus(); return toast('Enter the team leader\'s name'); } fsig={name,img:c.toDataURL('image/png'),at:now}; }
-  const j=fitFJw(q.oid), L=q.lines, bad=L.filter(qcBad), req=L.filter(l=>l.req);
-  j.qc={v:1,at:now,by:fitWho(true),k:q.k,lines:L.map(l=>({id:l.id,t:l.t,flag:l.flag,req:l.req,pdf:l.pdf,ans:l.ans||null,note:(l.note||'').trim(),photos:l.photos||[],extra:!!l.extra})),
+  qcRecolour(); const j=fitFJw(q.oid), L=q.lines, bad=L.filter(qcBad), req=L.filter(l=>l.req);
+  j.qc={v:1,at:now,by:fitWho(true),k:q.k,pages:q.doc?(q.doc.pdf?q.doc.pg.length:1):null,lines:L.map(l=>({id:l.id,t:l.t,flag:l.flag,req:l.req,pdf:l.pdf,ans:l.ans||null,note:(l.note||'').trim(),photos:l.photos||[],extra:!!l.extra})),
     marks:q.marks,sheet:q.sheetKey,sheetV:q.sheetRef?q.sheetRef.v:1,sheetBlob:q.sheetRef?q.sheetRef.blob:null,comments:(q.comments||'').trim(),fsig,set:q.set};
   j.chat.push({who:'',at:now,text:`✅ Quality check by ${fitWho(true)} — ${req.filter(l=>l.ans).length} of ${req.length} required answered${bad.length?' · ⚑ '+bad.length+' to check: '+bad.map(l=>l.t+' ('+qcAnsTxt(l.ans)+(l.note?' — '+l.note:'')+')').join('; '):' · nothing flagged'}`,evt:true});
   qcDraftDrop(q.oid); qcSheetPark(); $('qc-root')&&$('qc-root').remove(); document.documentElement.classList.remove('qc-open'); QW=null; fitOutSave(sig); }
@@ -12718,27 +12732,39 @@ function qcFinish(){ const q=QW; if(!q) return; const miss=q.lines.findIndex(l=>
 const qcImg={};
 function qcHasSheet(j){ return !!(j&&j.qc&&(j.qc.marks||[]).length); }
 function qcImgKey(oid){ const q=fitFJ(oid).qc; return oid+'|'+(q?q.at:'')+'|'+(q?(q.marks||[]).length:0); }
-async function qcEnsure(oid){ const j=fitFJ(oid); if(!qcHasSheet(j)) return; const k=qcImgKey(oid); if(qcImg[k]) return;
-  try{ const src=await qcSrc(oid,{blob:j.qc.sheetBlob||null}); if(!src) throw new Error('The job sheet isn\'t on SashDash'); const pages=await qcPages(src,1200); if(!pages.length) throw new Error('empty');
-    const H=pages.reduce((a,c)=>a+c.height,0), c=document.createElement('canvas'); c.width=1200; c.height=H; const x=c.getContext('2d'); let y=0; pages.forEach(p=>{ x.drawImage(p,0,y); y+=p.height; });
-    qcDrawMarks(x,c.width,c.height,j.qc.marks); qcImg[k]={url:c.toDataURL('image/jpeg',.86)}; }
+async function qcEnsure(oid){ const j=fitFJ(oid); if(!qcHasSheet(j)) return; const k=qcImgKey(oid); if(qcImg[k]) return;   // Update 142: one picture per highlighted page, per flag
+  try{ const src=await qcSrc(oid,{blob:j.qc.sheetBlob||null}); if(!src) throw new Error('The job sheet isn\'t on SashDash');
+    const d=await qcDoc(src,j.qc.pages||8); if(!d) throw new Error('The job sheet is empty');   // checks before Update 142 were marked on the first 8 pages
+    const W=1000, hs=d.pdf?d.pg.map(p=>{ const v=p.getViewport({scale:1}); return W*v.height/v.width; }):[W*d.im.naturalHeight/d.im.naturalWidth];
+    const H=hs.reduce((a,h)=>a+h,0), top=[]; hs.reduce((a,h,i)=>{ top[i]=a; return a+h; },0);
+    const pgOf=y=>{ const px=y*H; for(let i=hs.length-1;i>=0;i--) if(px>=top[i]) return i; return 0; };
+    const by={}; j.qc.marks.forEach(m=>{ new Set((m.pts||[]).map(p=>pgOf(p[1]))).forEach(i=>{ const f=by[m.li]=by[m.li]||{}; (f[i]=f[i]||[]).push(m); }); });
+    const base={}, pageCv=async i=>base[i]||(base[i]=(await qcDraw(d.pdf?{pdf:true,pg:[d.pg[i]]}:d,W))[0]);
+    const flags={}; for(const li of Object.keys(by)){ flags[li]=[];
+      for(const i of Object.keys(by[li]).map(Number).sort((a,b)=>a-b)){ const bc=await pageCv(i), c=document.createElement('canvas'); c.width=bc.width; c.height=bc.height; const x=c.getContext('2d'); x.drawImage(bc,0,0);
+        const sc=c.height/hs[i]; x.save(); x.translate(0,-top[i]*sc); qcDrawMarks(x,c.width,H*sc,by[li][i]); x.restore(); flags[li].push({n:i+1,url:c.toDataURL('image/jpeg',.85)}); } }
+    qcImg[k]={flags,total:hs.length}; }
   catch(e){ qcImg[k]={why:e.message||'Couldn\'t draw the job sheet'}; } }
 function qcReportHtml(oid){ const j=fitFJ(oid), q=j.qc; if(!q) return ''; const L=q.lines||[], bad=L.filter(qcBad), req=L.filter(l=>l.req);
   const colOf=id=>{ const m=(q.marks||[]).find(x=>x.li===id); return m?m.col:null; };
   const grid=`<table><tr><th>Item checked</th><th style="width:52px;text-align:center">Yes</th><th style="width:52px;text-align:center">No</th><th style="width:52px;text-align:center">N/A</th></tr>${L.map((l,i)=>{ const b=qcBad(l), c=colOf(l.id), st=b?'background:#fff7ed;color:#9a3412;font-weight:bold':'';
       return `<tr><td style="${st}">${c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:5px"></span>`:''}${i+1}. ${esc(l.t)}${b?' ⚑':''}${c?' 📄':''}${l.extra?' <span style="color:#64748b;font-weight:normal">(added for this job)</span>':''}${!b&&l.note?`<div style="font-size:11.5px;color:#475569">${esc(l.note)}</div>`:''}</td>${['yes','no','na'].map(a=>`<td style="text-align:center;font-weight:bold;${st}">${l.ans===a?'✔':''}</td>`).join('')}</tr>`; }).join('')}</table>`;
-  const flags=bad.length?`<h2>⚑ Flagged lines</h2>${bad.map(l=>{ const c=colOf(l.id); return `<div class="box" style="border-color:#fdba74;background:#fff7ed;margin-bottom:6px;display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><b>${c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:5px"></span>`:''}${L.indexOf(l)+1}. ${esc(l.t)} — ${qcAnsTxt(l.ans)}</b><br>${esc(l.note||'')}${c?`${l.note?'<br>':''}<span style="color:#64748b">Highlighted on the job sheet.</span>`:''}</div>${(l.photos||[]).map(p=>`<img src="${p}" style="width:130px;height:96px;object-fit:cover;border-radius:5px">`).join('')}</div>`; }).join('')}`:'';
+  const IM=qcImg[qcImgKey(oid)]||null, sv=q.sheetV>1?' of job sheet v'+q.sheetV:' of the job sheet';
+  const pgs=l=>{ if(!colOf(l.id)) return ''; if(!IM) return '<div style="font-size:11.5px;color:#64748b;margin:-2px 0 8px">Highlighted on the job sheet — print again in a moment to see the pages.</div>';
+    if(IM.why) return `<div style="font-size:11.5px;color:#64748b;margin:-2px 0 8px">⚠ ${esc(IM.why)}</div>`; const P=(IM.flags||{})[l.id]||[]; if(!P.length) return '';
+    return `<div class="qcpg">${P.map(x=>`<figure><span>Page ${x.n} of ${IM.total}</span><img src="${x.url}"></figure>`).join('')}</div>`; };
+  const pgTxt=l=>{ const P=IM&&IM.flags&&IM.flags[l.id]; return P&&P.length?`<span style="color:#64748b">Highlighted on ${P.length} of ${IM.total} page${IM.total>1?'s':''}${sv}.</span>`:colOf(l.id)?'<span style="color:#64748b">Highlighted on the job sheet.</span>':''; };
+  const flags=bad.length?`${bad.map((l,n)=>{ const c=colOf(l.id), t=pgTxt(l); return `<div class="qcfl">${n?'':'<h2>⚑ Flagged lines</h2>'}<div class="box" style="border-color:#fdba74;background:#fff7ed;margin-bottom:6px;display:flex;gap:10px;align-items:flex-start;break-inside:avoid"><div style="flex:1"><b>${c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:5px"></span>`:''}${L.indexOf(l)+1}. ${esc(l.t)} — ${qcAnsTxt(l.ans)}</b><br>${esc(l.note||'')}${t?`${l.note?'<br>':''}${t}`:''}</div>${(l.photos||[]).map(p=>`<img src="${p}" style="width:130px;height:96px;object-fit:cover;border-radius:5px">`).join('')}</div>${pgs(l)}</div>`; }).join('')}`:'';
   const others=L.filter(l=>!qcBad(l)&&(l.photos||[]).length);
   const oph=others.length?`<h2>📷 Other photos from the check</h2>${others.map(l=>`<div style="font-size:12px;margin:4px 0">${L.indexOf(l)+1}. ${esc(l.t)}</div>${l.photos.map(p=>`<img class="photo" src="${p}">`).join('')}`).join('')}`:'';
-  return `<h2>✅ Quality control</h2><div style="font-size:12.5px;margin:0 0 6px"><b style="color:#166534">${req.filter(l=>l.ans).length} of ${req.length} required answered</b> · ${bad.length?`<b style="color:#9a3412">⚑ ${bad.length} to check</b>`:'<b style="color:#166534">nothing flagged</b>'} · checked by ${esc(q.by||'')} · ${oaDT(q.at)}</div>${grid}${flags}${oph}
+  // Update 142: the checklist (heading, summary and table) is never split across two pages; tighter rows; very long lists get smaller text
+  const css=`<style>.qcg{break-inside:avoid;page-break-inside:avoid}.qcg table td,.qcg table th{padding:3px 6px;font-size:12px}.qcg.s table td,.qcg.s table th{padding:1px 5px;font-size:10px}
+   .qcfl{break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}.qcpg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}.qcpg figure{margin:0;min-width:0;position:relative;border:1px solid #94a3b8;break-inside:avoid;page-break-inside:avoid}.qcpg figure img{width:100%;display:block}.qcpg figure span{position:absolute;top:0;right:0;background:#0f172a;color:#fff;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:0 0 0 5px}</style>`;
+  return `${css}<div class="qcg${L.length>36?' s':''}"><h2>✅ Quality control</h2><div style="font-size:12.5px;margin:0 0 6px"><b style="color:#166534">${req.filter(l=>l.ans).length} of ${req.length} required answered</b> · ${bad.length?`<b style="color:#9a3412">⚑ ${bad.length} to check</b>`:'<b style="color:#166534">nothing flagged</b>'} · checked by ${esc(q.by||'')} · ${oaDT(q.at)}</div>${grid}</div>${flags}${oph}
    ${q.comments?`<h2>Comments</h2><div class="box">${esc(q.comments)}</div>`:''}<!--QC-SIGN-->`; }
 function qcSignBlock(j){ const s=j.sig, f=j.qc&&j.qc.fsig; if(!s&&!f) return '';
   const cell=(t,x,img)=>`<div class="box" style="flex:1"><b>${t}</b><br>${img?`<img src="${img}" style="height:80px;margin:4px 0;max-width:100%">`:''}<br>${x}</div>`;
   return `<h2>Sign-off</h2><div style="display:flex;gap:12px">${s?cell("Client's signature",s.name?esc(s.name)+' · '+oaDT(s.at):'Not signed — '+esc(s.reason||'')+' · '+oaDT(s.at),s.img):''}${f?cell("Fitter's signature",esc(f.name)+' · '+oaDT(f.at),f.img):''}</div>`; }
-function qcSheetPage(oid){ const j=fitFJ(oid); if(!qcHasSheet(j)) return ''; const q=j.qc, r=qcImg[qcImgKey(oid)]||{why:'Still drawing the job sheet — print again in a moment'};
-  const ids=[...new Set(q.marks.map(m=>m.li))], L=q.lines||[];
-  return `<div style="page-break-before:always"><h2>📄 Job sheet${q.sheetV>1?' v'+q.sheetV:''} — marked up during the quality check</h2><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0 8px">${ids.map(id=>{ const x=L.findIndex(l=>l.id===id), m=q.marks.find(z=>z.li===id); return `<span><span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:${m.col};margin-right:4px;vertical-align:-1px"></span>${x+1}. ${esc((L[x]||{}).t||'')}</span>`; }).join('')}</div>
-   ${r.url?`<img src="${r.url}" style="width:100%;border:1px solid #cbd5e1">`:`<div class="box">⚠ ${esc(r.why)}</div>`}<div style="font-size:11px;color:#64748b;margin-top:4px">The job sheet itself is never changed — the highlights are saved separately.</div></div>`; }
 let qcCapturing=false;
 
 // ════════ Update 107 — 📱 team phone: only ✅ All done (the QC checklist flags everything) ════════
