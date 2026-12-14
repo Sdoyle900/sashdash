@@ -2124,6 +2124,16 @@ button.pl-chip{cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}butt
 .u121thumbs .cut.on{color:#dc2626}.u121thumbs .cut.on b{background:#dc2626}
 .u121ords{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .u121ords span{font-size:12px;font-weight:800;border-radius:8px;padding:5px 10px;background:#f1f5f9}
+.u121mbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:linear-gradient(90deg,#0f172a,#1e293b);color:#fff;border-radius:12px;padding:9px 14px;margin:2px 0 12px;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+.u121mbar .u121mb-ic{font-size:22px;line-height:1}
+.u121mbar .u121mb-tx{min-width:0;flex:1 1 280px}
+.u121mbar .u121mb-t{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fdba74}
+.u121mbar .u121mb-a{font-family:'Courier New',monospace;font-size:18px;font-weight:900;letter-spacing:.2px;color:#fff;user-select:all;overflow-wrap:anywhere}
+.u121mbar .u121mb-s{font-size:11.5px;color:#cbd5e1;margin-top:1px}
+.u121mbar button{border:0;border-radius:8px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
+.u121mbar .u121mb-cp{background:#f97316;color:#fff}.u121mbar .u121mb-how{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:600px){.u121mbar .u121mb-a{font-size:15px}.u121mbar button{flex:1 1 auto}}
+@media print{.u121mbar{display:none}}
 .u121mail{font-family:'Courier New',monospace;font-size:17px;font-weight:900;background:#0f172a;color:#fff;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;word-break:break-all}
 .u121mail button{margin-left:auto;font-family:inherit;font-size:12px;flex:none}
 .u121steps{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7;color:#334155}
@@ -2663,7 +2673,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-10-1200';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-14-1000';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -10399,10 +10409,10 @@ function fxToAllocHtml(){   // 3 parts, folded in the tidy-up (Stage 2) — each
   const part2=function(){ const hid=fitData&&!u121Mfg(); if(hid) u108Tab='book';
     const ibSel=typeof fxTaSel==='string'&&fxTaSel.startsWith('ib:')?fxTaSel.slice(3):null, ibOk=!!ibSel&&u121IbCan()&&u121Ib.some(x=>x.id===ibSel), nOA=fitOrders().filter(o=>fitStatus(o)==='new').length;
     const hdr=`<div class="fx-h"><h2>📥 To allocate</h2>${u121IbCan()&&u121Ib.length?`<span class="ft-pill" style="background:#ffedd5;color:#9a3412">📥 ${u121Ib.length} scanned in</span>`:''}${nOA?`<span class="ft-pill" style="background:#fef9c3;color:#854d0e">🆕 ${nOA} new from Office Administration</span>`:''}<span class="sub" style="color:var(--slate)">Newest at the top · ${hid?'fill in scans, then book a day and team':'give each job to the departments that make it'}</span></div>`;
-    if(ibOk||(!nOA&&u121IbCan())) return hdr+`<div class="ta-wrap"><div class="ta-list">${u121IbList()}${u121TaItems()}</div><div class="ta-main">${ibOk?u121IbMain(ibSel):`<div class="oa-empty">✔ Nothing to allocate. Upload an order, scan one to ${esc(u121Mail())}, or wait for Office Administration.</div>`}</div></div>`;
+    if(ibOk||(!nOA&&u121IbCan())) return hdr+u121MailBar()+`<div class="ta-wrap"><div class="ta-list">${u121IbList()}${u121TaItems()}</div><div class="ta-main">${ibOk?u121IbMain(ibSel):`<div class="oa-empty">✔ Nothing to allocate. Upload an order, scan one to ${esc(u121Mail())}, or wait for Office Administration.</div>`}</div></div>`;
     if(ibSel) fxTaSel=null;
-    let h=part1.apply(this,arguments); if(!nOA) return h;
-    h=h.replace(/^<div class="fx-h">[\s\S]*?<\/div>/,hdr);
+    let h=part1.apply(this,arguments); if(!nOA) return h.replace(/^<div class="fx-h">[\s\S]*?<\/div>/,m=>m+u121MailBar());
+    h=h.replace(/^<div class="fx-h">[\s\S]*?<\/div>/,()=>hdr+u121MailBar());
     if(u121IbCan()) h=h.replace('<div class="ta-list">','<div class="ta-list">'+u121IbList());
     if(fxTaSel&&oaFind(fxTaSel)) h=h.replace('<div class="ta-grid">',`<div class="u121ta"><div class="u121ot"><span>PRODUCT</span>${u121PtBoxes(fxTaSel,true)}</div><div class="u121snw"><span>SHEET › JOB</span>${u121SnCards('o:'+fxTaSel,u121Can())}</div></div><div class="ta-grid">`);
     if(hid) h=h.replace(/<button class="[^"]*" onclick="u108Tab='alloc';fitRender\(\)">🏭 Allocate to departments<\/button>/,'').replace('This stays the original — departments add their own updated job sheet later.','This stays the original order sheet.');
@@ -13090,6 +13100,9 @@ function u121MfgSet(on){ if(!u121Admin()) return; if(on&&!confirm('Turn 🏭 Man
 let u121Ib=[], u121IbSt='idle', u121IbChan=null, u121IbClean=false; const u121IbUrl={};
 const U121_MAIL='sdw.orders.scan@gmail.com';
 function u121Mail(){ return (fitData&&fitData.cfg&&fitData.cfg.mail)||U121_MAIL; }
+// Update 139 — the scan-to-email address shown big at the top of 📥 To allocate, so everyone knows where to send orders
+function u121MailBar(){ return `<div class="u121mbar"><span class="u121mb-ic">📧</span><div class="u121mb-tx"><div class="u121mb-t">Email or scan orders to</div><div class="u121mb-a">${esc(u121Mail())}</div><div class="u121mb-s">PDFs or photos of the order sheets · from the copier, a phone or any email · they land in 📥 Scanned in below within about 5 minutes</div></div><button class="u121mb-cp" onclick="u121MailCopy()">📋 Copy address</button><button class="u121mb-how" onclick="u121MailBox()">How to set up the copier</button></div>`; }
+function u121MailCopy(){ const a=u121Mail(); try{ navigator.clipboard.writeText(a).then(()=>toast('📋 Copied '+a),()=>toast('✉ '+a,6000)); }catch(e){ toast('✉ '+a,6000); } }
 function u121IbCan(){ return typeof u108Can==='function'&&u108Can(); }
 async function u121IbLoad(force){ if(!sb||!u121IbCan()) return; if(u121IbSt==='loading'||(u121IbSt==='ready'&&!force)) return; u121IbSt='loading';
   try{ const r=await sb.from('prod_inbox').select('*').is('done_at',null).order('created_at',{ascending:false});
