@@ -2437,6 +2437,17 @@ button.u136pr{padding:0 16px;border:1.5px solid #c4b5fd;background:#f5f3ff;color
 .u136pd em{font-style:normal;color:#334155;display:flex;align-items:center;gap:5px}.u136pd em i{width:9px;height:9px;border-radius:2px;display:inline-block}.u136pd em.no{color:#94a3b8;font-style:italic}
 .u136pv h2{font-size:15px;margin:14px 0 6px;color:#0f172a}.u136pv table{width:100%;border-collapse:collapse;font-size:12.5px}.u136pv td,.u136pv th{border:1px solid #cbd5e1;padding:5px 6px;text-align:left;vertical-align:top}.u136pv th{background:#f1f5f9}
 .slot-jref{display:inline-block;margin:4px auto 0;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Update 145 — 🧾 Sage link · ▦ QR cover sheets */
+.u145sg{display:inline-block;margin-left:7px;font-size:11px;font-weight:800;color:#0e7490;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px;padding:0 6px;vertical-align:1px;white-space:nowrap}
+th.u145qh{width:74px}button.u145qr{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 6px;cursor:pointer;font:inherit;min-width:52px}
+button.u145qr svg{width:34px;height:34px;display:block}button.u145qr .u145ph{font-size:24px;line-height:34px;color:#334155}button.u145qr span{font-size:10.5px;font-weight:800;color:#334155;white-space:nowrap}
+button.u145qr.got{border-color:#86efac;background:#f0fdf4}button.u145qr.got span{color:#15803d}
+.u145bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;background:#ecfeff;border:1px solid #a5f3fc;color:#164e63;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13px}.u145bar .sub{flex-basis:100%;color:#0e7490;font-size:12px}
+.u145bar .dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.u145bar .dot.on{background:#16a34a;box-shadow:0 0 0 3px #bbf7d0}.u145bar.old{background:#fffbeb;border-color:#fcd34d;color:#78350f}.u145bar.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.u145inf{background:#ecfeff;border:1px solid #a5f3fc;color:#164e63;border-radius:10px;padding:8px 12px;margin:-4px 0 12px;font-size:12.5px;line-height:1.5}
+.u145pgi{display:flex;gap:6px;align-items:center}.u145pgi input{width:110px;padding:9px 10px;border:1.5px solid #c4b5fd;border-radius:9px;font:inherit;font-weight:700}
+.ib-qr{margin:4px 0 8px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#14532d}.ib-qr b{display:block;margin-bottom:3px}.ib-qr div{padding:2px 0}
 </style>
 </head>
 <body>
@@ -2694,7 +2705,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-14-1730';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-15-2000';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -9382,7 +9393,7 @@ function oaRender(){   // 6 parts, folded in the tidy-up (Stage 2) — each part
   const cnt=k=>oaOrders.filter(o=>k==='all'||o.type===k).length;
   const q=oaQ.trim().toLowerCase(), qd=q.replace(/\s+/g,'');
   const list=inType.filter(o=>!oaStage || (oaStage==='due' ? u136Stage(o)==='ready'&&oaBal(o)>0 : u136Stage(o)===oaStage))
-    .filter(o=>!q || [o.name,o.siteName,o.siteAddr,o.phone,o.contact,o.eir,o.siteEir,o.rep,o.block,o.unitNo,oaUnit(o),...(o.pages||[])].join(' ').toLowerCase().includes(q) || [o.phone,o.contact,o.eir,o.siteEir].join(' ').toLowerCase().replace(/\s+/g,'').includes(qd))
+    .filter(o=>!q || [o.name,o.siteName,o.siteAddr,o.phone,o.contact,o.eir,o.siteEir,o.rep,o.block,o.unitNo,oaUnit(o),...(o.pages||[]),o.sage?'sage '+o.sage.no+' '+(o.sage.acct||'')+' '+(o.sage.addr||''):''].join(' ').toLowerCase().includes(q) || [o.phone,o.contact,o.eir,o.siteEir].join(' ').toLowerCase().replace(/\s+/g,'').includes(qd))
     .filter(o=>(oaPg==='done')===u136Done(o)).sort(u136Sort);   // Update 136: 📅 Upcoming / ✅ Completed, in fitting-day order
   const sc=k=>inType.filter(o=>u136Stage(o)===k).length, due=inType.filter(o=>u136Stage(o)==='ready'&&oaBal(o)>0).length;
   const typeBtn=(k,lab)=>`<button class="oa-type t-${k} ${oaType===k?'on':''}" onclick="oaType='${k}';oaStage='';oaRender()">${lab}<span class="n">${cnt(k)}</span></button>`;
@@ -9390,6 +9401,7 @@ function oaRender(){   // 6 parts, folded in the tidy-up (Stage 2) — each part
   el.innerHTML=`
     ${oaDemoBar()}
     ${u136Tabs(inType)}
+    ${u145Bar()}
     <div class="oa-types">${typeBtn('all','📋 All')}${typeBtn('private','👤 Private clients')}${typeBtn('builder','🔨 Builders')}${typeBtn('site','🏢 Sites')}</div>
     <div class="oa-stages u136s">
       ${stg('received','📥','New orders',sc('received'),'')}
@@ -9397,7 +9409,7 @@ function oaRender(){   // 6 parts, folded in the tidy-up (Stage 2) — each part
       ${stg('ready','🚚','Ready for fitting',sc('ready'),'warn')}
       ${stg('due','💶','Balance due (ready)',due,'due')}
     </div>
-    <div class="oa-tools"><input id="oa-q" placeholder="Search name, phone, Eircode, page no., site, rep…" value="${esc(oaQ)}" oninput="oaQ=this.value;oaRenderList()"><button class="u136pr" onclick="u136Print()">🖨 Print days coming</button><button class="btn-primary" onclick="oaNew()">＋ Log new order</button></div>
+    <div class="oa-tools"><input id="oa-q" placeholder="Search name, phone, Eircode, page no., site, rep…" value="${esc(oaQ)}" oninput="oaQ=this.value;oaRenderList()"><button class="u136pr" onclick="u145CoverAll()">▦ Print cover sheets</button><button class="u136pr" onclick="u136Print()">🖨 Print days coming</button><button class="btn-primary" onclick="oaNew()">＋ Log new order</button></div>
     <div id="oa-list"></div>`;
   oaRenderList(list);
 };
@@ -9413,16 +9425,16 @@ function oaRenderList(list){
   if(!list){ const pos=$('oa-q')?$('oa-q').selectionStart:null; oaRender(); const i=$('oa-q'); if(i){ i.focus(); if(pos!=null) i.setSelectionRange(pos,pos); } return; }
   const box=$('oa-list'); if(!box) return;
   if(!list.length){ box.innerHTML=`<div class="oa-empty">No orders here${oaQ?' matching "'+esc(oaQ)+'"':''}.</div>`; return; }
-  box.innerHTML=`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Fitting day</th><th class="hm">Team fitting</th><th>Stage</th><th class="hm">Order</th><th>Balance</th></tr></thead><tbody>${list.map((o,i)=>{
+  box.innerHTML=`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Fitting day</th><th class="hm">Team fitting</th><th>Stage</th><th class="hm">Order</th><th>Balance</th><th class="u145qh">Job sheet</th></tr></thead><tbody>${list.map((o,i)=>{
     const s=u136Stage(o), sd=OA_STAGES.find(x=>x[0]===s), days=oaDays(oaStageAt(o)), t=OA_TYPES[o.type], pl=oaPlace(o.type==='builder'?o.siteEir:o.eir);
     const sub=o.type==='site' ? `${esc(o.name)} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}` : o.type==='builder' ? `Site: ${esc(o.siteAddr||'')}${o.siteEir?' · '+esc(o.siteEir):''}` : `${esc(o.phone||'')} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}`;
     const F=u136Fit(o), key=oaPg==='done'?(F.last||''):(F.next||''), pk=i?(x=>oaPg==='done'?(x.last||''):(x.next||''))(u136Fit(list[i-1])):null;
-    const head=key!==pk?`<tr class="u136day"><td colspan="8">${key?u136DayLab(key):'🕓 Not booked in yet — the fitting manager hasn\'t picked a day'}</td></tr>`:'';
-    return `${head}<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b><div class="sub">${t.icon} ${sub}</div></span></td>
+    const head=key!==pk?`<tr class="u136day"><td colspan="9">${key?u136DayLab(key):'🕓 Not booked in yet — the fitting manager hasn\'t picked a day'}</td></tr>`:'';
+    return `${head}<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b>${o.sage?`<span class="u145sg" title="Came in from Sage 50 — invoice ${esc(o.sage.no)}">🧾 Sage ${esc(o.sage.no)}</span>`:''}<div class="sub">${t.icon} ${sub}</div></span></td>
       <td class="hm">Pg ${esc((o.pages||[]).filter(Boolean).join(' · ')||'—')}</td><td class="hm">${esc(o.rep||'—')}</td>
       <td>${u136DayCell(o,F)}</td><td class="hm">${u136TeamCell(F)}</td>
-      <td><span class="oa-pill s-${s} ${oaLate(o)?'late':''}" title="${oaLate(o)?'More than '+OA_LATE+' days at this stage':''}">${s==='factory'?'🕓 Waiting to allocate':sd[1]+' '+sd[2]}</span><div class="sub">${s==='paid'?'closed '+oaDate(oaStageAt(o)):days+' day'+(days===1?'':'s')}</div></td>
-      <td class="hm">${oaEur(o.total)}</td><td style="font-weight:700;color:${oaBal(o)>0?(s==='ready'?'#dc2626':'var(--navy)'):'#15803d'}">${oaBal(o)>0?oaEur(oaBal(o)):'✓ Paid'}</td></tr>`; }).join('')}</tbody></table>`;
+      <td><span class="oa-pill s-${s} ${oaLate(o)?'late':''}" title="${oaLate(o)?'More than '+OA_LATE+' days at this stage':''}">${s==='factory'?'🕓 Waiting to allocate':s==='received'&&o.sage&&!(o.pages||[]).length?'🧾 Add page no.':sd[1]+' '+sd[2]}</span><div class="sub">${s==='paid'?'closed '+oaDate(oaStageAt(o)):days+' day'+(days===1?'':'s')}</div></td>
+      <td class="hm">${oaEur(o.total)}</td><td style="font-weight:700;color:${oaBal(o)>0?(s==='ready'?'#dc2626':'var(--navy)'):'#15803d'}">${oaBal(o)>0?oaEur(oaBal(o)):'✓ Paid'}</td><td>${u145QrBtn(o)}</td></tr>`; }).join('')}</tbody></table>`;
 }
 
 // ── New order form ──
@@ -9529,9 +9541,9 @@ function oaOpenOrder(id){   // 9 parts, folded in the tidy-up (Stage 2) — each
     if(k==='paid') return `<div class="oa-stamp"><b>${ic} ${lab}</b>${bal>0?'Balance '+oaEur(bal):'stamps itself when the balance is €0'}</div>`;
     return `<div class="oa-stamp"><b>${ic} ${lab}</b>not yet</div>`; }).join('');
   openModal(`<h2 style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${t.icon} ${esc(oaTitle(o))} <span class="oa-pill t-${o.type}">${t.label.replace(/s$/,'')}</span></h2>
-    <div style="font-size:13px;color:var(--slate);margin:-6px 0 12px">Pg ${esc(o.pages.join(' · '))} · from ${esc(o.rep||'—')} · logged ${oaDate(o.stamps.received.at)}</div>
-    ${u136Head(o)}
-    <div class="oa-kv">${det}${kv('Order book pages','Pg '+esc(o.pages.join(' · ')))}${kv('Order scan', oaScanKv(o))}</div>
+    <div style="font-size:13px;color:var(--slate);margin:-6px 0 12px">${(o.pages||[]).filter(Boolean).length?'Pg '+esc(o.pages.join(' · ')):'No page no. yet'} · from ${esc(o.rep||'—')} · logged ${oaDate(o.stamps.received.at)}</div>
+    ${u136Head(o)}${u145Info(o)}
+    <div class="oa-kv">${det}${kv('Order book pages',(o.pages||[]).filter(Boolean).length?'Pg '+esc(o.pages.join(' · ')):'—')}${kv('Order scan', oaScanKv(o))}</div>
     <div class="oa-links" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${coords?`<a class="btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}">📍 Map</a>`:''}${o.phone||o.contact?`<a class="btn-outline" href="tel:${esc((o.phone||o.contact).replace(/\s+/g,''))}">📞 Ring</a>`:''}</div>
     ${typeof fitOaBox==='function'?fitOaBox(o.id):''}
     <div class="oa-g2" style="gap:12px">
@@ -9597,7 +9609,8 @@ function oaNote(id){ const o=oaFind(id), t=$('oa-nt').value.trim(); if(!o||!t) r
 function oaDel(id){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(id){ if(!confirm('Delete this order from the preview?')) return; oaOrders=oaOrders.filter(x=>x.id!==id); oaSave(); closeModal(); oaRender(); toast('Order deleted'); };
   // deleting an order takes its fitting job, bookings and files with it
-  const part1=function(id){ const had=(oaOrders||[]).some(x=>x.id===id); part0.apply(this,arguments);
+  const part1=function(id){ const had=(oaOrders||[]).some(x=>x.id===id), sg=(oaFind(id)||{}).sage; part0.apply(this,arguments);
+  if(had&&sg&&!(oaOrders||[]).some(x=>x.id===id)) u145Skip(sg.no);   // Update 145: a deleted Sage invoice isn't brought in again
   if(had&&!(oaOrders||[]).some(x=>x.id===id)&&fitData){ delete fitData.jobs[id]; fitData.bookings=fitData.bookings.filter(b=>b.oid!==id); prodQueue(); } };
   return part1.apply(this,arguments);
 }
@@ -13275,7 +13288,7 @@ function u121IbCan(){ return typeof u108Can==='function'&&u108Can(); }
 async function u121IbLoad(force){ if(!sb||!u121IbCan()) return; if(u121IbSt==='loading'||(u121IbSt==='ready'&&!force)) return; u121IbSt='loading';
   try{ const r=await sb.from('prod_inbox').select('*').is('done_at',null).order('created_at',{ascending:false});
     if(r.error){ u121IbSt=prodNoTable(r.error)?'nosql':'error'; console.warn('prod_inbox',r.error); }
-    else { u121Ib=r.data||[]; u121IbSt='ready'; u121IbWatch(); u121IbTidy(); } }
+    else { u121Ib=r.data||[]; u121IbSt='ready'; u121IbWatch(); u121IbTidy(); u145FiledLoad(); setTimeout(u145QrRun,200); } }
   catch(e){ u121IbSt='error'; console.warn(e); }
   if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }
 function u121IbWatch(){ if(u121IbChan||!sb||!sb.channel) return;
@@ -13294,7 +13307,7 @@ u121IbFile.p={};
 function u121IbList(){ if(!u121IbCan()) return '';
   if(u121IbSt==='nosql') return `<div class="ib-h">📥 Scanned in</div><div class="u121warn">Run <b>update-121-scanned-in.sql</b> in Supabase → SQL Editor to switch on 📥 Scanned in (uploading orders and scan to email).</div><div class="ib-h">🧾 From Office Administration</div>`;
   const L=u121Ib;
-  return `<div class="ib-h">📥 Scanned in ${L.length?`<em>${L.length}</em>`:''}</div>${u121IbSt==='loading'&&!L.length?'<div class="sub ib-none">⏳ Loading…</div>':''}
+  return `<div class="ib-h">📥 Scanned in ${L.length?`<em>${L.length}</em>`:''}</div>${u145FiledHtml()}${u121IbSt==='loading'&&!L.length?'<div class="sub ib-none">⏳ Loading…</div>':''}
    ${L.map(it=>`<button class="ib-item ${fxTaSel==='ib:'+it.id?'on':''}" onclick="fxTaSel='ib:${it.id}';fitRender()"><span class="ib-ic">${it.source==='email'?'📧':'📄'}</span><div><b>${esc(u121IbName(it))}</b><div class="sub">${u121IbSrc(it)}${it.pages?' · '+it.pages+' page'+(it.pages>1?'s':''):''}</div><div class="sub ib-fill">✎ fill in the details</div></div></button>`).join('')}
    ${!L.length&&u121IbSt!=='loading'?'<div class="sub ib-none">Nothing waiting.</div>':''}
    <button class="ib-up" onclick="u121Up()">⬆ Upload orders<small>PDFs or photos · or scan to ${esc(u121Mail())}</small></button><button class="ib-mail" onclick="u121MailBox()">📧 Scan to email</button>
@@ -13710,12 +13723,146 @@ function u135Shift(n){ const d=parseYmd(u135CalM||ymd(new Date(parseYmd(fitDay).
 // ════════ Update 136 — 🧾 Office Administration: fitting day + team on every order, 📅 Upcoming / ✅ Completed,
 //          📖 the fitting diary (view only) and 🖨 Print days coming ════════
 let oaPg='up', u136N=5, u136From='';
+// ════════ Update 145 — 🧾 jobs from Sage 50 · ▦ QR cover sheets · 📎 scans file themselves by their QR code ════════
+// Sage: a helper on the Sage PC sends invoices (from 1 Dec 2026) to sage_invoices (Edge Function sage-in). An office or
+// Office Administration computer with SashDash open claims each new one and makes the order (id 'sg'+invoice no.).
+// A Sage job with a page no. goes straight to the fitting manager; without one it waits in 📥 New orders for the page no.
+// QR: every order prints an A4 cover sheet (code SDW-JOB:<order id>). A scan arriving in 📥 Scanned in is read page by page;
+// each cover sheet starts that job's pages; they're filed on the job (Order scan, or 📎 Files on this job) and the scan leaves the list.
+const U145_LIB={qr:['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',()=>typeof qrcode==='function'],
+  read:['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',()=>typeof jsQR==='function']};
+function u145Lib(k){ const [src,ok]=U145_LIB[k]; if(ok()) return Promise.resolve(); if(u145Lib[k]) return u145Lib[k];
+  return u145Lib[k]=new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=src; sc.onload=()=>ok()?res():rej(new Error('QR library did not start'));
+    sc.onerror=()=>{ delete u145Lib[k]; rej(new Error('Couldn’t load the QR library — check the internet')); }; document.head.appendChild(sc); }); }
+function u145Code(o){ return 'SDW-JOB:'+o.id; }
+function u145Svg(text,cell){ if(typeof qrcode!=='function') return ''; try{ const q=qrcode(0,'M'); q.addData(text); q.make(); return q.createSvgTag(cell||4,0); }catch(e){ return ''; } }
+function u145QrBtn(o){ const svg=u145Svg(u145Code(o),2); if(!svg) u145Lib('qr').then(()=>{ if(oaOn&&!u145QrBtn.redrawn){ u145QrBtn.redrawn=1; oaRenderList(); } },()=>{});
+  return `<button class="u145qr ${o.qrScan?'got':''}" onclick="event.stopPropagation();u145Cover('${o.id}')" title="${o.qrScan?'Scan filed by its QR code '+esc(oaDate(o.qrScan.at))+' — print the cover sheet again':'Print the QR cover sheet for this job'}">${svg||'<b class="u145ph">▦</b>'}<span>${o.qrScan?'✓ Scan filed':'Print'}</span></button>`; }
+
+// ▦ the A4 cover sheet
+function u145Sheet(o){ const F=u136Fit(o), eir=o.type==='builder'?o.siteEir:o.eir, pl=oaPlace(eir), T=OA_TYPES[o.type]||{};
+  const fit=F.days.length?`${parseYmd(F.next||F.last).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})} · ${F.teams.map(n=>+n?'Team '+n:'no team yet').join(' + ')}`:'Not booked yet';
+  return `<div class="cs"><div class="cs-top"><div><div class="cs-k">SEAN DOYLE WINDOWS · JOB COVER SHEET</div><div class="cs-n">${esc(oaTitle(o))}</div><div class="cs-s">${T.icon||''} ${esc(T.label||'')}</div></div><div class="cs-sm">${u145Svg(u145Code(o),3)}</div></div>
+    <div class="cs-qr">${u145Svg(u145Code(o),10)}</div>
+    <table class="cs-t"><tr><th>Sage no.</th><td>${o.sage?'Invoice '+esc(o.sage.no):'—'}</td><th>Pages</th><td>${esc((o.pages||[]).filter(Boolean).join(' · ')||'—')}</td></tr>
+      <tr><th>Address</th><td>${esc((o.sage&&o.sage.addr)||oaWhere(o)||'')}${pl?' · '+esc(pl):''}</td><th>Phone</th><td>${esc(o.phone||o.contact||'')}</td></tr>
+      <tr><th>Rep</th><td>${esc(o.rep||'—')}</td><th>Fitting</th><td>${esc(fit)}</td></tr></table>
+    <div class="cs-how">📠 Put this sheet <b>on top</b> of the job's paperwork and scan it on the copier (several jobs can go in one scan, each with its own sheet on top).<br>SashDash reads the code and files the pages on this job by itself.</div></div>`; }
+const U145_CSS=`<style>@page{size:A4;margin:12mm}.cs{page-break-after:always;font-family:Arial,sans-serif;color:#0f172a}.cs:last-child{page-break-after:auto}.cs-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0f172a;padding-bottom:10px}
+.cs-k{font-size:12px;font-weight:800;letter-spacing:2px;color:#475569}.cs-n{font-size:30px;font-weight:800;margin-top:6px}.cs-s{font-size:14px;color:#475569}.cs-qr{text-align:center;margin:24px 0}.cs-qr svg{width:290px;height:290px}.cs-sm svg{width:80px;height:80px}
+.cs-t{width:100%;border-collapse:collapse;font-size:15px}.cs-t th{text-align:left;color:#64748b;font-weight:600;width:14%;padding:8px 6px;border-top:1px solid #cbd5e1}.cs-t td{padding:8px 6px;border-top:1px solid #cbd5e1;font-weight:700}
+.cs-how{margin-top:24px;border:2px dashed #94a3b8;border-radius:10px;padding:14px;font-size:14.5px;line-height:1.5;text-align:center}</style>`;
+async function u145Cover(id){ const o=oaFind(id); if(!o) return; try{ await u145Lib('qr'); }catch(e){ toast('⚠ '+e.message,6000); return; }
+  fyPrint('prod','▦ Job cover sheet',oaTitle(o),U145_CSS+u145Sheet(o)); }
+async function u145CoverAll(){ const L=oaOrders.filter(o=>!u136Done(o)&&!o.qrScan&&oaStageOf(o)!=='paid'); if(!L.length){ toast('Every upcoming job already has its scan filed'); return; }
+  try{ await u145Lib('qr'); }catch(e){ toast('⚠ '+e.message,6000); return; }
+  fyPrint('prod','▦ Job cover sheets',L.length+' upcoming job'+(L.length===1?'':'s')+' without a filed scan',U145_CSS+L.map(u145Sheet).join('')); }
+
+// 📎 scans file themselves: read each new scan in 📥 Scanned in for cover sheets
+let u145QrTried=new Set(), u145QrBusy=false, u145Filed=[];
+function u145Here(){ try{ return !!(sb&&realMe&&!previewing&&u83Can('orders')&&prodSt==='ready'&&window.matchMedia('(min-width: 900px)').matches); }catch(e){ return false; } }
+async function u145QrRun(){ if(u145QrBusy||!u145Here()||!u121IbCan()||typeof pdfjsLib==='undefined'||typeof PDFLib==='undefined') return;
+  const L=(u121Ib||[]).filter(it=>!u145QrTried.has(it.id)); if(!L.length) return; u145QrBusy=true;
+  try{ await u145Lib('read'); for(const it of L){ u145QrTried.add(it.id); try{ await u145QrOne(it); }catch(e){ console.warn('QR',it.name,e); } } }
+  catch(e){ console.warn('QR',e); L.forEach(it=>u145QrTried.delete(it.id)); }
+  u145QrBusy=false; }
+function u145Read(ctx,w,h){ const d=ctx.getImageData(0,0,w,h), r=jsQR(d.data,w,h,{inversionAttempts:'attemptBoth'}), m=r&&/^SDW-JOB:([\w-]{2,40})$/.exec(String(r.data||'').trim()); return m?m[1]:null; }
+async function u145QrPages(file){ const out=[], pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||'');
+  if(!pdf){ const bm=await createImageBitmap(file), k=Math.min(1,1800/Math.max(bm.width,bm.height)), c=document.createElement('canvas'); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k);
+    const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(bm,0,0,c.width,c.height); const id=u145Read(x,c.width,c.height); return {n:1,pdf:false,hits:id?[{p:1,id}]:[]}; }
+  const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, n=doc.numPages;
+  for(let p=1;p<=Math.min(n,80);p++){ const pg=await doc.getPage(p), v1=pg.getViewport({scale:1}), vp=pg.getViewport({scale:Math.min(3,1600/Math.max(v1.width,v1.height))});
+    const c=document.createElement('canvas'); c.width=Math.ceil(vp.width); c.height=Math.ceil(vp.height); const x=c.getContext('2d',{willReadFrequently:true}); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:vp}).promise; const id=u145Read(x,c.width,c.height); if(id) out.push({p,id}); try{ pg.cleanup(); }catch(e){} }
+  try{ doc.destroy(); }catch(e){} return {n,pdf:true,hits:out}; }
+async function u145QrOne(it){ let got; try{ got=await u121IbFile(it); }catch(e){ u145QrTried.delete(it.id); return; }
+  const R=await u145QrPages(got.file), hits=R.hits.filter(h=>oaFind(h.id)).sort((a,b)=>a.p-b.p); if(!hits.length) return;
+  const now=new Date().toISOString(), ids=[...new Set(hits.map(h=>h.id))];
+  const c=await sb.from('prod_inbox').update({done_at:now,done_by:'▦ QR code'+(ids.length>1?` · ${ids.length} jobs`:''),order_id:hits[0].id}).eq('id',it.id).is('done_at',null).select('id');
+  if(c.error||!(c.data||[]).length) return;   // another office computer filed it first
+  const base=(it.name||'scan').replace(/\.(pdf|jpe?g|png)$/i,''), safe=t=>t.replace(/[\\/:*?"<>|]+/g,'-').slice(0,120), done=[];
+  if(!R.pdf){ const o=oaFind(hits[0].id); u145Attach(o,got.file,it,1); done.push(oaTitle(o)); }
+  else { const src=await PDFLib.PDFDocument.load(await got.file.arrayBuffer(),{ignoreEncryption:true});
+    const cut=async(a,b)=>{ const out=await PDFLib.PDFDocument.create(); (await out.copyPages(src,Array.from({length:b-a+1},(_,i)=>a-1+i))).forEach(p=>out.addPage(p)); return new Blob([await out.save()],{type:'application/pdf'}); };
+    if(hits[0].p>1){ const b=hits[0].p-1; try{ await u121IbPut(await cut(1,b),`${base} · page${b>1?'s 1–'+b:' 1'} (no QR code).pdf`,{source:'split',sender:it.sender||null,subject:it.subject||null,created_by:it.created_by||prodWho()}); }catch(e){ console.warn(e); } }
+    for(let i=0;i<hits.length;i++){ const a=hits[i].p+1, b=(i+1<hits.length?hits[i+1].p:R.n+1)-1, o=oaFind(hits[i].id); if(!o) continue;
+      if(b<a){ fxLog(o.id,'▦','▦ QR code',`Cover sheet scanned with nothing behind it (${it.name||'scan'}) — nothing filed`); continue; }
+      u145Attach(o,new File([await cut(a,b)],safe(`${base} · ${oaTitle(o)}.pdf`),{type:'application/pdf'}),it,b-a+1); done.push(oaTitle(o)); } }
+  u121Ib=u121Ib.filter(x=>x.id!==it.id); if(fxTaSel==='ib:'+it.id) fxTaSel=null; fitSave(); oaSave(); await u145FiledLoad();
+  if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); else if(oaOn&&!document.querySelector('#modal-root .modal')) oaRender();
+  if(done.length) toast('▦ Scan filed by its QR code → '+done.join(', '),6000); }
+function u145Attach(o,file,it,pages){ const now=new Date().toISOString(), who='▦ QR code';
+  if(!o.scan&&!oaScans[o.id]){ oaScans[o.id]={files:[file],url:URL.createObjectURL(file)}; o.scan={name:file.name}; }
+  else { const j=fitFJw(o.id), id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); fitBlobs[id]={url:URL.createObjectURL(file),type:file.type};
+    (j.files=j.files||[]).push({id,name:file.name.replace(/\.[^.]+$/,''),team:true,by:who,at:now,type:file.type}); }
+  o.qrScan={at:now,name:it.name||'scan',pages};
+  fxLog(o.id,'▦',who,`Scan filed by its QR code — ${pages} page${pages===1?'':'s'} from ${it.source==='email'?'the copier':'an upload'} (${it.name||'scan'})`); }
+async function u145FiledLoad(){ try{ const t=new Date(); t.setHours(0,0,0,0);
+  const r=await sb.from('prod_inbox').select('id,name,done_at,done_by,order_id').like('done_by','▦ QR%').gte('done_at',t.toISOString()).order('done_at',{ascending:false}).limit(30);
+  if(!r.error) u145Filed=r.data||[]; }catch(e){} }
+function u145FiledHtml(){ if(!u145Filed.length) return ''; return `<div class="ib-qr"><b>▦ Filed by QR code today</b>${u145Filed.map(f=>{ const o=oaFind(f.order_id), more=/· (\d+) jobs/.exec(f.done_by||'');
+  return `<div>✅ ${esc(u121IbName(f))} → <b style="display:inline">${o?esc(oaTitle(o)):'a job'}</b>${more?` + ${more[1]-1} more`:''} · ${new Date(f.done_at).toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'})}</div>`; }).join('')}</div>`; }
+
+// 🧾 jobs from Sage 50
+let u145Link=null, u145SgSt='idle', u145SgSince=null;
+function u145Pages(t){ return String(t||'').split(/[\s,\/&+;·]+|\band\b/i).map(x=>x.replace(/^(pg|page|p)\.?/i,'').trim()).filter(x=>/^\d{3,8}$/.test(x)); }
+function u145Rep(d){ const r=String(d.dept||'').trim(); return /^(default|none|)$/i.test(r)?'':r; }
+function u145Order(row){ const d=row.data||{}, now=new Date().toISOString(), pages=u145Pages(d.cust_order), rep=u145Rep(d);
+  const o={id:'sg'+row.inv_no, type:'private', name:String(d.name||d.acct||'Sage invoice '+row.inv_no).trim(), phone:String(d.tel||'').trim(), eir:String(d.eir||'').toUpperCase(), coords:'', rep, pages,
+    total:+d.gross||0, payments:[], notes:[], stamps:{received:{at:now,by:rep||'🧾 Sage'}},
+    sage:{no:String(row.inv_no), date:d.date||'', acct:d.acct||'', addr:d.addr||'', email:d.email||'', gross:+d.gross||0, v:row.updated_at||''}};
+  if(+d.prepaid>0) o.payments.push({amt:+d.prepaid,method:'Paid on the Sage invoice',at:now,by:'🧾 Sage'});
+  if(pages.length){ o.stamps.account={at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; }
+  const it=(d.items||[]).filter(x=>x&&x.d).map(x=>(+x.q&&+x.q!==1?(+x.q)+' × ':'')+x.d).join(' · ');
+  if(it) o.notes.push({at:now,by:'🧾 Sage',text:'On the invoice: '+it.slice(0,600)});
+  fitFJw(o.id); fxLog(o.id,'🧾','🧾 Sage',`Came in from Sage — invoice ${row.inv_no}${d.date?' of '+d.date:''}${pages.length?' · page no. '+pages.join(' · ')+' · sent to the fitting manager':' · no page no. yet'}`);
+  return o; }
+function u145Apply(o,row){ const S=o.sage; if(!S||S.v===row.updated_at) return false; const d=row.data||{}, now=new Date().toISOString(), log=[];
+  const pg=u145Pages(d.cust_order); if(pg.length&&!(o.pages||[]).filter(Boolean).length){ o.pages=pg; log.push('page no. '+pg.join(' · '));
+    if(!o.stamps.factory){ o.stamps.account=o.stamps.account||{at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; log.push('sent to the fitting manager'); } }
+  const rep=u145Rep(d); if(rep&&!o.rep){ o.rep=rep; log.push('rep '+rep); }
+  if(+d.gross&&+S.gross===+o.total&&+d.gross!==+o.total){ o.total=+d.gross; log.push('invoice total now '+oaEur(o.total)); }
+  Object.assign(S,{v:row.updated_at||'', gross:+d.gross||S.gross||0, addr:d.addr||S.addr, email:d.email||S.email, acct:d.acct||S.acct});
+  if(log.length) fxLog(o.id,'🧾','🧾 Sage','Changed in Sage: '+log.join(' · ')); return true; }
+async function u145SageRun(){ if(u145SgSt==='nosql'||u145SageRun.busy||!u145Here()) return; u145SageRun.busy=1;
+  try{ const L=await sb.from('sage_link').select('*').eq('id',1).maybeSingle();
+    if(L.error){ if(prodNoTable(L.error)||/sage_/i.test(L.error.message||'')) u145SgSt='nosql'; return; }
+    u145Link=L.data||null; u145SgSt='ready'; let made=0, ch=0;
+    const N=await sb.from('sage_invoices').select('*').is('order_id',null).eq('skipped',false).order('inv_no').limit(300);
+    for(const row of (N.error?[]:N.data||[])){ const id='sg'+row.inv_no;
+      if(oaFind(id)){ await sb.from('sage_invoices').update({order_id:id}).eq('inv_no',row.inv_no).is('order_id',null); continue; }
+      const c=await sb.from('sage_invoices').update({order_id:id,claimed_at:new Date().toISOString()}).eq('inv_no',row.inv_no).is('order_id',null).select('inv_no');
+      if(c.error||!(c.data||[]).length) continue;   // another office computer took it
+      oaOrders.unshift(u145Order(row)); made++; }
+    const since=u145SgSince||new Date(Date.now()-30*864e5).toISOString();
+    const C=await sb.from('sage_invoices').select('*').not('order_id','is',null).eq('skipped',false).gte('updated_at',since).order('updated_at').limit(500);
+    for(const row of (C.error?[]:C.data||[])){ if(!u145SgSince||row.updated_at>u145SgSince) u145SgSince=row.updated_at; const o=oaFind(row.order_id);
+      if(o){ if(u145Apply(o,row)) ch++; continue; }
+      if(row.claimed_at&&Date.now()-new Date(row.claimed_at)>10*60000){   // claimed but never saved (computer closed half way): make it again
+        const ex=await sb.from('prod_orders').select('id').eq('id',row.order_id).maybeSingle(); if(!ex.error&&!ex.data&&row.order_id==='sg'+row.inv_no){ oaOrders.unshift(u145Order(row)); made++; } } }
+    if(made||ch){ fitSave(); oaSave(); if(made) toast(`🧾 ${made} new job${made===1?'':'s'} from Sage`,5000); }
+    if(oaOn&&!document.querySelector('#modal-root .modal')){ if(made||ch) oaRender(); else { const b=document.querySelector('#view-oa .u145bar'); if(b) b.outerHTML=u145Bar(); } } }
+  catch(e){ console.warn('Sage link',e); } finally{ u145SageRun.busy=0; } }
+function u145Skip(no){ try{ sb.from('sage_invoices').update({skipped:true}).eq('inv_no',+no).then(()=>{},()=>{}); }catch(e){} }
+function u145Send(id){ const o=oaFind(id); if(!o) return; const el=$('u145pg-'+id), pg=u145Pages(el&&el.value);
+  if(!pg.length){ toast('Type the page number first'); if(el) el.focus(); return; }
+  o.pages=pg; fxLog(o.id,'🧾',oaWho(),'Page no. added — '+pg.join(' · ')); u96Both(id); }
+function u145Ago(t){ const m=Math.round((Date.now()-new Date(t))/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'; }
+function u145Bar(){ if(u145SgSt!=='ready') return ''; const L=u145Link, td=todayYmd(), n=(oaOrders||[]).filter(o=>o.sage&&o.stamps&&o.stamps.received&&ymd(new Date(o.stamps.received.at))===td).length;
+  if(!L||!L.last_at) return `<div class="u145bar"><span class="dot"></span><b>🧾 Sage 50 link</b><span>waiting for the helper on the Sage PC — it hasn't been in touch yet</span></div>`;
+  const old=Date.now()-new Date(L.last_at)>20*60000;
+  return `<div class="u145bar ${L.error?'bad':old?'old':''}"><span class="dot ${L.error||old?'':'on'}"></span><b>🧾 Sage 50 link</b><span>${L.error?`⚠ the helper on ${esc(L.pc||'the Sage PC')} can't read Sage: ${esc(String(L.error).slice(0,140))}`:`checked ${u145Ago(L.last_at)} on ${esc(L.pc||'the Sage PC')}${old?' — is that PC switched on?':''} · <b>${n} new job${n===1?'':'s'}</b> came in today`}</span>
+    <span class="sub">New invoices from 1 December come into this list by themselves. A job with a page no. (Customer Order No. in Sage) goes straight to the fitting manager.</span></div>`; }
+function u145Info(o){ const S=o.sage; if(!S) return '';
+  return `<div class="u145inf">🧾 <b>Sage invoice ${esc(S.no)}</b>${S.date?' · '+esc(oaDate(S.date)):''}${S.acct?' · account '+esc(S.acct):''}${S.addr?' · 📍 '+esc(S.addr):''}${S.email?' · ✉ '+esc(S.email):''}</div>`; }
+function u145Tick(){ try{ if(!u145Here()) return; u145SageRun(); if(u121IbCan()){ if(u121IbSt==='idle'||u121IbSt==='error') u121IbLoad(); else u145QrRun(); } }catch(e){ console.warn(e); } }
+setTimeout(u145Tick,6000); setInterval(u145Tick,45000);
 function u136Fit(o){ const B=((fitData&&fitData.bookings)||[]).filter(b=>b.oid===o.id);   // every booked day of this order, its teams and time
   const days=[...new Set(B.flatMap(b=>fxDates(b)))].sort(), t=todayYmd();
   return {B, days, teams:[...new Set(B.map(b=>b.team))].sort((a,b)=>a-b), next:days.find(d=>d>=t)||null, last:days.length?days[days.length-1]:null, time:(B.find(b=>!b.second)||B[0]||{}).time}; }
 function u136Stage(o){ const s=oaStageOf(o); return s==='factory'&&u136Fit(o).days.length?'ready':s; }   // booked on the fitting diary = 🚚 Ready for fitting
 function u136Head(o){ const S=o.stamps||{}, F=u136Fit(o), id=o.id; let st=''; try{ st=fitStatus(o); }catch(e){}
-  if(!F.days.length) return `<div class="u136hd wt"><div><small>FITTING DATE</small><b>🕓 Waiting to allocate</b><span>${S.factory?`Sent to the fitting manager ${oaDate(S.factory.at)} by ${esc(S.factory.by)} — no date picked yet`:'Logged before orders went straight to the fitting manager — not with him yet'}</span></div>${S.factory?'':`<button class="btn-primary" onclick="u96Both('${id}')">Send to fitting manager</button>`}</div>`;   // the button only ever shows on an order logged before Update 136
+  if(!F.days.length) return `<div class="u136hd wt"><div><small>FITTING DATE</small><b>🕓 Waiting to allocate</b><span>${S.factory?`Sent to the fitting manager ${oaDate(S.factory.at)} by ${esc(S.factory.by)} — no date picked yet`:o.sage?'From Sage — type the page number(s) to send it to the fitting manager':'Logged before orders went straight to the fitting manager — not with him yet'}</span></div>${S.factory?'':o.sage?`<div class="u145pgi"><input id="u145pg-${id}" placeholder="Page no." inputmode="numeric" onkeydown="if(event.key==='Enter')u145Send('${id}')"><button class="btn-primary" onclick="u145Send('${id}')">Send to fitting manager</button></div>`:`<button class="btn-primary" onclick="u96Both('${id}')">Send to fitting manager</button>`}</div>`;   // the button only ever shows on an order logged before Update 136
   const v=F.next||F.last, done=!F.next, X=FIT_ST[st], tm=F.time==='pm'?'PM':F.time==='any'?'Any time':'AM';
   const tms=F.teams.map(n=>{ if(+n===0) return '❓ No team yet'; const t=fitTeam(n)||{}; return `<i style="background:${t.col||'#64748b'}"></i>Team ${n}${t.leader?' · ⭐ '+esc(t.leader):''}`; }).join('&nbsp;&nbsp;');
   return `<div class="u136hd ${done?'dn':'bk'}"><div><small>${done?'FITTED ON':'FITTING DATE'}</small><b>📅 ${parseYmd(v).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})} · ${tm}</b>
