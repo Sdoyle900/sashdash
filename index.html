@@ -2725,7 +2725,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-15-2130';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-15-2145';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -13972,7 +13972,7 @@ function u145Bar(){ if(u145SgSt!=='ready') return ''; const L=u145Link, td=today
   if(!L||!L.last_at) return `<div class="u145bar"><span class="dot"></span><b>🧾 Sage 50 link</b><span>waiting for the helper on the Sage PC — it hasn't been in touch yet</span></div>`;
   const old=Date.now()-new Date(L.last_at)>20*60000;
   return `<div class="u145bar ${L.error?'bad':old?'old':''}"><span class="dot ${L.error||old?'':'on'}"></span><b>🧾 Sage 50 link</b><span>${L.error?`⚠ the helper on ${esc(L.pc||'the Sage PC')} can't read Sage: ${esc(String(L.error).slice(0,140))}`:`checked ${u145Ago(L.last_at)} on ${esc(L.pc||'the Sage PC')}${old?' — is that PC switched on?':''} · <b>${n} new job${n===1?'':'s'}</b> came in today`}</span>
-    <span class="sub">New invoices from 1 December come into this list by themselves. A job with a page no. (Customer Order No. in Sage) goes straight to the fitting manager.</span></div>`; }
+    <span class="sub">New invoices from 1 October come into this list by themselves. A job with a page no. (Customer Order No. in Sage) goes straight to the fitting manager.</span></div>`; }
 function u145Info(o){ const S=o.sage; if(!S) return '';
   return `<div class="u145inf">🧾 <b>Sage invoice ${esc(S.no)}</b>${S.date?' · '+esc(oaDate(S.date)):''}${S.acct?' · account '+esc(S.acct):''}${S.addr?' · 📍 '+esc(S.addr):''}${S.email?' · ✉ '+esc(S.email):''}</div>`; }
 function u145Tick(){ try{ if(!u145Here()) return; u145SageRun(); if(u121IbCan()){ if(u121IbSt==='idle'||u121IbSt==='error') u121IbLoad(); else u145QrRun(); } }catch(e){ console.warn(e); } }
