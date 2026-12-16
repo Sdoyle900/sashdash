@@ -2475,6 +2475,11 @@ body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-o
 .u136pg button span i{font-style:normal;font-size:12px;background:#e2e8f0;color:#334155;border-radius:999px;padding:1px 8px}
 .u136pg button small{color:#64748b;font-size:12px}
 .u136pg button.on{background:#6d28d9;border-color:#6d28d9}.u136pg button.on span,.u136pg button.on small{color:#fff}.u136pg button.on span i{background:rgba(255,255,255,.25);color:#fff}
+.u152tabs{display:flex;gap:10px;margin:2px 0 10px}.u152t{flex:1;display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:11px 16px;cursor:pointer;font-family:inherit;text-align:left;color:inherit}
+.u152t .ic{font-size:24px}.u152t b{display:block;font-size:16.5px;color:#0f172a}.u152t small{color:#64748b;font-size:12.5px}.u152t .n{margin-left:auto;font-weight:800;font-size:15px;border-radius:20px;padding:3px 12px;background:#f1f5f9;color:#334155;white-space:nowrap}
+.u152t.on.bk{border-color:#4f46e5;background:#eef2ff;box-shadow:0 0 0 3px #e0e7ff}.u152t.on.bk .n{background:#4f46e5;color:#fff}.u152t.on.na{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}.u152t.on.na .n{background:#f59e0b;color:#fff}
+.u152sg{background:#dc2626;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}.u152hint{background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin:0 0 10px}
+@media (max-width:700px){.u152tabs{flex-direction:column}}
 .oa-table tr.u136day td{background:#f5f3ff;color:#4c1d95;font-weight:800;font-size:12.5px;letter-spacing:.3px;padding:7px 12px;border-top:1px solid #ddd6fe;cursor:default}
 .u136d{font-weight:800;color:#0f172a}.u136d.td{background:#16a34a;color:#fff;border-radius:6px;padding:1px 6px}
 .u136tm{font-size:11px;font-weight:800;color:#6d28d9;background:#ede9fe;border-radius:5px;padding:1px 5px}
@@ -2765,7 +2770,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-16-1000';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-16-1100';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -9487,7 +9492,15 @@ function oaRenderList(list){
   if(!list){ const pos=$('oa-q')?$('oa-q').selectionStart:null; oaRender(); const i=$('oa-q'); if(i){ i.focus(); if(pos!=null) i.setSelectionRange(pos,pos); } return; }
   const box=$('oa-list'); if(!box) return;
   if(!list.length){ box.innerHTML=`<div class="oa-empty">No orders here${oaQ?' matching "'+esc(oaQ)+'"':''}.</div>`; return; }
-  box.innerHTML=`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Fitting day</th><th class="hm">Team fitting</th><th>Stage</th><th class="hm">Order</th><th>Balance</th><th class="u145qh">Job sheet</th></tr></thead><tbody>${list.map((o,i)=>{
+  let tabs='';   // Update 152: Upcoming splits into 📅 Jobs booked in / 🆕 Jobs not allocated, so new Sage jobs aren't under the fitting jobs
+  if(oaPg!=='done'){ const bk=list.filter(o=>u136Fit(o).next), na=list.filter(o=>!u136Fit(o).next), sg=na.filter(o=>o.sage).length, q=String(oaQ||'').trim();
+    if(u152Tab!=='bk'&&u152Tab!=='na') u152Tab=na.length?'na':'bk';
+    tabs=`<div class="u152tabs"><button class="u152t bk ${u152Tab==='bk'&&!q?'on':''}" onclick="u152Tab='bk';oaRenderList()"><span class="ic">📅</span><div><b>Jobs booked in</b><small>On the fitting diary · soonest first</small></div><span class="n">${q?bk.length+' found':bk.length}</span></button>
+      <button class="u152t na ${u152Tab==='na'&&!q?'on':''}" onclick="u152Tab='na';oaRenderList()"><span class="ic">🆕</span><div><b>Jobs not allocated${sg?` <span class="u152sg">🧾 ${sg} from Sage</span>`:''}</b><small>Not booked in yet — the fitting manager hasn't picked a day</small></div><span class="n">${q?na.length+' found':na.length}</span></button></div>
+      ${q?`<div class="u152hint">🔍 Searching <b>both</b> tabs for “${esc(q)}” — ${bk.length} booked in · ${na.length} not allocated</div>`:''}`;
+    if(!q) list=u152Tab==='na'?na:bk;
+    if(!list.length){ box.innerHTML=tabs+`<div class="oa-empty">${u152Tab==='na'?'✔ Every job is booked in — nothing waiting for a fitting day.':'No jobs booked in yet.'}</div>`; return; } }
+  box.innerHTML=tabs+`<table class="oa-table"><thead><tr><th>Customer</th><th class="hm">Pages</th><th class="hm">Rep</th><th>Fitting day</th><th class="hm">Team fitting</th><th>Stage</th><th class="hm">Order</th><th>Balance</th><th class="u145qh">Job sheet</th></tr></thead><tbody>${list.map((o,i)=>{
     const s=u136Stage(o), sd=OA_STAGES.find(x=>x[0]===s), days=oaDays(oaStageAt(o)), t=OA_TYPES[o.type], pl=oaPlace(o.type==='builder'?o.siteEir:o.eir);
     const sub=o.type==='site' ? `${esc(o.name)} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}` : o.type==='builder' ? `Site: ${esc(o.siteAddr||'')}${o.siteEir?' · '+esc(o.siteEir):''}` : `${esc(o.phone||'')} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}`;
     const F=u136Fit(o), key=oaPg==='done'?(F.last||''):(F.next||''), pk=i?(x=>oaPg==='done'?(x.last||''):(x.next||''))(u136Fit(list[i-1])):null;
@@ -9679,6 +9692,7 @@ function oaDel(id){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
 }
 
 // ── Update 50: 📅 OA Diary — like the service department's week / day tabs / month calendar ──
+let u152Tab=null;   // Update 152: Office Administration → Upcoming tab (null = pick: 🆕 Jobs not allocated when anything's waiting)
 let oaView='orders', oaDiary=null, oaDWeek=null, oaDDay=null, oaDMonth=null;
 const OA_DKEY='sashdash-oa-diary-v2';
 const OA_DTYPES={fit:['🚚','Fitting','#c2410c'], survey:['📏','Survey / measure','#2563eb'], pay:['💶','Collect payment','#15803d'], call:['📞','Call back','#7c3aed'], other:['📝','Other','#64748b']};
@@ -14048,11 +14062,11 @@ function u145Sheet(o){ const F=u136Fit(o), eir=o.type==='builder'?o.siteEir:o.ei
     <table class="cs-t"><tr><th>Sage no.</th><td>${o.sage?'Invoice '+esc(o.sage.no):'—'}</td><th>Pages</th><td>${esc((o.pages||[]).filter(Boolean).join(' · ')||'—')}</td></tr>
       <tr><th>Address</th><td>${esc((o.sage&&o.sage.addr)||oaWhere(o)||'')}${pl?' · '+esc(pl):''}</td><th>Phone</th><td>${esc(o.phone||o.contact||'')}</td></tr>
       <tr><th>Rep</th><td>${esc(o.rep||'—')}</td><th>Fitting</th><td>${esc(fit)}</td></tr></table>
-    <div class="cs-how">📠 Put this sheet <b>on top</b> of the job's paperwork and scan it on the copier (several jobs can go in one scan, each with its own sheet on top).<br>SashDash reads the code and files the pages on this job by itself.</div></div>`; }
-const U145_CSS=`<style>@page{size:A4;margin:12mm}.cs{page-break-after:always;font-family:Arial,sans-serif;color:#0f172a}.cs:last-child{page-break-after:auto}.cs-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0f172a;padding-bottom:10px}
+    <div class="cs-how">📠 Put this sheet <b>on top</b> of the job's paperwork and scan it on the copier (several jobs can go in one scan, each with its own sheet on top).<br>SashDash reads the code and files the pages on this job by itself.</div><div class="cs-mail">📧 Scan or email to<b>${esc(u121Mail())}</b></div></div>`; }
+const U145_CSS=`<style>@page{size:A4;margin:0}@media print{body{margin:12mm 14mm!important}}.cs{font-family:Arial,sans-serif;color:#0f172a;break-inside:avoid}.cs+.cs{page-break-before:always}.cs-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0f172a;padding-bottom:10px}
 .cs-k{font-size:12px;font-weight:800;letter-spacing:2px;color:#475569}.cs-n{font-size:30px;font-weight:800;margin-top:6px}.cs-s{font-size:14px;color:#475569}.cs-qr{text-align:center;margin:24px 0}.cs-qr svg{width:290px;height:290px}.cs-sm svg{width:80px;height:80px}
 .cs-t{width:100%;border-collapse:collapse;font-size:15px}.cs-t th{text-align:left;color:#64748b;font-weight:600;width:14%;padding:8px 6px;border-top:1px solid #cbd5e1}.cs-t td{padding:8px 6px;border-top:1px solid #cbd5e1;font-weight:700}
-.cs-how{margin-top:24px;border:2px dashed #94a3b8;border-radius:10px;padding:14px;font-size:14.5px;line-height:1.5;text-align:center}</style>`;
+.cs-how{margin-top:18px;border:2px dashed #94a3b8;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;text-align:center}.cs-mail{margin-top:12px;border:2px solid #0f172a;border-radius:10px;padding:10px 14px;text-align:center;font-size:14px;color:#334155}.cs-mail b{display:block;font-family:'Courier New',monospace;font-size:22px;color:#0f172a;letter-spacing:.5px;margin-top:2px}</style>`;
 async function u145Cover(id){ const o=oaFind(id); if(!o) return; try{ await u145Lib('qr'); }catch(e){ toast('⚠ '+e.message,6000); return; }
   fyPrint('prod','▦ Job cover sheet',oaTitle(o),U145_CSS+u145Sheet(o)); }
 async function u145CoverAll(){ const L=oaOrders.filter(o=>!u136Done(o)&&!o.qrScan&&oaStageOf(o)!=='paid'); if(!L.length){ toast('Every upcoming job already has its scan filed'); return; }
