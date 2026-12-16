@@ -2475,6 +2475,14 @@ body.vn-on #view-dashboard,body.vn-on #view-portal,body.vn-on #view-oa,body.vn-o
 .u136pg button span i{font-style:normal;font-size:12px;background:#e2e8f0;color:#334155;border-radius:999px;padding:1px 8px}
 .u136pg button small{color:#64748b;font-size:12px}
 .u136pg button.on{background:#6d28d9;border-color:#6d28d9}.u136pg button.on span,.u136pg button.on small{color:#fff}.u136pg button.on span i{background:rgba(255,255,255,.25);color:#fff}
+.u154day{cursor:pointer;color:inherit;text-decoration:none;display:inline-block;border-radius:8px;padding:2px 4px;margin:-2px -4px}.u154day:hover{background:#eef2ff;color:#3730a3}.u154day:hover .sub{color:#4338ca;text-decoration:underline}
+.u154hl{outline:4px solid #f59e0b!important;outline-offset:2px;box-shadow:0 0 0 8px #fde68a88!important;animation:u154p 1s ease-in-out 4}@keyframes u154p{50%{outline-color:#fbbf24}}
+.u154sbb{width:100%;margin-top:10px;border:2px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:10px;padding:10px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}.u154sbb:hover{background:#fef3c7}
+.u154w{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.55}.u154w.red{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}.u154w.grn{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}.u154w ul{margin:6px 0 0 18px;padding:0}.u154w li{margin:3px 0}
+.u154chk{display:flex;gap:10px;align-items:flex-start;border:2px solid #dc2626;border-radius:10px;padding:12px;margin:12px 0;background:#fff;font-weight:700;color:#7f1d1d;cursor:pointer}.u154chk input{width:20px;height:20px;accent-color:#dc2626;flex:none;margin:0}
+#u154go:disabled{opacity:.45;cursor:not-allowed}
+.u154done{background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;margin:10px 0}
+.u154tag{background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
 .u152tabs{display:flex;gap:10px;margin:2px 0 10px}.u152t{flex:1;display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:11px 16px;cursor:pointer;font-family:inherit;text-align:left;color:inherit}
 .u152t .ic{font-size:24px}.u152t b{display:block;font-size:16.5px;color:#0f172a}.u152t small{color:#64748b;font-size:12.5px}.u152t .n{margin-left:auto;font-weight:800;font-size:15px;border-radius:20px;padding:3px 12px;background:#f1f5f9;color:#334155;white-space:nowrap}
 .u152t.on.bk{border-color:#4f46e5;background:#eef2ff;box-shadow:0 0 0 3px #e0e7ff}.u152t.on.bk .n{background:#4f46e5;color:#fff}.u152t.on.na{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}.u152t.on.na .n{background:#f59e0b;color:#fff}
@@ -2770,7 +2778,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-16-1200';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-16-1300';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -9505,7 +9513,7 @@ function oaRenderList(list){
     const sub=o.type==='site' ? `${esc(o.name)} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}` : o.type==='builder' ? `Site: ${esc(o.siteAddr||'')}${o.siteEir?' · '+esc(o.siteEir):''}` : `${esc(o.phone||'')} · ${esc(o.eir||'')}${pl?' · '+esc(pl):''}`;
     const F=u136Fit(o), key=oaPg==='done'?(F.last||''):(F.next||''), pk=i?(x=>oaPg==='done'?(x.last||''):(x.next||''))(u136Fit(list[i-1])):null;
     const head=key!==pk?`<tr class="u136day"><td colspan="9">${key?u136DayLab(key):'🕓 Not booked in yet — the fitting manager hasn\'t picked a day'}</td></tr>`:'';
-    return `${head}<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b>${o.sage?`<span class="u145sg" title="Came in from Sage 50 — invoice ${esc(o.sage.no)}">🧾 Sage ${esc(o.sage.no)}</span>`:''}<div class="sub">${t.icon} ${sub}</div></span></td>
+    return `${head}<tr class="r" onclick="oaOpenOrder('${o.id}')"><td style="--oa-c:${t.col}"><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:calc(100% - 14px)"><b>${esc(oaTitle(o))}</b>${o.sage?`<span class="u145sg" title="Came in from Sage 50 — invoice ${esc(o.sage.no)}">🧾 Sage ${esc(o.sage.no)}</span>`:''}${o.sentBack&&!o.stamps.factory?'<span class="u154tag">↩ sent back</span>':''}<div class="sub">${t.icon} ${sub}</div></span></td>
       <td class="hm">Pg ${esc((o.pages||[]).filter(Boolean).join(' · ')||'—')}</td><td class="hm">${esc(o.rep||'—')}</td>
       <td>${u136DayCell(o,F)}</td><td class="hm">${u136TeamCell(F)}</td>
       <td><span class="oa-pill s-${s} ${oaLate(o)?'late':''}" title="${oaLate(o)?'More than '+OA_LATE+' days at this stage':''}">${s==='factory'?'🕓 Waiting to allocate':s==='received'&&o.sage&&!(o.pages||[]).length?'🧾 Add page no.':sd[1]+' '+sd[2]}</span><div class="sub">${s==='paid'?'closed '+oaDate(oaStageAt(o)):days+' day'+(days===1?'':'s')}</div></td>
@@ -9648,7 +9656,9 @@ function oaOpenOrder(id){   // 9 parts, folded in the tidy-up (Stage 2) — each
   const fb=[...m.querySelectorAll('.oa-box')].find(x=>/Fitting/.test((x.querySelector('h4')||{}).textContent||''));
   if(fb){ const b=fitBk(id), c=o.cancel;
     if(c&&(c.status==='open'||c.doneAt&&oaDays(c.doneAt)<14)) fb.insertAdjacentHTML('beforeend',`<div class="fy-cst ${c.status!=='open'?'done':''}"><b>🔴 Cancelled by customer — sent to the fitting manager</b><div>“${esc(c.why)}” · ${esc(c.newdTxt||'')} · by ${esc(c.by)} · ${oaDT(c.at)}</div><div class="fy-steps"><span class="on">✔ Sent</span><span class="${c.seenAt?'on':''}">${c.seenAt?'✔ Seen by fitting manager '+oaDT(c.seenAt):'⏳ Not seen yet'}</span><span class="${c.status!=='open'?'on':''}">${c.status!=='open'?esc(c.doneText||''):'⏳ New date not booked yet'}</span></div></div>`);
-    else if(b&&fitStatus(o)==='booked') fb.insertAdjacentHTML('beforeend',`<button class="btn-primary" style="background:#dc2626;margin-top:8px;width:100%" onclick="fyCF=null;fyCancelForm('${id}')">🔴 Customer cancelled the fitting date</button><div class="oa-hint">Tells the fitting manager straight away. Only the fitting manager can give it a new date.</div>`); }
+    else if(b&&fitStatus(o)==='booked') fb.insertAdjacentHTML('beforeend',`<button class="btn-primary" style="background:#dc2626;margin-top:8px;width:100%" onclick="fyCF=null;fyCancelForm('${id}')">🔴 Customer cancelled the fitting date</button><div class="oa-hint">Tells the fitting manager straight away. Only the fitting manager can give it a new date.</div>`);
+    if(o.stamps.factory&&u154Can()) fb.insertAdjacentHTML('beforeend',`<button class="u154sbb" onclick="u154SB('${id}')">↩ Send back to Jobs not allocated</button><div class="oa-hint">Takes it off the fitting diary and off the fitting manager's list. Asks twice.</div>`); }   // Update 154
+  if(o.sentBack&&!o.stamps.factory&&st) st.insertAdjacentHTML('afterend',`<div class="u154done">↩ Sent back to Jobs not allocated · ${esc(o.sentBack.by)} · ${oaDT(o.sentBack.at)} — it comes back to the fitting manager once its order is scanned or a PDF is added</div>`);
   const act=m.querySelector('.modal-actions'); if(act&&!act.querySelector('.fy-pr')) act.insertAdjacentHTML('afterbegin',`<button class="btn-outline fy-pr" onclick="fyOaPrint('${id}')">🖨 Print order</button>`); };
   const part3=function(id){ prodLastOA=id; return part2.apply(this,arguments); };
   const part4=function(id){ part3.apply(this,arguments); const m=document.querySelector('#modal-root .modal'); if(!m||!oaFind(id)) return;
@@ -10003,7 +10013,7 @@ function fitJobHtml(){
   const outBox = (st==='unf'||st==='snag') ? `<div class="oa-warn" style="${st==='unf'?'background:#dbeafe;color:#1e3a8a':''}"><b>${st==='unf'?'⟲ Unfinished':'⚠ Snag'}</b> — ${b?'Team '+b.team+' · '+fitDL(b.start):''}<br>${j.out.type?esc(j.out.type)+' — ':''}${esc(j.out.text||'')}${j.out.need?'<br>Needs: '+esc(j.out.need):''}${(j.out.photos||[]).length?`<div style="display:flex;gap:6px;margin-top:6px">${j.out.photos.map(p=>`<img src="${p}" style="width:70px;height:56px;object-fit:cover;border-radius:6px">`).join('')}</div>`:''}<div style="margin-top:8px;display:flex;gap:8px"><button class="btn-outline" onclick="fitAllocate('${o.id}')">🗓 Re-book a team</button><button class="btn-primary" style="background:#be185d" onclick="fitSendSD('${o.id}')">➡ Send to service department</button></div></div>`
    : st==='sd' ? `<div class="oa-warn" style="background:#fce7f3;color:#9d174d">🛠️ Sent to the service department ${oaDT(j.sentSD.at)} by ${esc(j.sentSD.by)} · ⏱ ${esc(j.sentSD.time)} · 👷 ${esc(j.sentSD.men)} · 📦 ${esc(j.sentSD.mat)}<br>${esc(j.sentSD.note||'')}<br><small>In the preview nothing is really sent — in the real build it lands in Service Department 📋 Job allocations as a 🆕 new call "🔧 From Fitting".</small><div style="margin-top:6px"><button class="btn-outline" onclick="fitUnsend('${o.id}')">↩ Take back</button></div></div>`
    : st==='fitted' ? `<div class="oa-warn" style="background:#dcfce7;color:#166534">✅ Fitted${b?' by Team '+b.team:''} · ${j.sig?(j.sig.name?'✍️ signed by '+esc(j.sig.name):'⚠️ not signed — '+esc(j.sig.reason||'')):''} <button class="btn-outline" style="margin-left:8px" onclick="fitReport('${o.id}')">🖨 Report</button></div>` : '';
-  return `<div class="fx-h"><button class="btn-outline" onclick="fitGo(u121Mfg()?'alloc':'diary')">${u121Mfg()?'← Manufacturing':'← Diary'}</button><h2>${t.icon} ${esc(oaTitle(o))}</h2><span class="pill p-${o.type}">${t.label.replace(/s$/,'')}</span>${fitPill(st)}<span class="spacer"></span><button class="btn-outline" onclick="fitReport('${o.id}')">🖨 Report</button><button class="btn-primary" style="background:#0f766e" onclick="fitAllocate('${o.id}')">🗓 ${b?'Move booking':'Allocate to a team'}</button></div>
+  return `<div class="fx-h">${u154Q&&u154Q.id===o.id?`<button class="btn-outline" onclick="u154Back()">← Back to search “${esc(u154Q.q.trim())}”</button>`:`<button class="btn-outline" onclick="fitGo(u121Mfg()?'alloc':'diary')">${u121Mfg()?'← Manufacturing':'← Diary'}</button>`}<h2>${t.icon} ${esc(oaTitle(o))}</h2><span class="pill p-${o.type}">${t.label.replace(/s$/,'')}</span>${fitPill(st)}<span class="spacer"></span><button class="btn-outline" onclick="fitReport('${o.id}')">🖨 Report</button><button class="btn-primary" style="background:#0f766e" onclick="fitAllocate('${o.id}')">🗓 ${b?'Move booking':'Allocate to a team'}</button></div>
   ${j.isNew?`<div class="newbar"><span style="font-size:24px">🆕</span><div style="flex:1"><b>New from Office Administration</b> — stamped 🏭 Sent to manufacturing ${oaDT(S.factory.at)} by ${esc(S.factory.by)}.<br>Fill in what's needed and press <b>💾 Save</b>. It then joins the normal list and the 🆕 goes away.</div></div>`:''}
   ${outBox}
   <div class="oa-stamps" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">${stamp(!!S.received,'Order received',S.received?oaDate(S.received.at)+' · '+esc(S.received.by):'')}${stamp(!!S.factory,'Sent to manufacturing',S.factory?oaDate(S.factory.at)+' · '+esc(S.factory.by):'')}${stamp(!!b,'🔧 Fitting booked',b?`Team ${b.team} · ${fitDL(b.start)}`:'not yet')}${stamp(j.outcome==='done','✅ Fitted',j.outcome==='done'?'by Team '+(b?b.team:''):'set by the team')}</div>
@@ -10621,12 +10631,12 @@ function fxTable(list,search){
     const rep=(st==='unf'||st==='snag')?`<div class="sub">${b?'Team '+b.team+' · '+fitDL(b.start):''}</div><div class="rep-note">“${esc(j.out.text||'')}”</div>`: st==='new'?'<span class="sub" style="color:#854d0e;font-weight:700">🆕 In 📥 To allocate</span>':fxFac(o);
     const acts= st==='new'?`<button class="btn-primary ft-sm" style="background:#ca8a04" onclick="event.stopPropagation();fxTaSel='${o.id}';fitQ='';fitGo('toalloc')">📥 Allocate</button>`
       : (st==='unf'||st==='snag')?`<button class="btn-outline ft-sm" onclick="event.stopPropagation();fitAllocate('${o.id}')">🗓 Re-book team</button>`
-      : ['fitted','sd'].includes(st)?`<button class="btn-outline ft-sm" onclick="event.stopPropagation();fitOpenJob('${o.id}')">Open</button>`
-      : `<button class="btn-outline ft-sm" onclick="event.stopPropagation();fitAllocate('${o.id}')">🗓 ${b?'Move':'Book a team'}</button> <button class="btn-outline ft-sm" onclick="event.stopPropagation();fitOpenJob('${o.id}')">Open</button>`;
+      : ['fitted','sd'].includes(st)?`<button class="btn-outline ft-sm" onclick="event.stopPropagation();${search?'u154Open':'fitOpenJob'}('${o.id}')">Open</button>`
+      : `<button class="btn-outline ft-sm" onclick="event.stopPropagation();fitAllocate('${o.id}')">🗓 ${b?'Move':'Book a team'}</button> <button class="btn-outline ft-sm" onclick="event.stopPropagation();${search?'u154Open':'fitOpenJob'}('${o.id}')">Open</button>`;   // Update 154: from 🔍 search, Open opens the job page
     return `<tr class="r ft-${st} ${allR?'ft-allready':''} ${fxHL===o.id?'fx-hl':''}" data-oid="${o.id}"><td><span class="oa-tbar" style="background:${t.col}"></span><span style="display:inline-block;vertical-align:middle;max-width:230px"><b>${esc(oaTitle(o))}</b> ${fitPill(st)}<div class="sub">${t.icon} ${t.label.replace(/s$/,'')} · ${u147Pg(o)}</div><div class="sub">${esc(pl||oaWhere(o))}</div>${fxMoney(o.id)?'<div class="sub" style="color:#15803d;font-weight:800">✔ Money collected</div>':''}${fyCancelTag(o)}${fyOtBoxes(o.id)}</span></td>
       <td><div class="age ${d>=21?'a3':d>=14?'a2':d>=7?'a1':''}">🏭 ${fxAge(sa)}</div><div class="sub">${oaDate(sa)}</div></td>
       <td>${rep}</td><td>⏱ ${fitDaysTxt(j.days)}<div class="sub">👷 ${j.men}-man</div></td>
-      <td>${b?`📅 Team ${b.team}<div class="sub">${fitDL(b.start)}${fxDates(b).length>1?' – '+fitDL(fxDates(b).slice(-1)[0]):''}</div>${sec.map(x=>`<div class="sub">🔗 + Team ${x.team} on ${fxDates(x).map(v=>parseYmd(v).toLocaleDateString('en-IE',{weekday:'short'})).join(', ')}</div>`).join('')}${fxCount(o)}${fyFloorTxt(b)}`:'<span class="sub">Not booked</span>'}</td><td>${acts}</td></tr>`; }).join('')}</tbody></table>`; }
+      <td>${b?`${search?`<a class="u154day" title="Open the diary on this day" onclick="event.stopPropagation();u154Day('${o.id}','${b.start}')">`:''}📅 Team ${b.team}<div class="sub">${fitDL(b.start)}${fxDates(b).length>1?' – '+fitDL(fxDates(b).slice(-1)[0]):''}${search?' ↗':''}</div>${search?'</a>':''}${sec.map(x=>`<div class="sub">🔗 + Team ${x.team} on ${fxDates(x).map(v=>parseYmd(v).toLocaleDateString('en-IE',{weekday:'short'})).join(', ')}</div>`).join('')}${fxCount(o)}${fyFloorTxt(b)}`:'<span class="sub">Not booked</span>'}</td><td>${acts}</td></tr>`; }).join('')}</tbody></table>`; }
 function fxMfHtml(){   // 4 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(){
   let os=fxRowOrders(); const inSub=o=>fxSub==='all'||fitFJ(o.id).lines.some(l=>fxDept(l)===fxSub);
@@ -11413,7 +11423,7 @@ function prodLoad(){   // 3 parts, folded in the tidy-up (Stage 2) — each part
   const part1=async function(){ const r=await part0.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.f8){ prodLoad.f8=1; f8Fix(); prodRefresh(); } }catch(e){ console.warn(e); } return r; };
   // one-off tidy of the doubles already there (e.g. Belltree booked 3 times on Wed 4 Nov)
   const part2=async function(){ const r=await part1.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u91&&u83Can('state')){ prodLoad.u91=1; if(u91Dedupe()){ prodQueue(); prodRefresh(); } } }catch(e){ console.warn(e); } return r; };
-  const part3=async function(){ const r=await part2.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u149&&u149Can()){ prodLoad.u149=1; if(u149Fill()){ prodQueue(); prodRefresh(); } } }catch(e){ console.warn(e); } return r; };   // Update 149: page nos. typed in Fitting before now go onto the order too
+  const part3=async function(){ const r=await part2.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u149&&u149Can()){ prodLoad.u149=1; const a=u149Fill(), n=u154Undo(); if(a||n){ prodQueue(); prodRefresh(); } if(n) setTimeout(()=>toast(`↩ ${n} Sage job${n===1?'':'s'} without an order scan went back to Office Administration — ${n===1?'it comes':'they come'} to the fitting manager once scanned`,8000),1500); } }catch(e){ console.warn(e); } return r; };   // Update 149: page nos. typed in Fitting before now go onto the order too
   return part3.apply(this,arguments);
 }
 function prodRefresh(){ try{ u141Sync(); }catch(e){} try{ renderDeptBar(); }catch(e){} try{ if(oaOn&&!document.querySelector('#modal-root .modal')) oaRender(); }catch(e){} try{ if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }catch(e){} prodPill(); }
@@ -11609,6 +11619,7 @@ function oaScanUpd(id,fl){   // 2 parts, folded in the tidy-up (Stage 2) — eac
     hist.push({v,name:o.scan.name,at:o.scan.at||(o.stamps.received&&o.stamps.received.at)||'',by:o.scan.by||(o.stamps.received&&o.stamps.received.by)||'',key:row?key:''}); }
   const name=fl.length===1?fl[0].name:fl.length+' files';
   o.scan={name,at:now,by:oaWho()}; oaScans[id]={files:fl,url:URL.createObjectURL(fl[0])};
+  if(!o.stamps.factory){ o.stamps.account=o.stamps.account||{at:now,by:oaWho()}; o.stamps.factory={at:now,by:oaWho()}; try{ fitFJw(id); fxLog(id,'🏭',oaWho()+' · Office Administration','Order PDF added — sent to the fitting manager'); }catch(e){} }   // Update 154
   try{ if(fitData&&fitData.jobs&&fitData.jobs[id]) fxLog(id,'🧾',oaWho()+' · Office Administration',`Order PDF updated (v${(o.scanHist||[]).length+1}) — ${name}`); }catch(e){}
   oaSave(); try{ fitSave(); }catch(e){} oaRender(); oaOpenOrder(id); toast('🧾 Order PDF updated — Fitting sees the new one'); };
   // ── a new order PDF on an order with hidden pages: the old private copy is kept with the earlier version, and the pages have to be chosen again ──
@@ -13259,6 +13270,52 @@ window.addEventListener('beforeunload',e=>{ if(u150Dirty()){ e.preventDefault();
   const t=setInterval(()=>{ try{ if(++n>1200){ clearInterval(t); return; } if(typeof realMe==='undefined'||!realMe||typeof fitAllowed!=='function'||!fitAllowed()) return;
     if(!u150Can()){ clearInterval(t); toast('✎ Edit PDF is for the office and the fitting manager'); return; }
     if(!fitOn){ fitOpen('toalloc'); return; } if(prodSt!=='ready') return; clearInterval(t); u150Start(oid); }catch(e){} },500); })();
+// ════════ Update 154 — 🔍 search: the fitting day opens the diary · Open opens the job page (← Back to search) · Sage jobs go to the fitting manager only with a scan · ↩ Send back to Jobs not allocated ════════
+let u154Q=null;   // the search a job page was opened from: {q, id, view}
+// 🔍 the fitting day in the search results → that day in the diary, with the job lit up
+function u154Day(oid,day){ u154Q=null; fitQ=''; fitGo('diary'); fitDay=day; fitWeek=ymd(mondayOf(parseYmd(day))); fitMonth=null; fxDV='day'; fitRender(); window.scrollTo(0,0);
+  setTimeout(()=>{ const v=$('view-fit'); if(!v) return; const els=[...v.querySelectorAll('[onclick]')].filter(e=>(e.getAttribute('onclick')||'').includes("'"+oid+"'"));
+    let e=els.find(x=>x.offsetHeight>30)||els[0]; if(e){ e=e.closest('.u121job')||e.closest('tr')||e; e.classList.add('u154hl'); e.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>e.classList.remove('u154hl'),6000); } },80); }
+// 🔍 Open in the search results → the full job page; its back button goes back to the search
+function u154Open(oid){ u154Q={q:fitQ,id:oid,view:fitView==='job'?'diary':fitView}; fitQ=''; fitOpenJob(oid); }
+function u154Back(){ const B=u154Q; u154Q=null; if(!B){ fitGo('diary'); return; } fitView=B.view||'diary'; fitQ=B.q; fitRender(); window.scrollTo(0,0); setTimeout(()=>{ const i=$('fx-q'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },30); }
+// 🧾 Sage jobs the catch-up sent to the fitting manager without a scan go back to Office Administration (once; never a booked job, one with a scan or one with factory lines)
+function u154Undo(){ let n=0; (oaOrders||[]).forEach(o=>{ const F=o.stamps&&o.stamps.factory; if(!o.sage||!F||!/Sage/.test(F.by||'')||o.scan) return;
+    if(fitData.bookings.some(b=>b.oid===o.id)) return; const j=fitData.jobs&&fitData.jobs[o.id]; if(j&&(j.lines||[]).length) return;
+    delete o.stamps.factory; if(o.stamps.account&&/Sage/.test(o.stamps.account.by||'')) delete o.stamps.account;
+    fxLog(o.id,'↩','🧾 Sage','Back to Office Administration — no order scan yet. It comes to the fitting manager once the order is scanned (QR cover sheet) or a PDF is added.'); n++; });
+  return n; }
+// ↩ Send back to Jobs not allocated (Office Administration order) — asks twice
+function u154Can(){ return !!(realMe&&['admin','prod_oa'].includes(realMe.role))&&!previewing&&!(typeof u98Ro==='function'&&u98Ro()); }
+function u154Bk(id){ const L=fitData.bookings.filter(b=>b.oid===id), m=L.find(b=>!b.second)||L[0]; return m?`Team ${m.team} · ${fitDL(m.start)}${fxDates(m).length>1?' – '+fitDL(fxDates(m).slice(-1)[0]):''}${L.length>1?' (+ '+(L.length-1)+' more crew)':''}`:''; }
+function u154SB(id){ const o=oaFind(id); if(!o) return; const bk=u154Bk(id);
+  openModal(`<h2>↩ Send ${esc(oaTitle(o))} back to Jobs not allocated?</h2>
+   <div class="u154w red"><b>⚠ Are you sure?</b> This undoes the fitting manager's work on this job:<ul>
+    ${bk?`<li>📅 <b>Taken off the fitting diary</b> — ${esc(bk)} (the team's phone loses it)</li>`:'<li>📅 Not booked yet — nothing comes off the diary</li>'}
+    ${o.scan?`<li>📄 <b>The order PDF is taken off the job</b> — ${esc(o.scan.name||'order PDF')} (kept as an earlier version 🕘, so nothing is lost)</li>`:''}
+    <li>🏭 <b>Off the fitting manager's list</b> — the "sent to the fitting manager" stamp comes off</li></ul></div>
+   <div class="u154w grn"><b>✔ Stays as it is:</b> name, phone, Eircode, page nos., rep, total, 💶 payments and notes.</div>
+   <div class="oa-hint">It goes back to 🆕 Jobs not allocated. It comes over to the fitting manager again once its order is scanned or a PDF is added.</div>
+   <div class="modal-actions"><button class="btn-outline" onclick="oaOpenOrder('${id}')">Cancel — keep it ${bk?'booked':'as it is'}</button><button class="btn-primary" style="background:#d97706" onclick="u154SB2('${id}')">Yes, continue →</button></div>`); }
+function u154SB2(id){ const o=oaFind(id); if(!o) return; const bk=u154Bk(id);
+  openModal(`<h2>Confirm — send it back</h2><div style="font-size:15px;margin:6px 0 2px">Last check for <b>${esc(oaTitle(o))}</b>${(o.pages||[]).filter(Boolean).length?' · Pg '+esc(o.pages.filter(Boolean).join(' · ')):''}</div>
+   <label class="u154chk"><input type="checkbox" id="u154ok" onchange="$('u154go').disabled=!this.checked"><span>I understand ${bk?`${esc(bk.replace(/ · .*/,''))} loses this job on <u>${esc(bk.replace(/^[^·]*· /,''))}</u>`:'it comes off the fitting manager\'s list'}${o.scan?' and the order PDF comes off the job':''}.</span></label>
+   <div class="oa-hint">Tick the box, then press the red button. The fitting manager sees a note saying who sent it back and when.</div>
+   <div class="modal-actions"><button class="btn-outline" onclick="u154SB('${id}')">← Back</button><button class="btn-primary" id="u154go" disabled style="background:#dc2626" onclick="u154SBGo('${id}')">↩ Confirm — send back to Jobs not allocated</button></div>`); }
+async function u154SBGo(id){ const o=oaFind(id); if(!o||!u154Can()) return; const ok=$('u154ok'); if(!ok||!ok.checked) return; const b=$('u154go'); if(b){ b.disabled=true; b.textContent='⏳ Sending back…'; }
+  const bk=u154Bk(id), now=new Date().toISOString(), who=oaWho(), bits=[];
+  try{ if(o.scan){ const hist=o.scanHist=o.scanHist||[], v=hist.length+1, row=prodIdx['s:'+id], pr=prodIdx['p:'+id];
+      if(row){ const k='s:'+id+'#v'+v, r=await sb.from('prod_files').upsert({key:k,oid:id,files:row.files,created_by:row.created_by||''}); if(r.error) throw r.error; prodIdx[k]=Object.assign({},row,{key:k}); }
+      if(pr){ const k='p:'+id+'#v'+v, r=await sb.from('prod_files').upsert({key:k,oid:id,files:pr.files,created_by:pr.created_by||''}); if(r.error) throw r.error; prodIdx[k]=Object.assign({},pr,{key:k}); }
+      hist.push({v,name:o.scan.name,at:o.scan.at||(o.stamps.received&&o.stamps.received.at)||'',by:o.scan.by||(o.stamps.received&&o.stamps.received.by)||'',key:row?'s:'+id+'#v'+v:''});
+      for(const k of ['s:'+id,'p:'+id]) if(prodIdx[k]){ await sb.from('prod_files').delete().eq('key',k); delete prodIdx[k]; }
+      bits.push(`order PDF taken off (kept as earlier version v${v} 🕘)`); delete o.scan; delete o.priv; delete oaScans[id]; try{ delete u105Cut[id]; }catch(e){} }
+  }catch(e){ console.warn(e); toast('⚠ Not sent back — the order PDF couldn\'t be put aside ('+((e&&e.message)||'check the internet')+'). Nothing was changed.',9000); oaOpenOrder(id); return; }
+  if(bk){ fitData.bookings=fitData.bookings.filter(x=>x.oid!==id); bits.unshift('taken off the diary ('+bk+')'); }
+  delete o.stamps.factory; delete o.stamps.account; o.sentBack={at:now,by:who,was:bk||''};
+  const txt='↩ Sent back to Jobs not allocated'+(bits.length?' — '+bits.join(', '):'');
+  (o.notes=o.notes||[]).push({at:now,by:who,text:txt}); try{ fxLog(id,'↩',who+' · Office Administration',txt); }catch(e){}
+  oaSave(); try{ fitSave(); }catch(e){} u152Tab='na'; oaRender(); oaOpenOrder(id); toast('↩ '+oaTitle(o)+' is back in 🆕 Jobs not allocated',6000); }
 function u121Mfg(){ return !!(fitData&&fitData.cfg&&fitData.cfg.mfg); }
 function u121Cfg(){ if(!fitData.cfg||typeof fitData.cfg!=='object') fitData.cfg={mfg:false}; return fitData.cfg; }
 function u121Admin(){ return !!(realMe&&realMe.role==='admin'&&!previewing&&!prodAs); }
@@ -14041,7 +14098,7 @@ let oaPg='up', u136N=5, u136From='';
 // ════════ Update 145 — 🧾 jobs from Sage 50 · ▦ QR cover sheets · 📎 scans file themselves by their QR code ════════
 // Sage: a helper on the Sage PC sends invoices (from 1 Dec 2026) to sage_invoices (Edge Function sage-in). An office or
 // Office Administration computer with SashDash open claims each new one and makes the order (id 'sg'+invoice no.).
-// A Sage job with a page no. goes straight to the fitting manager; without one it waits in 📥 New orders for the page no.
+// A Sage job waits in Office Administration until its order is scanned (▦ QR cover sheet) or a PDF is added — then it goes to the fitting manager (Update 154)
 // QR: every order prints an A4 cover sheet (code SDW-JOB:<order id>). A scan arriving in 📥 Scanned in is read page by page;
 // each cover sheet starts that job's pages; they're filed on the job (Order scan, or 📎 Files on this job) and the scan leaves the list.
 const U145_LIB={qr:['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',()=>typeof qrcode==='function'],
@@ -14129,16 +14186,15 @@ function u145Order(row){ const d=row.data||{}, now=new Date().toISOString(), pag
     total:+d.gross||0, payments:[], notes:[], stamps:{received:{at:now,by:rep||'🧾 Sage'}},
     sage:{no:String(row.inv_no), date:d.date||'', acct:d.acct||'', addr:d.addr||'', email:d.email||'', gross:+d.gross||0, v:row.updated_at||'', pg:pages.join(',')}};
   if(+d.prepaid>0) o.payments.push({amt:+d.prepaid,method:'Paid on the Sage invoice',at:now,by:'🧾 Sage'});
-  if(pages.length){ o.stamps.account={at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; }
+  // Update 154: a page no. from Sage no longer sends the job to the fitting manager — its scan does
   const it=(d.items||[]).filter(x=>x&&x.d).map(x=>(+x.q&&+x.q!==1?(+x.q)+' × ':'')+x.d).join(' · ');
   if(it) o.notes.push({at:now,by:'🧾 Sage',text:'On the invoice: '+it.slice(0,600)});
-  fitFJw(o.id); fxLog(o.id,'🧾','🧾 Sage',`Came in from Sage — invoice ${row.inv_no}${d.date?' of '+d.date:''}${pages.length?' · page no. '+pages.join(' · ')+' · sent to the fitting manager':' · no page no. yet'}`);
+  fitFJw(o.id); fxLog(o.id,'🧾','🧾 Sage',`Came in from Sage — invoice ${row.inv_no}${d.date?' of '+d.date:''}${pages.length?' · page no. '+pages.join(' · ')+' · goes to the fitting manager once the order is scanned':' · no page no. yet'}`);
   return o; }
 function u145Apply(o,row){ const S=o.sage; if(!S) return false; const d=row.data||{}, now=new Date().toISOString(), log=[];
   const pg=u145Pages(d.cust_order||d.order_no), pgNew=pg.length&&!(o.pages||[]).filter(Boolean).length&&S.pg!==pg.join(',');   // Update 153: Order No too; catch-up once
   if(S.v===row.updated_at&&!pgNew) return false;
-  if(pgNew){ o.pages=pg; S.pg=pg.join(','); log.push('page no. '+pg.join(' · '));
-    if(!o.stamps.factory){ o.stamps.account=o.stamps.account||{at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; log.push('sent to the fitting manager'); } }
+  if(pgNew){ o.pages=pg; S.pg=pg.join(','); log.push('page no. '+pg.join(' · ')); }   // Update 154: no 🏭 stamp from Sage — the scan sends it
   const rep=u145Rep(d); if(rep&&!o.rep){ o.rep=rep; log.push('rep '+rep); }
   if(+d.gross&&+S.gross===+o.total&&+d.gross!==+o.total){ o.total=+d.gross; log.push('invoice total now '+oaEur(o.total)); }
   Object.assign(S,{v:row.updated_at||'', gross:+d.gross||S.gross||0, addr:d.addr||S.addr, email:d.email||S.email, acct:d.acct||S.acct});
@@ -14171,7 +14227,7 @@ function u145Bar(){ if(u145SgSt!=='ready') return ''; const L=u145Link, td=today
   if(!L||!L.last_at) return `<div class="u145bar"><span class="dot"></span><b>🧾 Sage 50 link</b><span>waiting for the helper on the Sage PC — it hasn't been in touch yet</span></div>`;
   const old=Date.now()-new Date(L.last_at)>20*60000;
   return `<div class="u145bar ${L.error?'bad':old?'old':''}"><span class="dot ${L.error||old?'':'on'}"></span><b>🧾 Sage 50 link</b><span>${L.error?`⚠ the helper on ${esc(L.pc||'the Sage PC')} can't read Sage: ${esc(String(L.error).slice(0,140))}`:`checked ${u145Ago(L.last_at)} on ${esc(L.pc||'the Sage PC')}${old?' — is that PC switched on?':''} · <b>${n} new job${n===1?'':'s'}</b> came in today`}</span>
-    <span class="sub">New invoices from 1 October come into this list by themselves. A job with a page no. (Order No on the Sage invoice) goes straight to the fitting manager.</span></div>`; }
+    <span class="sub">New invoices from 1 October come into this list by themselves. The page no. comes from Order No on the Sage invoice. A job goes to the fitting manager once its order is scanned (▦ QR cover sheet) or a PDF is added here.</span></div>`; }
 function u145Info(o){ const S=o.sage; if(!S) return '';
   return `<div class="u145inf">🧾 <b>Sage invoice ${esc(S.no)}</b>${S.date?' · '+esc(oaDate(S.date)):''}${S.acct?' · account '+esc(S.acct):''}${S.addr?' · 📍 '+esc(S.addr):''}${S.email?' · ✉ '+esc(S.email):''}</div>`; }
 function u145Tick(){ try{ if(!u145Here()) return; u145SageRun(); if(u121IbCan()){ if(u121IbSt==='idle'||u121IbSt==='error') u121IbLoad(); else u145QrRun(); } }catch(e){ console.warn(e); } }
