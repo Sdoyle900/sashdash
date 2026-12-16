@@ -2770,7 +2770,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-16-1100';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-16-1200';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -14124,18 +14124,20 @@ function u145FiledHtml(){ if(!u145Filed.length) return ''; return `<div class="i
 let u145Link=null, u145SgSt='idle', u145SgSince=null;
 function u145Pages(t){ return String(t||'').split(/[\s,\/&+;·]+|\band\b/i).map(x=>x.replace(/^(pg|page|p)\.?/i,'').trim()).filter(x=>/^\d{3,8}$/.test(x)); }
 function u145Rep(d){ const r=String(d.dept||'').trim(); return /^(default|none|)$/i.test(r)?'':r; }
-function u145Order(row){ const d=row.data||{}, now=new Date().toISOString(), pages=u145Pages(d.cust_order), rep=u145Rep(d);
+function u145Order(row){ const d=row.data||{}, now=new Date().toISOString(), pages=u145Pages(d.cust_order||d.order_no), rep=u145Rep(d);   // Update 153: Order No too
   const o={id:'sg'+row.inv_no, type:'private', name:String(d.name||d.acct||'Sage invoice '+row.inv_no).trim(), phone:String(d.tel||'').trim(), eir:String(d.eir||'').toUpperCase(), coords:'', rep, pages,
     total:+d.gross||0, payments:[], notes:[], stamps:{received:{at:now,by:rep||'🧾 Sage'}},
-    sage:{no:String(row.inv_no), date:d.date||'', acct:d.acct||'', addr:d.addr||'', email:d.email||'', gross:+d.gross||0, v:row.updated_at||''}};
+    sage:{no:String(row.inv_no), date:d.date||'', acct:d.acct||'', addr:d.addr||'', email:d.email||'', gross:+d.gross||0, v:row.updated_at||'', pg:pages.join(',')}};
   if(+d.prepaid>0) o.payments.push({amt:+d.prepaid,method:'Paid on the Sage invoice',at:now,by:'🧾 Sage'});
   if(pages.length){ o.stamps.account={at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; }
   const it=(d.items||[]).filter(x=>x&&x.d).map(x=>(+x.q&&+x.q!==1?(+x.q)+' × ':'')+x.d).join(' · ');
   if(it) o.notes.push({at:now,by:'🧾 Sage',text:'On the invoice: '+it.slice(0,600)});
   fitFJw(o.id); fxLog(o.id,'🧾','🧾 Sage',`Came in from Sage — invoice ${row.inv_no}${d.date?' of '+d.date:''}${pages.length?' · page no. '+pages.join(' · ')+' · sent to the fitting manager':' · no page no. yet'}`);
   return o; }
-function u145Apply(o,row){ const S=o.sage; if(!S||S.v===row.updated_at) return false; const d=row.data||{}, now=new Date().toISOString(), log=[];
-  const pg=u145Pages(d.cust_order); if(pg.length&&!(o.pages||[]).filter(Boolean).length){ o.pages=pg; log.push('page no. '+pg.join(' · '));
+function u145Apply(o,row){ const S=o.sage; if(!S) return false; const d=row.data||{}, now=new Date().toISOString(), log=[];
+  const pg=u145Pages(d.cust_order||d.order_no), pgNew=pg.length&&!(o.pages||[]).filter(Boolean).length&&S.pg!==pg.join(',');   // Update 153: Order No too; catch-up once
+  if(S.v===row.updated_at&&!pgNew) return false;
+  if(pgNew){ o.pages=pg; S.pg=pg.join(','); log.push('page no. '+pg.join(' · '));
     if(!o.stamps.factory){ o.stamps.account=o.stamps.account||{at:now,by:'🧾 Sage'}; o.stamps.factory={at:now,by:'🧾 Sage'}; log.push('sent to the fitting manager'); } }
   const rep=u145Rep(d); if(rep&&!o.rep){ o.rep=rep; log.push('rep '+rep); }
   if(+d.gross&&+S.gross===+o.total&&+d.gross!==+o.total){ o.total=+d.gross; log.push('invoice total now '+oaEur(o.total)); }
@@ -14169,7 +14171,7 @@ function u145Bar(){ if(u145SgSt!=='ready') return ''; const L=u145Link, td=today
   if(!L||!L.last_at) return `<div class="u145bar"><span class="dot"></span><b>🧾 Sage 50 link</b><span>waiting for the helper on the Sage PC — it hasn't been in touch yet</span></div>`;
   const old=Date.now()-new Date(L.last_at)>20*60000;
   return `<div class="u145bar ${L.error?'bad':old?'old':''}"><span class="dot ${L.error||old?'':'on'}"></span><b>🧾 Sage 50 link</b><span>${L.error?`⚠ the helper on ${esc(L.pc||'the Sage PC')} can't read Sage: ${esc(String(L.error).slice(0,140))}`:`checked ${u145Ago(L.last_at)} on ${esc(L.pc||'the Sage PC')}${old?' — is that PC switched on?':''} · <b>${n} new job${n===1?'':'s'}</b> came in today`}</span>
-    <span class="sub">New invoices from 1 October come into this list by themselves. A job with a page no. (Customer Order No. in Sage) goes straight to the fitting manager.</span></div>`; }
+    <span class="sub">New invoices from 1 October come into this list by themselves. A job with a page no. (Order No on the Sage invoice) goes straight to the fitting manager.</span></div>`; }
 function u145Info(o){ const S=o.sage; if(!S) return '';
   return `<div class="u145inf">🧾 <b>Sage invoice ${esc(S.no)}</b>${S.date?' · '+esc(oaDate(S.date)):''}${S.acct?' · account '+esc(S.acct):''}${S.addr?' · 📍 '+esc(S.addr):''}${S.email?' · ✉ '+esc(S.email):''}</div>`; }
 function u145Tick(){ try{ if(!u145Here()) return; u145SageRun(); if(u121IbCan()){ if(u121IbSt==='idle'||u121IbSt==='error') u121IbLoad(); else u145QrRun(); } }catch(e){ console.warn(e); } }
