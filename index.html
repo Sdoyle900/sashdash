@@ -2725,7 +2725,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-15-2145';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-15-2200';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -10484,7 +10484,7 @@ function fxToAllocHtml(){   // 3 parts, folded in the tidy-up (Stage 2) — each
   // swap the allocate panel for the booking panel
   let depth=1,k=j; const re=/<div\b|<\/div>/g; re.lastIndex=j; let m; while((m=re.exec(h))){ depth+=m[0]==='</div>'?-1:1; if(!depth){ k=m.index; break; } }
   return h.slice(0,j)+tabs+u108Html(o)+h.slice(k); };
-  // ── Update 121: 📥 Scanned in above the Office Administration jobs · PRODUCT boxes + sheet no. › job no. · with 🏭 Manufacturing hidden, only 📅 Book day and crew ──
+  // ── Update 121: 📥 Scanned in above the Office Administration jobs · PRODUCT boxes + page no. › job no. · with 🏭 Manufacturing hidden, only 📅 Book day and crew ──
   const part2=function(){ const hid=fitData&&!u121Mfg(); if(hid) u108Tab='book';
     const ibSel=typeof fxTaSel==='string'&&fxTaSel.startsWith('ib:')?fxTaSel.slice(3):null, ibOk=!!ibSel&&u121IbCan()&&u121Ib.some(x=>x.id===ibSel), nOA=fitOrders().filter(o=>fitStatus(o)==='new').length;
     const hdr=`<div class="fx-h"><h2>📥 To allocate</h2>${u121IbCan()&&u121Ib.length?`<span class="ft-pill" style="background:#ffedd5;color:#9a3412">📥 ${u121Ib.length} scanned in</span>`:''}${nOA?`<span class="ft-pill" style="background:#fef9c3;color:#854d0e">🆕 ${nOA} new from Office Administration</span>`:''}<span class="sub" style="color:var(--slate)">Newest at the top · ${hid?'fill in scans, then book a day and team':'give each job to the departments that make it'}</span></div>`;
@@ -10493,7 +10493,7 @@ function fxToAllocHtml(){   // 3 parts, folded in the tidy-up (Stage 2) — each
     let h=part1.apply(this,arguments); if(!nOA) return h.replace(/^<div class="fx-h">[\s\S]*?<\/div>/,m=>m+u121MailBar());
     h=h.replace(/^<div class="fx-h">[\s\S]*?<\/div>/,()=>hdr+u121MailBar());
     if(u121IbCan()) h=h.replace('<div class="ta-list">','<div class="ta-list">'+u121IbList());
-    if(fxTaSel&&oaFind(fxTaSel)) h=h.replace('<div class="ta-grid">',`<div class="u121ta"><div class="u121ot"><span>PRODUCT</span>${u121PtBoxes(fxTaSel,true)}</div><div class="u121snw"><span>SHEET › JOB</span>${u121SnCards('o:'+fxTaSel,u121Can())}</div></div><div class="ta-grid">`);
+    if(fxTaSel&&oaFind(fxTaSel)) h=h.replace('<div class="ta-grid">',`<div class="u121ta"><div class="u121ot"><span>PRODUCT</span>${u121PtBoxes(fxTaSel,true)}</div><div class="u121snw"><span>PAGE › JOB</span>${u121SnCards('o:'+fxTaSel,u121Can())}</div></div><div class="ta-grid">`);
     if(hid) h=h.replace(/<button class="[^"]*" onclick="u108Tab='alloc';fitRender\(\)">🏭 Allocate to departments<\/button>/,'').replace('This stays the original — departments add their own updated job sheet later.','This stays the original order sheet.');
     return h; };
   return part2.apply(this,arguments);
@@ -10860,7 +10860,7 @@ function fxDiaryHtml(){ if(!fitDay) fitWkToday(); if(parseYmd(fitDay).getDay()==
    <div class="dtabs"><button class="${fxDTab==='diary'?'on':''}" onclick="fxDTab='diary';fitRender()">📅 Diary</button><button class="r ${fxDTab==='ready'?'on':''}" onclick="fxDTab='ready';fitRender()">✔ All ready <em>${ready}</em></button></div>`;
   if(fxDTab==='ready') return bar+fxAllReadyHtml();
   const body= v==='day'?fxDayHtml(): v==='month'?fxMonthHtml(): fxWeekHtml();
-  const help=v==='day'?`<div class="dhelp">✏️ <b>Type sheet nos. and job nos. straight onto the page</b> — they save as you go · tick <b>Order</b>, <b>Product</b> and <b>🪚 Gone to saw</b> · ✋ <b>drag a job by its time</b> onto another team · 📄 <b>Order sheet</b> opens the scan</div>`:`<div class="dhelp">👆 <b>Click a job</b> — opens it${u121Mfg()?' on 🏭 Manufacturing':''} · <b>📄 Job sheet</b> — the order, the latest version and the factory's updates · ✋ <b>Drag a job</b> to another day or team (asks first: move it, or add a 2nd crew) · <b class="g">⋮</b> <b>drag its right edge</b> to make it longer or shorter (skips Sundays).</div>`;
+  const help=v==='day'?`<div class="dhelp">✏️ <b>Type page nos. and job nos. straight onto the page</b> — they save as you go · tick <b>Order</b>, <b>Product</b> and <b>🪚 Gone to saw</b> · ✋ <b>drag a job by its time</b> onto another team · 📄 <b>Order sheet</b> opens the scan</div>`:`<div class="dhelp">👆 <b>Click a job</b> — opens it${u121Mfg()?' on 🏭 Manufacturing':''} · <b>📄 Job sheet</b> — the order, the latest version and the factory's updates · ✋ <b>Drag a job</b> to another day or team (asks first: move it, or add a 2nd crew) · <b class="g">⋮</b> <b>drag its right edge</b> to make it longer or shorter (skips Sundays).</div>`;
   if(v==='month'||v==='day') return bar+body+help;   // Update 121: the Day page is full width
   return bar+`<div class="dwrap"><aside>${fxMini()}</aside><div class="dmain">${body}${help}</div></div>`; }
 function fxNav(n){ if(fxDV==='day'){ let d=addDays(parseYmd(fitDay),n); if(d.getDay()===0) d=addDays(d,n); fitDay=ymd(d); }
@@ -11359,7 +11359,8 @@ function prodLoad(){   // 3 parts, folded in the tidy-up (Stage 2) — each part
   const part1=async function(){ const r=await part0.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.f8){ prodLoad.f8=1; f8Fix(); prodRefresh(); } }catch(e){ console.warn(e); } return r; };
   // one-off tidy of the doubles already there (e.g. Belltree booked 3 times on Wed 4 Nov)
   const part2=async function(){ const r=await part1.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u91&&u83Can('state')){ prodLoad.u91=1; if(u91Dedupe()){ prodQueue(); prodRefresh(); } } }catch(e){ console.warn(e); } return r; };
-  return part2.apply(this,arguments);
+  const part3=async function(){ const r=await part2.apply(this,arguments); try{ if(prodSt==='ready'&&!prodLoad.u149&&u149Can()){ prodLoad.u149=1; if(u149Fill()){ prodQueue(); prodRefresh(); } } }catch(e){ console.warn(e); } return r; };   // Update 149: page nos. typed in Fitting before now go onto the order too
+  return part3.apply(this,arguments);
 }
 function prodRefresh(){ try{ u141Sync(); }catch(e){} try{ renderDeptBar(); }catch(e){} try{ if(oaOn&&!document.querySelector('#modal-root .modal')) oaRender(); }catch(e){} try{ if(fitOn&&!document.querySelector('#modal-root .modal')) fitRender(); }catch(e){} prodPill(); }
 function prodGate(el){ if(prodSt==='ready') return false; if(prodSt==='idle') setTimeout(()=>prodLoad(),0);
@@ -13061,9 +13062,17 @@ async function vnPhSend(){ const b=$('vnp-send'); if(!b||b.classList.contains('o
 
 // ════════ Update 121 — 🏭 Manufacturing hidden for now · 📥 Scanned in (upload / scan to email) · 📅 the Day view as a diary page ════════
 // Fitting only. fitData.cfg.mfg (prod_state "cfg") switches 🏭 Manufacturing back on — off until Sean / Kenny turn it on in 👥 Teams › ⚙ Fitting settings.
-// On each fitting job: j.snos = [{no, jobs:[up to 3]}] (sheet no. › job nos.), j.gsaw = {on, date, by, at} (🪚 Gone to saw).
+// On each fitting job: j.snos = [{no, jobs:[up to 3]}] (page no. › job nos.), j.gsaw = {on, date, by, at} (🪚 Gone to saw).
 // On each order: o.ptype = ['pvc','alu','timber','comp'] (PRODUCT boxes, beside the ORDER boxes o.otype). Notes for the day: prod_state "daynotes".
 // Scans waiting to be filled in: table prod_inbox + storage prod-files/inbox/… (update-121-scanned-in.sql); the Edge Function orders-inbox takes the copier's emails.
+// ════════ Update 149 — page nos. match both ways: Fitting (📥 To allocate / 📅 Day page) ↔ Office Administration ════════
+function u149Can(){ return !previewing&&!prodAs&&['admin','prod_fit','prod_oa'].includes((realMe&&realMe.role)||'')&&!(typeof u98Ro==='function'&&u98Ro()); }
+function u149Nos(oid){ const j=fitData&&fitData.jobs&&fitData.jobs[oid]; return j&&Array.isArray(j.snos)?[...new Set(j.snos.map(s=>String(s.no||'').trim()).filter(Boolean))]:null; }
+function u149ToOA(oid){ const o=oaFind(oid), P=u149Nos(oid); if(!o||!P) return false; if(JSON.stringify(P)===JSON.stringify(o.pages||[])) return false; o.pages=P; oaSave(); return true; }
+function u149FromOA(oid,oldPages){ const o=oaFind(oid), j=fitData&&fitData.jobs&&fitData.jobs[oid]; if(!o||!j||!Array.isArray(j.snos)) return;
+  const now=(o.pages||[]).map(p=>String(p).trim()), gone=(oldPages||[]).map(p=>String(p).trim()).filter(p=>p&&!now.includes(p)); if(!gone.length) return;
+  j.snos=j.snos.filter(s=>!gone.includes(String(s.no||'').trim())); fitSave(); }
+function u149Fill(){ let n=0; (oaOrders||[]).forEach(o=>{ const P=u149Nos(o.id); if(!P) return; const have=(o.pages||[]).map(p=>String(p).trim()), add=P.filter(p=>!have.includes(p)); if(!add.length) return; o.pages=(o.pages||[]).filter(p=>String(p).trim()).concat(add); n++; }); return n; }
 function u121Mfg(){ return !!(fitData&&fitData.cfg&&fitData.cfg.mfg); }
 function u121Cfg(){ if(!fitData.cfg||typeof fitData.cfg!=='object') fitData.cfg={mfg:false}; return fitData.cfg; }
 function u121Admin(){ return !!(realMe&&realMe.role==='admin'&&!previewing&&!prodAs); }
@@ -13071,30 +13080,32 @@ function u121Can(){ if(previewing||oaOn) return false; if(typeof u98Ro==='functi
 let u121Focus=null;
 function u121WeekNo(d){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-n+3); const f=new Date(Date.UTC(t.getUTCFullYear(),0,4)); return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7); }
 
-// ── sheet no. › job no. (up to 3 job nos. on a sheet) ──
-function u121Sn(oid){ const j=fitFJ(oid); if(Array.isArray(j.snos)) return j.snos; const o=oaFind(oid); return ((o&&o.pages)||[]).filter(Boolean).map(p=>({no:String(p),jobs:['']})); }
-function u121SnW(oid){ const j=fitFJw(oid); if(!Array.isArray(j.snos)) j.snos=u121Sn(oid).map(s=>({no:s.no,jobs:s.jobs.slice()})); return j.snos; }
+// ── page no. › job no. (up to 3 job nos. on a sheet) ──
+function u121Sn(oid){ const j=fitFJ(oid), o=oaFind(oid), P=[...new Set(((o&&o.pages)||[]).map(p=>String(p).trim()).filter(Boolean))];   // Update 149: the order's page nos. come first, with their job nos.
+  if(!Array.isArray(j.snos)) return P.map(p=>({no:p,jobs:['']})); if(!o) return j.snos;
+  const out=P.map(p=>j.snos.find(s=>String(s.no||'').trim()===p)||{no:p,jobs:['']}); j.snos.forEach(s=>{ if(!out.includes(s)&&!P.includes(String(s.no||'').trim())) out.push(s); }); return out; }
+function u121SnW(oid){ const j=fitFJw(oid); j.snos=u121Sn(oid).map(s=>({no:s.no,jobs:(s.jobs||['']).slice()})); return j.snos; }
 const u121F={};   // the fill-in form for a scan, kept while you go about (by inbox id)
 function u121Form(id){ if(!u121F[id]) u121F[id]={type:'private',name:'',phone:'',eir:'',rep:'',site:'',unit:'',addr:'',ot:[],pt:[],snos:[{no:'',jobs:['']}],days:1,men:2,note:''}; return u121F[id]; }
 function u121SnArr(key,w){ return key.startsWith('f:')?u121Form(key.slice(2)).snos:(w?u121SnW(key.slice(2)):u121Sn(key.slice(2))); }
 function u121SnKeyId(key){ return key.replace(/[^\w]/g,'_'); }
 function u121SnCards(key,can){ const S=u121SnArr(key,false), k=esc(key), kid=u121SnKeyId(key);
-  if(!can) return S.length?`<div class="u121sn">${S.map(s=>`<div class="u121snc ro"><label>Sheet no.</label><div class="si">${esc(s.no||'—')}</div>${s.jobs.filter(Boolean).length?`<div class="jl">JOB NO${s.jobs.filter(Boolean).length>1?'S':''}.</div>${s.jobs.filter(Boolean).map(n=>`<div class="ji">${esc(n)}</div>`).join('')}`:''}</div>`).join('')}</div>`:'<span class="u121none">no sheet no. yet</span>';
-  return `<div class="u121sn" onclick="event.stopPropagation()">${S.map((s,si)=>`<div class="u121snc"><label>Sheet no. <button class="u121x" title="Remove this sheet" onclick="u121SnDel('${k}',${si})">✕</button></label><input class="si" id="u121s-${kid}-${si}" value="${esc(s.no)}" placeholder="Sheet no." inputmode="numeric" onchange="u121SnIn('${k}',${si},this.value)">
+  if(!can) return S.length?`<div class="u121sn">${S.map(s=>`<div class="u121snc ro"><label>Page no.</label><div class="si">${esc(s.no||'—')}</div>${s.jobs.filter(Boolean).length?`<div class="jl">JOB NO${s.jobs.filter(Boolean).length>1?'S':''}.</div>${s.jobs.filter(Boolean).map(n=>`<div class="ji">${esc(n)}</div>`).join('')}`:''}</div>`).join('')}</div>`:'<span class="u121none">no page no. yet</span>';
+  return `<div class="u121sn" onclick="event.stopPropagation()">${S.map((s,si)=>`<div class="u121snc"><label>Page no. <button class="u121x" title="Remove this page" onclick="u121SnDel('${k}',${si})">✕</button></label><input class="si" id="u121s-${kid}-${si}" value="${esc(s.no)}" placeholder="Page no." inputmode="numeric" onchange="u121SnIn('${k}',${si},this.value)">
      <div class="jl">JOB NO${s.jobs.length>1?'S':''}.</div>${s.jobs.map((n,ji)=>`<input class="ji" id="u121j-${kid}-${si}-${ji}" value="${esc(n)}" placeholder="Job no." onchange="u121JnIn('${k}',${si},${ji},this.value)">`).join('')}
      ${s.jobs.length>=3?'<button class="ja u121full" title="Up to 3 job numbers on a sheet" disabled>3 of 3 ✓</button>':`<button class="ja" onclick="u121JnAdd('${k}',${si})">＋ job no.</button>`}</div>`).join('')}
-    <button class="u121sadd" onclick="u121SnAdd('${k}')"><b>＋</b>Add sheet no.</button></div>`; }
-function u121SnDone(key,txt,redraw){ if(key.startsWith('o:')){ const oid=key.slice(2); if(txt) fxLog(oid,'🧾',oaWho(),txt); fitSave(); } if(redraw) fitRender(); }
+    <button class="u121sadd" onclick="u121SnAdd('${k}')"><b>＋</b>Add page no.</button></div>`; }
+function u121SnDone(key,txt,redraw){ if(key.startsWith('o:')){ const oid=key.slice(2); if(txt) fxLog(oid,'🧾',oaWho(),txt); u149ToOA(oid); fitSave(); } if(redraw) fitRender(); }
 function u121SnIn(key,si,v){ const S=u121SnArr(key,true), s=S[si]; if(!s) return; v=String(v||'').trim(); const old=s.no; if(old===v) return; s.no=v;
-  u121SnDone(key, v?(old?`Sheet no. ${old} → ${v}`:`Sheet no. ${v} added`):`Sheet no. ${old} cleared`); }
+  u121SnDone(key, v?(old?`Page no. ${old} → ${v}`:`Page no. ${v} added`):`Page no. ${old} cleared`); }
 function u121JnIn(key,si,ji,v){ const S=u121SnArr(key,true), s=S[si]; if(!s) return; v=String(v||'').trim(); const old=s.jobs[ji]||''; if(old===v) return;
-  if(!v&&s.jobs.length>1){ s.jobs.splice(ji,1); u121SnDone(key,`Job no. ${old} taken off sheet ${s.no||''}`,true); return; }
-  s.jobs[ji]=v; u121SnDone(key, v?`Job no. ${v} on sheet ${s.no||'(no sheet no.)'}${old?' (was '+old+')':''}`:`Job no. ${old} cleared`); }
+  if(!v&&s.jobs.length>1){ s.jobs.splice(ji,1); u121SnDone(key,`Job no. ${old} taken off page ${s.no||''}`,true); return; }
+  s.jobs[ji]=v; u121SnDone(key, v?`Job no. ${v} on page ${s.no||'(no page no.)'}${old?' (was '+old+')':''}`:`Job no. ${old} cleared`); }
 function u121JnAdd(key,si){ const S=u121SnArr(key,true), s=S[si]; if(!s||s.jobs.length>=3) return; s.jobs.push(''); u121Focus=`u121j-${u121SnKeyId(key)}-${si}-${s.jobs.length-1}`; u121SnDone(key,'',true); }
 function u121SnAdd(key){ const S=u121SnArr(key,true); S.push({no:'',jobs:['']}); u121Focus=`u121s-${u121SnKeyId(key)}-${S.length-1}`; u121SnDone(key,'',true); }
 function u121SnDel(key,si){ const S=u121SnArr(key,true), s=S[si]; if(!s) return; const js=s.jobs.filter(Boolean);
-  if((s.no||js.length)&&!confirm(`Take sheet ${s.no||'(no number)'}${js.length?' and job no. '+js.join(', '):''} off this job?`)) return;
-  S.splice(si,1); u121SnDone(key,`Sheet no. ${s.no||''} taken off${js.length?' (job no. '+js.join(', ')+')':''}`,true); }
+  if((s.no||js.length)&&!confirm(`Take page ${s.no||'(no number)'}${js.length?' and job no. '+js.join(', '):''} off this job?`)) return;
+  S.splice(si,1); u121SnDone(key,`Page no. ${s.no||''} taken off${js.length?' (job no. '+js.join(', ')+')':''}`,true); }
 
 // ── PRODUCT boxes: PVC · Alu · Timber · Comp (until someone ticks them, they follow the job's factory lines) ──
 const U121_PT=[['pvc','PVC'],['alu','Alu'],['timber','Timber'],['comp','Comp']];
@@ -13135,10 +13146,10 @@ function u121DayHtml(){ const v=fitDay, d=parseYmd(v), mon=mondayOf(d), T=fxTeam
   const note=(fitData.daynotes&&fitData.daynotes[v])||'';
   return `<div class="u121pg"><div class="u121fold"></div><div class="u121hd"><div><div class="u121brand">Sean Doyle Windows · Fitting diary</div><div class="u121wk">Week ${u121WeekNo(d)} · ${d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</div><div class="u121tabs">${tabs}</div></div>
     <div class="u135corner">${u135Mini(v)}<div class="u121date"><div><div class="wd">${d.toLocaleDateString('en-IE',{weekday:'long'})}</div><div class="my">${d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</div>${td?'<span class="td">TODAY</span>':''}</div><div class="num">${d.getDate()}</div></div></div></div>
-   <div class="u121cols"><div>Team</div><div class="u121jc"><span>Time</span><span>Customer</span><span>Order sheet</span><span>Sheet no. › job no.</span><span>Status</span></div></div>
+   <div class="u121cols"><div>Team</div><div class="u121jc"><span>Time</span><span>Customer</span><span>Order sheet</span><span>Page no. › job no.</span><span>Status</span></div></div>
    ${rows}
    <div class="u121notes"><h4>📝 Notes for the day</h4>${can?`<textarea id="u121note" rows="3" placeholder="Anything for the day — yard, vans, materials…" onchange="u121NoteSet('${v}',this.value)">${esc(note)}</textarea>`:`<div style="font-family:'Comic Sans MS',cursive;color:#1e3a8a;white-space:pre-wrap">${esc(note)||'—'}</div>`}</div>
-   <div class="u121foot"><span>${nOut} of ${T.filter(t=>t.n!==0).length} team${T.filter(t=>t.n!==0).length===1?'':'s'} out · ${nJobs} job${nJobs===1?'':'s'}</span><span>${can?'Sheet nos., job nos. and ticks save as you go':''}</span></div></div>`; }
+   <div class="u121foot"><span>${nOut} of ${T.filter(t=>t.n!==0).length} team${T.filter(t=>t.n!==0).length===1?'':'s'} out · ${nJobs} job${nJobs===1?'':'s'}</span><span>${can?'Page nos., job nos. and ticks save as you go':''}</span></div></div>`; }
 function u121JobHtml(b,v,can){ const o=oaFind(b.oid); if(!o) return ''; const j=fitFJ(o.id), ds=fxDates(b), ty=OA_TYPES[o.type]||OA_TYPES.private, eir=o.type==='builder'?o.siteEir:o.eir, pl=oaPlace(eir), cx=fyCancelOn(o,b,v),
     main=b.second?fitBk(b.oid):null, sec=fitData.bookings.filter(x=>x.oid===b.oid&&x.second&&fxDates(x).includes(v)&&x.id!==b.id), ph=o.phone||o.contact, ro=typeof u98Ro==='function'&&u98Ro();
   if(b.second&&main) return u143Strip(b,main,o,v,can);   // Update 143: the helping team's row is a slim strip, not a 2nd copy of the job
@@ -13173,7 +13184,7 @@ function u121Print(){ const v=fitDay, d=parseYmd(v), T=fxTeamsShown();
         <td>${g?'🪚 '+(g.date?parseYmd(g.date).toLocaleDateString('en-IE',{day:'2-digit',month:'2-digit',year:'2-digit'}):'✓'):'—'}</td><td style="width:90px"></td></tr>`; }).join(''); }).join('');
   const note=(fitData.daynotes&&fitData.daynotes[v])||'';
   fyPrint('prod','📅 Fitting diary — '+d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'Week '+u121WeekNo(d),
-   `<style>@page{size:A4 landscape;margin:10mm}body{margin:10mm}</style><table><tr><th style="width:150px">Team</th><th style="width:40px">Time</th><th>Customer</th><th style="width:170px">Sheet no. › job nos.</th><th style="width:260px">Order · Product</th><th style="width:80px">Gone to saw</th><th>Signed out</th></tr>${rows}</table>${note?`<h2>Notes for the day</h2><div class="box" style="white-space:pre-wrap">${esc(note)}</div>`:''}`); }
+   `<style>@page{size:A4 landscape;margin:10mm}body{margin:10mm}</style><table><tr><th style="width:150px">Team</th><th style="width:40px">Time</th><th>Customer</th><th style="width:170px">Page no. › job nos.</th><th style="width:260px">Order · Product</th><th style="width:80px">Gone to saw</th><th>Signed out</th></tr>${rows}</table>${note?`<h2>Notes for the day</h2><div class="box" style="white-space:pre-wrap">${esc(note)}</div>`:''}`); }
 
 // ── ＋ Book a job on a free team (from 📥 To allocate and jobs not booked yet) ──
 function u121Book(team,day){ if(!u121Can()) return; const T=fitTeam(team);
@@ -13190,7 +13201,7 @@ function u121Settings(){ if(!u121Admin()) return; const c=u121Cfg();
    <button class="u121sw" onclick="u121MfgSet(${!c.mfg})"><span class="tg ${c.mfg?'on':''}"></span><div><b>🏭 Manufacturing ${c.mfg?'is on':'is hidden for now'}</b><small>${c.mfg?'Tap to hide it again':'Tap to turn it on when the factory is ready to use SashDash'}</small></div></button>
    <div class="u121kv"><div>While it's hidden</div><div>No 🏭 Manufacturing tab, no 🚨 not started / ⏰ not finished alarms, no “Allocate to departments” step in 📥 To allocate, no “Manufacturing (n ready to fit)” button or “not made yet” warning. Booking a job takes it off 📥 To allocate.</div>
     <div>Factory logins</div><div>PVC, Composite, Hardwood, Aluminium and the tablets see “Manufacturing isn't in use yet”.</div>
-    <div>Job numbers</div><div>Typed on the 📅 Day page (and in 📥 To allocate) under each sheet no.</div>
+    <div>Job numbers</div><div>Typed on the 📅 Day page (and in 📥 To allocate) under each page no.</div>
     <div>Nothing deleted</div><div>Factory lines, cutting lists and saw / ready ticks already in SashDash are kept and come back when it's turned on.</div></div>
    <div class="modal-actions"><button class="btn-outline" onclick="u121MailBox()">📧 Scan to email</button><button class="btn-primary" onclick="closeModal()">Close</button></div>`); }
 function u121MfgSet(on){ if(!u121Admin()) return; if(on&&!confirm('Turn 🏭 Manufacturing back on?\n\nThe factory departments and tablets will see their jobs again.')) return;
@@ -13287,7 +13298,7 @@ function u146Save(){ const o=oaFind(u146Edit); if(!o){ u146Edit=null; closeModal
   const ch=L.filter(([k])=>JSON.stringify(was[k]??'')!==JSON.stringify(o[k]??'')&&!(k==='total'&&(+was[k]||0)===(+o[k]||0))).map(([k,l])=>`${l} ${show(k,was[k])} → ${show(k,o[k])}`);
   const nf=typeof u106Files==='function'?u106Files().slice():[];
   if(ch.length) (o.notes=o.notes||[]).push({at:new Date().toISOString(),by:oaWho(),text:'✎ Order edited — '+ch.join(' · ')});
-  const id=o.id; u146Edit=null; oaSave(); if(nf.length){ delete oaScans._new; oaScanUpd(id,nf); }
+  const id=o.id; u146Edit=null; u149FromOA(id,was.pages); oaSave(); if(nf.length){ delete oaScans._new; oaScanUpd(id,nf); }
   try{ if(typeof fitOn!=='undefined'&&fitOn) fitRender(); }catch(e){}
   closeModal(); oaRender(); oaOpenOrder(id); toast(ch.length||nf.length?'💾 Order saved':'Nothing changed'); }
 
@@ -13450,7 +13461,7 @@ function u121IbMain(id){ const it=u121Ib.find(x=>x.id===id); if(!it) return '<di
      <div class="row2"><div><label>Eircode</label><input id="u121f-eir-${id}" value="${esc(F.eir)}" placeholder="F42 X1Y2" style="text-transform:uppercase" oninput="u121F['${id}'].eir=this.value;$('u121f-eirh-${id}').textContent=oaPlace(this.value)"><div class="hint" id="u121f-eirh-${id}">${esc(oaPlace(F.eir))}</div></div>${fld('rep','Sales rep <span class="optional">(optional)</span>','Mick')}</div>
      <label>Order</label>${tb(F.ot,FY_OT,'ot')}
      <label>Product</label>${tb(F.pt,U121_PT,'pt')}
-     <label>Sheet no. › job no. <span class="optional">(job nos. can go in later, on the diary)</span></label>${u121SnCards('f:'+id,true)}
+     <label>Page no. › job no. <span class="optional">(job nos. can go in later, on the diary)</span></label>${u121SnCards('f:'+id,true)}
      <div class="row2"><div><label>Days on site</label><select onchange="u121F['${id}'].days=+this.value">${[0.5,1,2,3,4,5].map(x=>`<option value="${x}" ${+F.days===x?'selected':''}>⏱ ${fitDaysTxt(x)}</option>`).join('')}</select></div><div><label>Men needed</label><select onchange="u121F['${id}'].men=+this.value">${[1,2,3,4].map(x=>`<option value="${x}" ${+F.men===x?'selected':''}>👷 ${x}-man</option>`).join('')}</select></div></div>
      <label>Note <span class="optional">(optional)</span></label><input id="u121f-note-${id}" value="${esc(F.note)}" placeholder="e.g. Ring before you go" oninput="u121F['${id}'].note=this.value">
      <button class="btn-primary ib-go" ${can?'':'disabled'} onclick="u121IbAdd('${id}')">✔ Add to To allocate</button>
@@ -13459,8 +13470,8 @@ function u121FTick(id,fn,k,on){ const F=u121Form(id), a=F[fn].filter(x=>x!==k); 
 async function u121IbAdd(id){ if(!u83Can('orders')){ toast('Office Administration or the office adds scans as orders'); return; } const it=u121Ib.find(x=>x.id===id); if(!it) return; const F=u121Form(id);
   const need=F.type==='site'?[['name','contractor'],['site','site name']]:[['name',F.type==='builder'?'builder':'customer name']];
   for(const [k,lab] of need){ if(!String(F[k]||'').trim()){ toast('Enter the '+lab); const el=$(`u121f-${k}-${id}`); if(el) el.focus(); return; } }
-  const pages=F.snos.map(s=>String(s.no||'').trim()).filter(Boolean); if(!pages.length){ toast('Enter the sheet no.'); const el=$(`u121s-${u121SnKeyId('f:'+id)}-0`); if(el) el.focus(); return; }
-  const dup=[]; pages.forEach(p=>oaOrders.forEach(o=>{ if((o.pages||[]).includes(p)) dup.push(`${p} is already on ${oaTitle(o)}`); })); if(dup.length&&!confirm('⚠ Sheet no. '+dup.join('\n⚠ Sheet no. ')+'\n\nAdd it anyway?')) return;
+  const pages=F.snos.map(s=>String(s.no||'').trim()).filter(Boolean); if(!pages.length){ toast('Enter the page no.'); const el=$(`u121s-${u121SnKeyId('f:'+id)}-0`); if(el) el.focus(); return; }
+  const dup=[]; pages.forEach(p=>oaOrders.forEach(o=>{ if((o.pages||[]).includes(p)) dup.push(`${p} is already on ${oaTitle(o)}`); })); if(dup.length&&!confirm('⚠ Page no. '+dup.join('\n⚠ Page no. ')+'\n\nAdd it anyway?')) return;
   let got; try{ got=await u121IbFile(it); }catch(e){ toast('⚠ Couldn’t open the scan — check the internet and try again',6000); return; }
   const now=new Date().toISOString(), who=oaWho(), t=s=>String(s||'').trim();
   const o={id:'oa'+Date.now().toString(36), type:F.type, name:t(F.name), phone:t(F.phone), eir:t(F.eir).toUpperCase(), coords:'', rep:t(F.rep), pages, total:0, payments:[], notes:[],
