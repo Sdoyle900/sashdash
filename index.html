@@ -2535,6 +2535,9 @@ button.u145qr.got{border-color:#86efac;background:#f0fdf4}button.u145qr.got span
 .pk-c .pk-ro{display:none;border:1.5px solid #86efac;background:#f0fdf4;color:#166534;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;cursor:pointer}.pk-c.on .pk-ro{display:inline-block}.pk-c .pk-ro.yes{border-color:#fcd34d;background:#fffbeb;color:#92400e}
 .pm-picked .td-h b{color:#6d28d9}
 #pk-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#fffbeb;color:#92400e;border:1.5px solid #fcd34d;border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+
+/* Update 161 */
+.pk-sub a{color:#6d28d9;font-weight:700}.pk-chg{color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:999px;padding:1px 8px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -2792,7 +2795,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-17-1500';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-17-1600';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -2902,7 +2905,7 @@ function applyIdentity(){   // 6 parts, folded in the tidy-up (Stage 3) — each
   currentTechId=null; currentSiteId=null; calWeek=null; jobFilter='all';
   if(typeof searchQ!=='undefined'){ searchQ.sites=''; searchQ.calls=''; const si=$('dash-search'); if(si) si.value=''; }
   $('user-name').textContent = realMe.full_name || '';
-  $('role-badge').classList.toggle('hidden', !(realMe.role!=='serviceman')); $('role-badge').textContent = realMe.role==='service_office'?'SERVICE DEPT':pkOn()?'PICKED':'OFFICE';
+  $('role-badge').classList.toggle('hidden', !(realMe.role!=='serviceman')); $('role-badge').textContent = realMe.role==='service_office'?'SERVICE DEPT':pkOn()?pkBadge():'OFFICE';
   $('admin-nav').classList.toggle('hidden', !isOffice);
   document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden', !isOffice));
   document.querySelectorAll('.full-only').forEach(el=>el.classList.toggle('hidden', !isAdmin||pkOn()));   // Office (full access) only — not the service department, not a ✅ Picked login
@@ -2967,7 +2970,11 @@ function pkRo(a){ return pkOn()&&pk(a||pkArea())!=='rw'; }
 function pkLab(a){ const x=PK_AREAS.find(y=>y[0]===a); return x?x[1]:''; }
 let pkToastAt=0;
 function pkNo(a){ if(!pkRo(a)) return false; if(Date.now()-pkToastAt>2500){ pkToastAt=Date.now(); toast('👁 Read only — you can look at '+pkLab(a||pkArea())+' but not change it',4000); } return true; }
-function pkLogin(p){ if(!p||p.role!=='picked') return; const s=p.sees||{}, k={}; PK_AREAS.forEach(([a])=>{ if(s[a]==='rw'||s[a]==='ro') k[a]=s[a]; }); p.pk=k; p.role='admin'; }   // works like Office on screen, limited to k
+function pkLogin(p){ if(!p||p.role!=='picked') return; const s=p.sees||{}, k={}; PK_AREAS.forEach(([a])=>{ if(s[a]==='rw'||s[a]==='ro') k[a]=s[a]; }); p.pk=k; p.pkPost=pkPost(p); p.role='admin'; }
+// Update 161: the position stays fixed — a ✅ Picked login with a position (Office Administration / Fitting manager) is shown as that position
+function pkPost(p){ if(!p) return ''; if(p.pkPost) return p.pkPost; return p.role==='picked'?((p.sees&&PK_POSTS.includes(p.sees._post))?p.sees._post:'picked'):p.role; }
+const PK_POSTS=['prod_oa','prod_fit'];
+function pkBadge(){ const R=PROD_ROLES[realMe&&realMe.pkPost]; return R?R.badge:'PICKED'; }   // works like Office on screen, limited to k
 function pkCan(what){ const oa=pk('oa'), f=pk('fitting'); return what==='money'?!!oa : what==='orders'?oa==='rw' : (what==='state'||what==='files')?(oa==='rw'||f==='rw') : false; }
 function pkHome(){ if(!pkOn()||previewing||deptsForMe().length) return false;
   if(pk('oa')) oaOpen(); else if(pk('fitting')) fitOpen('diary'); else if(pk('vehicles')) vnOpen(); else { toast('Nothing is ticked for this login yet — ask Sean',6000); return false; } return true; }
@@ -11870,8 +11877,8 @@ const U83_GRPS=[['full','🔑 Office (full access)','Sean and Kenny — everythi
 function u83Row(p){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(p,isNew){ const own=p.id===realMe.id;
   return `<div class="pm-row ${isNew?'pm-new':''}" data-id="${p.id}"><input type="color" value="${esc(p.colour||'#0f766e')}" title="Colour"><input type="text" class="pm-n" value="${esc(p.full_name||'')}" placeholder="Name"><input type="tel" class="pm-ph" value="${esc(p.phone||'')}" placeholder="Phone">
-    <select class="pm-role" ${own?'disabled title="You can\'t change your own type"':''} onchange="pkRoleChange(this)">${u83TypeOpts(p.role)}</select>
-    ${PK_BOX_ROLES.includes(p.role)&&!own?pkBox(p):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(p.role)}</div>`}${isNew?'<div class="pm-movenote">⬅ Moving across from SashDash Service — pick their Production type, then Save</div>':''}${loginRow(p)}</div>`; };
+    <select class="pm-role" ${own?'disabled title="You can\'t change your own type"':''} onchange="pkRoleChange(this)">${u83TypeOpts(pkPost(p))}</select>
+    ${PK_BOX_ROLES.includes(pkPost(p))&&!own?pkBox(p):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(p.role)}</div>`}${isNew?'<div class="pm-movenote">⬅ Moving across from SashDash Service — pick their Production type, then Save</div>':''}${loginRow(p)}</div>`; };
   // a team login's name is just "Team n"
   const part1=function(p){ const R=PROD_ROLES[p.role]; return part0.apply(this,[R&&R.kind==='team'?Object.assign({},p,{full_name:'Team '+R.team}):p].concat([].slice.call(arguments,1))); };
   return part1.apply(this,arguments);
@@ -11879,7 +11886,7 @@ function u83Row(p){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
 function u83Team(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=async function(){ if(blockPreview()) return; if(!(realMe&&realMe.role==='admin')||pkOn()) return;
   const prodP=profiles.filter(p=>p.role==='admin'||p.role==='picked'||PROD_ROLES[p.role]), svc=profiles.filter(p=>!(p.role==='admin'||p.role==='picked'||PROD_ROLES[p.role]));
-  const sec=([k,t,s,f])=>{ const L=prodP.filter(p=>f(p.role)); return `<div class="td-sec pm-sec pm-${k}"><div class="td-h"><b>${t}</b> <span class="td-n">${L.length}</span><small>${s}</small></div>${L.map(p=>u83Row(p)).join('')||'<div class="pm-empty">Nobody yet — see “Adding someone” below</div>'}</div>`; };
+  const sec=([k,t,s,f])=>{ const L=prodP.filter(p=>f(pkPost(p))); return `<div class="td-sec pm-sec pm-${k}"><div class="td-h"><b>${t}</b> <span class="td-n">${L.length}</span><small>${s}</small></div>${L.map(p=>u83Row(p)).join('')||'<div class="pm-empty">Nobody yet — see “Adding someone” below</div>'}</div>`; };
   openModal(`<h2>👥 Manage team <span class="pm-tag">SASHDASH PRODUCTION</span></h2><div class="pm-intro">Who can use Office Administration and Fitting, and what each person sees. Change someone's type on the right — a Service type moves them over to SashDash Service → Manage team.</div>
    <div class="td-wrap">${U83_GRPS.map(sec).join('')}
    ${svc.length?`<div class="td-sec pm-sec pm-move"><div class="td-h"><b>➕ Bring someone across from SashDash Service</b><small>a new login shows in the Service Manage team first — pick it here to make it a Production login</small></div><select id="pm-pull" onchange="u83Pull(this.value)"><option value="">Pick a person…</option>${svc.map(p=>`<option value="${p.id}">${esc(p.full_name||'(no name yet)')} — ${p.role==='service_office'?'Service Department office':'Service man'}</option>`).join('')}</select><div id="pm-moving"></div></div>`:''}</div>
@@ -11907,7 +11914,7 @@ async function u83Save(){ const bt=$('pm-save');
   if(bt) bt.disabled=true;
   for(const r of document.querySelectorAll('.pm-row')){ const id=r.dataset.id, p=profiles.find(x=>x.id===id)||{};
     const row={colour:r.querySelector('input[type=color]').value, full_name:r.querySelector('.pm-n').value.trim()}; const rs=r.querySelector('.pm-role'); if(!rs.disabled) row.role=rs.value;
-    if(!rs.disabled){ const b=r.querySelector('.pk-box'); if(b){ const k=pkRead(b); row.role=pkCollapse(k); if('sees' in p) row.sees=row.role==='picked'?k:null; else if(row.role==='picked'){ if(bt) bt.disabled=false; return toast('Run update-160-pick-what-they-see.sql in Supabase first',9000); } } else if(p.sees) row.sees=null; }   // ✅ Update 160
+    if(!rs.disabled){ const b=r.querySelector('.pk-box'); if(b){ const k=pkRead(b), post=rs.value; row.role=PK_POSTS.includes(post)&&pkSame(k,pkNormal(post))?post:'picked'; if(row.role==='picked'&&PK_POSTS.includes(post)) k._post=post; if('sees' in p) row.sees=row.role==='picked'?k:null; else if(row.role==='picked'){ if(bt) bt.disabled=false; return toast('Run update-160-pick-what-they-see.sql in Supabase first',9000); } } else if(p.sees) row.sees=null; }   // ✅ Update 160
     const phone=r.querySelector('.pm-ph').value.trim()||null;
     if(hasPhones){ if(phone!==(p.phone||null)){ const q=phone?await sb.from('staff_phones').upsert({id,phone,updated_at:new Date().toISOString()},{onConflict:'id'}):await sb.from('staff_phones').delete().eq('id',id);
         if(q.error){ if(bt) bt.disabled=false; return toast('Error: '+q.error.message,5000); } } }
@@ -11917,19 +11924,24 @@ async function u83Save(){ const bt=$('pm-save');
   closeModal(); await loadData(); renderDeptBar(); if(oaOn) oaRender(); if(fitOn) fitRender(); toast('Team updated'); }
 // ✅ Update 160 — tick what they can open; each ticked area ✎ Can change or 👁 Read only
 const PK_BOX_ROLES=['picked','prod_oa','prod_fit'];
-function pkStart(p){ if(p.role==='prod_oa') return {oa:'rw'}; if(p.role==='prod_fit') return {fitting:'rw'}; return Object.assign({},p.sees||{}); }
-function pkBox(p,k){ k=k||pkStart(p); const nm=esc((p.full_name||'').trim()||'them'), plain=p.role!=='picked';
+function pkStart(p){ if(p.role==='picked'){ const k=Object.assign({},p.sees||{}); delete k._post; return k; } return pkNormal(p.role); }
+function pkNormal(post){ return post==='prod_oa'?{oa:'rw'}:post==='prod_fit'?{fitting:'rw'}:{}; }
+function pkBox(p,k){ k=k||pkStart(p); const nm=esc((p.full_name||'').trim()||'them'), post=pkPost(p), plain=PK_POSTS.includes(post);
   return `<div class="pm-sees pk-box"><div class="pk-h">Tick what <b>${nm}</b> can open — everything else is hidden. Click <b>✎ Can change</b> to make that area <b>👁 Read only</b>.</div>
     ${PK_AREAS.map(([a,t])=>{ const v=k[a]==='rw'||k[a]==='ro'?k[a]:''; return `<span class="pk-c ${v?'on':''}" data-a="${a}" data-v="${v||'rw'}"><label><input type="checkbox" ${v?'checked':''} onchange="pkTick(this)"> ${t}</label><button type="button" class="pk-ro ${v==='ro'?'yes':''}" onclick="pkFlip(this)">${v==='ro'?'👁 Read only':'✎ Can change'}</button></span>`; }).join('')}
-    <div class="pk-sub">${plain?'Ticking more areas (or making one 👁 Read only) turns this login into a ✅ Picked one — the login itself stays the same.':'Money (order totals and payments) only with 🧾 Office Administration ticked.'}</div></div>`; }
-function pkTick(cb){ const c=cb.closest('.pk-c'); c.classList.toggle('on',cb.checked); }
-function pkFlip(b){ const c=b.closest('.pk-c'), ro=c.dataset.v!=='ro'; c.dataset.v=ro?'ro':'rw'; b.classList.toggle('yes',ro); b.textContent=ro?'👁 Read only':'✎ Can change'; }
+    <div class="pk-sub">${plain?`${nm} stays <b>${PROD_ROLES[post].lab.replace(/ only$/,'')}</b> — the ticks only change what they can open. ${pkSame(k,pkNormal(post))?'':'<b class="pk-chg">Changed from normal</b> · '}<a href="#" onclick="event.preventDefault();pkReset(this)">↩ Back to normal</a>`:'Money (order totals and payments) only with 🧾 Office Administration ticked.'}</div></div>`; }
+function pkSame(a,b){ const x=Object.keys(a).sort(), y=Object.keys(b).sort(); return x.join()===y.join()&&x.every(k=>a[k]===b[k]); }
+function pkReset(el){ const row=el.closest('.pm-row'), sel=row.querySelector('.pm-role'); row.querySelector('.pm-sees').outerHTML=pkBox({full_name:row.querySelector('.pm-n').value,role:sel.value},pkNormal(sel.value)); }
+function pkTick(cb){ const c=cb.closest('.pk-c'); c.classList.toggle('on',cb.checked); pkRedraw(c); }
+function pkRedraw(c){ const box=c.closest('.pk-box'), row=c.closest('.pm-row'), sel=row.querySelector('.pm-role'); if(!PK_POSTS.includes(sel.value)) return;
+  const n=document.createElement('div'); n.innerHTML=pkBox({full_name:row.querySelector('.pm-n').value,role:sel.value},pkRead(box)); box.querySelector('.pk-sub').outerHTML=n.querySelector('.pk-sub').outerHTML; }
+function pkFlip(b){ const c=b.closest('.pk-c'), ro=c.dataset.v!=='ro'; c.dataset.v=ro?'ro':'rw'; b.classList.toggle('yes',ro); b.textContent=ro?'👁 Read only':'✎ Can change'; pkRedraw(c); }
 function pkRead(box){ const k={}; box.querySelectorAll('.pk-c').forEach(c=>{ if(c.querySelector('input').checked) k[c.dataset.a]=c.dataset.v==='ro'?'ro':'rw'; }); return k; }
 // the plain types stay plain: only 🧾 OA ✎ → Office Administration, only 🔧 Fitting ✎ → Fitting manager; anything else is ✅ Picked
 function pkCollapse(k){ const a=Object.keys(k); if(a.length===1&&k[a[0]]==='rw'){ if(a[0]==='oa') return 'prod_oa'; if(a[0]==='fitting') return 'prod_fit'; } return 'picked'; }
-function pkRoleChange(sel){ const row=sel.closest('.pm-row'), old=row.querySelector('.pm-sees'), p=profiles.find(x=>x.id===row.dataset.id)||{};
+function pkRoleChange(sel){ const row=sel.closest('.pm-row'), old=row.querySelector('.pm-sees');
   const k=old&&old.classList.contains('pk-box')?pkRead(old):null, nm=row.querySelector('.pm-n').value;
-  const h=PK_BOX_ROLES.includes(sel.value)?pkBox({full_name:nm,role:sel.value,sees:p.sees},sel.value==='picked'&&k&&Object.keys(k).length?k:null):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(sel.value)}</div>`;
+  const h=PK_BOX_ROLES.includes(sel.value)?pkBox({full_name:nm,role:sel.value},sel.value==='picked'&&k&&Object.keys(k).length?k:pkNormal(sel.value)):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(sel.value)}</div>`;
   old.outerHTML=h; }
 
 
@@ -11938,7 +11950,7 @@ function pkRoleChange(sel){ const row=sel.closest('.pm-row'), old=row.querySelec
 let prodAs=null;   // {id, role, full_name} — the Production login Sean / Kenny is looking through; changes still save as them (realMe)
 function u84Classes(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(){ const R=u83R(), b=document.body; b.classList.toggle('prod-role',!!R); b.classList.toggle('prod-dept',!!R&&R.kind==='dept'); b.classList.toggle('prod-tablet',!!R&&R.kind==='tab'); b.classList.toggle('prod-as',!!prodAs);
-  const rb=$('role-badge'); if(rb&&realMe&&realMe.role==='admin'){ rb.classList.remove('hidden'); rb.textContent=prodAs&&R?'👁 '+R.badge:pkOn()?'PICKED':'OFFICE'; } };
+  const rb=$('role-badge'); if(rb&&realMe&&realMe.role==='admin'){ rb.classList.remove('hidden'); rb.textContent=prodAs&&R?'👁 '+R.badge:pkOn()?pkBadge():'OFFICE'; } };
   // a team login: the phone fills the screen, no second SashDash header
   const part1=function(){ const r=part0.apply(this,arguments); const R=u83R(); document.body.classList.toggle('prod-team',!!R&&R.kind==='team'); return r; };
   return part1.apply(this,arguments);
@@ -11949,7 +11961,7 @@ function u84Enter(role,id){ if(!(realMe&&realMe.role==='admin')||previewing||pkO
 function u84Exit(){ const wasOa=oaOn; prodAs=null; u84Close(); if(document.querySelector('#modal-root .modal')) closeModal(); u84Classes(); renderDeptBar(); if(wasOa) oaOpen(); else fitOpen('diary'); window.scrollTo(0,0); }
 function u84Close(){ document.querySelectorAll('.u84menu').forEach(m=>m.remove()); }
 function u84Menu(btn){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=function(btn){ if(document.querySelector('.u84menu')){ u84Close(); return; } const ppl=r=>profiles.filter(p=>p.role===r);
+  const part0=function(btn){ if(document.querySelector('.u84menu')){ u84Close(); return; } const ppl=r=>profiles.filter(p=>pkPost(p)===r);
   const item=(r,p)=>{ const R=PROD_ROLES[r], on=prodAs&&prodAs.role===r&&(!p||prodAs.id===p.id);
     return `<button class="${on?'on':''}" onclick="u84Enter('${r}','${p?p.id:''}')"><span class="avatar sm" style="--c:${esc(p?p.colour||'#94a3b8':'#cbd5e1')}">${p?esc(initials(p.full_name||'?')):'—'}</span><span>${p?esc(p.full_name||'(no name)'):'<i>No login yet</i>'}<small>${R.lab}</small></span></button>`; };
   const grp=(lab,rs)=>`<div class="va-sub">${lab}</div>`+rs.map(r=>ppl(r).length?ppl(r).map(p=>item(r,p)).join(''):item(r,null)).join('');
