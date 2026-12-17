@@ -2526,6 +2526,15 @@ button.u145qr.got{border-color:#86efac;background:#f0fdf4}button.u145qr.got span
 .ib-qr{margin:4px 0 8px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#14532d}.ib-qr b{display:block;margin-bottom:3px}.ib-qr div{padding:2px 0}
 
 .u147np{color:#b45309;font-weight:700}
+
+/* ✅ Update 160 — Pick what they see */
+.pk-box{grid-column:1/-1;border:1.5px solid #c4b5fd;background:#f5f3ff;border-radius:12px;padding:10px 12px;display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.pk-h{flex-basis:100%;font-size:12.5px;color:#4c1d95}.pk-sub{flex-basis:100%;font-size:12px;color:#6d28d9}
+.pk-c{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e2e8f0;background:#fff;border-radius:999px;padding:5px 6px 5px 12px;font-weight:700;font-size:13px}
+.pk-c label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding-right:6px}.pk-c.on{border-color:#7c3aed;background:#ede9fe;color:#4c1d95}.pk-c input{accent-color:#7c3aed}
+.pk-c .pk-ro{display:none;border:1.5px solid #86efac;background:#f0fdf4;color:#166534;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;cursor:pointer}.pk-c.on .pk-ro{display:inline-block}.pk-c .pk-ro.yes{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.pm-picked .td-h b{color:#6d28d9}
+#pk-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#fffbeb;color:#92400e;border:1.5px solid #fcd34d;border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
 </style>
 </head>
 <body>
@@ -2783,7 +2792,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-17-1400';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-17-1500';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -2893,11 +2902,11 @@ function applyIdentity(){   // 6 parts, folded in the tidy-up (Stage 3) — each
   currentTechId=null; currentSiteId=null; calWeek=null; jobFilter='all';
   if(typeof searchQ!=='undefined'){ searchQ.sites=''; searchQ.calls=''; const si=$('dash-search'); if(si) si.value=''; }
   $('user-name').textContent = realMe.full_name || '';
-  $('role-badge').classList.toggle('hidden', !(realMe.role!=='serviceman')); $('role-badge').textContent = realMe.role==='service_office'?'SERVICE DEPT':'OFFICE';
+  $('role-badge').classList.toggle('hidden', !(realMe.role!=='serviceman')); $('role-badge').textContent = realMe.role==='service_office'?'SERVICE DEPT':pkOn()?'PICKED':'OFFICE';
   $('admin-nav').classList.toggle('hidden', !isOffice);
   document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden', !isOffice));
-  document.querySelectorAll('.full-only').forEach(el=>el.classList.toggle('hidden', !isAdmin));   // Office (full access) only — not the service department
-  $('viewas-wrap').classList.toggle('hidden', !['admin','service_office'].includes(realMe.role));
+  document.querySelectorAll('.full-only').forEach(el=>el.classList.toggle('hidden', !isAdmin||pkOn()));   // Office (full access) only — not the service department, not a ✅ Picked login
+  $('viewas-wrap').classList.toggle('hidden', !['admin','service_office'].includes(realMe.role)||pkOn());
   document.body.classList.toggle('previewing', previewing);
   const bn=$('preview-banner');
   if(previewing){ bn.classList.remove('hidden');
@@ -2947,11 +2956,29 @@ async function exitViewAs(){
   await loadData(); renderDeptBar(); showDashboard();
 }
 // While viewing as someone, nothing can be changed in their name
-function blockPreview(){ if(!previewing) return false; toast('View-only — exit "View as" to make changes'); return true; }
+function blockPreview(){ if(!previewing) return pkNo(); toast('View-only — exit "View as" to make changes'); return true; }
+// ✅ Update 160 — a ✅ Picked login: Sean ticks which areas they can open, each ✎ Can change or 👁 Read only.
+//    On screen they work like Office (full access) but only see the ticked areas; the database enforces the same (update-160-pick-what-they-see.sql).
+const PK_AREAS=[['sites','🏗️ Sites'],['service','🏠 Service Department'],['vehicles','🚗 Vehicles'],['oa','🧾 Office Administration'],['fitting','🔧 Fitting']];
+function pkOn(){ return !!(realMe&&realMe.pk); }
+function pk(a){ return pkOn()?(realMe.pk[a]||''):'rw'; }                    // 'rw' can change · 'ro' read only · '' not ticked
+function pkArea(){ if(typeof oaOn!=='undefined'&&oaOn) return 'oa'; if(typeof fitOn!=='undefined'&&fitOn) return 'fitting'; if(typeof vnOn!=='undefined'&&vnOn) return 'vehicles'; return dept==='calls'?'service':'sites'; }
+function pkRo(a){ return pkOn()&&pk(a||pkArea())!=='rw'; }
+function pkLab(a){ const x=PK_AREAS.find(y=>y[0]===a); return x?x[1]:''; }
+let pkToastAt=0;
+function pkNo(a){ if(!pkRo(a)) return false; if(Date.now()-pkToastAt>2500){ pkToastAt=Date.now(); toast('👁 Read only — you can look at '+pkLab(a||pkArea())+' but not change it',4000); } return true; }
+function pkLogin(p){ if(!p||p.role!=='picked') return; const s=p.sees||{}, k={}; PK_AREAS.forEach(([a])=>{ if(s[a]==='rw'||s[a]==='ro') k[a]=s[a]; }); p.pk=k; p.role='admin'; }   // works like Office on screen, limited to k
+function pkCan(what){ const oa=pk('oa'), f=pk('fitting'); return what==='money'?!!oa : what==='orders'?oa==='rw' : (what==='state'||what==='files')?(oa==='rw'||f==='rw') : false; }
+function pkHome(){ if(!pkOn()||previewing||deptsForMe().length) return false;
+  if(pk('oa')) oaOpen(); else if(pk('fitting')) fitOpen('diary'); else if(pk('vehicles')) vnOpen(); else { toast('Nothing is ticked for this login yet — ask Sean',6000); return false; } return true; }
+function pkMark(){ const on=pkOn()&&!previewing&&pkRo(); document.body.classList.toggle('pk-ro',on); let el=document.getElementById('pk-pill');
+  if(!on){ if(el) el.remove(); return; } if(!el){ el=document.createElement('div'); el.id='pk-pill'; document.body.appendChild(el); }
+  el.innerHTML='👁 <b>Read only</b> — '+pkLab(pkArea()); }
 
 async function startApp(user){
   const { data:p, error } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
   if(error||!p){ await sb.auth.signOut(); return showAuthError('Your login isn\'t set up yet — ask the office to finish adding you.'); }
+  pkLogin(p);   // ✅ Update 160
   realMe=p; previewing=false;
   applyIdentity(p);
   $('auth-screen').classList.add('hidden'); $('app').classList.remove('hidden');
@@ -3186,7 +3213,7 @@ function showDashboard(){   // 4 parts, folded in the tidy-up (Stage 3) — each
 
 // ── Department switch: Sites / Private Calls ─────────────────────
 function deptsForMe(){
-  if(isAdmin) return ['sites','calls'];
+  if(isAdmin) return ['sites','calls'].filter(d=>pk(d==='calls'?'service':'sites'));   // ✅ Update 160: a Picked login only the ticked ones
   if(isCallsOffice || realMe.role==='service_office') return ['calls'];
   const d=[]; if(me.on_sites!==false||sites.some(s=>deptOf(s)==='sites')) d.push('sites');
   if((me.on_calls!==false&&(sites.some(s=>deptOf(s)==='calls')||me.on_calls===true))||coverJobsFor(me.id,'calls').length) d.push('calls');
@@ -3195,7 +3222,7 @@ function deptsForMe(){
 function renderDeptBar(){   // 8 parts, folded in the tidy-up (Stage 3) — each part runs the one before it
   const part0=function(){
   const bar=$('dept-bar'); if(!bar||!me) return;
-  const ds=deptsForMe(); if(!ds.includes(dept)) dept=ds[0];
+  const ds=deptsForMe(); if(ds.length&&!ds.includes(dept)) dept=ds[0];
   if(ds.length+(u141My()?1:0)<2 && !isOffice){ bar.classList.add('hidden'); return; }   // Update 141: a man who leads a team also gets 🚚 Team n
   bar.classList.remove('hidden');
   bar.innerHTML=`<div class="dept-inner">${ds.map(d=>{
@@ -3221,7 +3248,7 @@ function renderDeptBar(){   // 8 parts, folded in the tidy-up (Stage 3) — each
   if(R.kind==='team'){ if(u141On) u141Bar(bar); else { bar.classList.add('hidden'); bar.innerHTML=''; } }   // Update 141: a service man leading a team keeps his buttons
   if(R.kind==='yard'){ const b=bar.querySelector('.d-fit'); if(b){ b.innerHTML='<span class="di">📦</span>Yard loading'; b.setAttribute('onclick',"fitOpen('load')"); b.title='Yard loading'; } }
   return r; };
-  const part7=function(){ const r=part6.apply(this,arguments); u112Draw(); return r; };
+  const part7=function(){ const r=part6.apply(this,arguments); u112Draw(); try{ pkMark(); }catch(e){} return r; };
   return part7.apply(this,arguments);
 }
 function setDept(){   // 4 parts, folded in the tidy-up (Stage 3) — each part runs the one before it
@@ -3285,7 +3312,7 @@ function renderDashboardFor(){   // 2 parts, folded in the tidy-up (Stage 3) —
   ensureSearchBar();
   $('dash-head').innerHTML = `
     <div class="row"><div><div class="page-title">${D.icon} ${D.label} team</div><div class="page-sub">Tap a man to open his ${D.label} portal and upload jobs.</div></div>
-      <span class="spacer"></span>${dept==='calls'&&isOffice?'<button class="btn-outline" onclick="openCustHistory()">🕘 Customer history</button><button class="btn-outline" onclick="openStats()">📊 Statistics</button><button class="btn-outline" onclick="docsOpen()">📄 Documents</button>':''}${isOffice&&hasBk&&bkAccount()&&!previewing?backupControl():(dept==='calls'&&isOffice?downloadWeekControl():'')}${plOn()&&!previewing?'<button class="btn-outline" onclick="plSettings()">🧩 Planner settings</button>':''}${isAdmin?'<button class="btn-outline" onclick="openTeamModal()">👥 Manage team</button>':''}</div>`;
+      <span class="spacer"></span>${dept==='calls'&&isOffice?'<button class="btn-outline" onclick="openCustHistory()">🕘 Customer history</button><button class="btn-outline" onclick="openStats()">📊 Statistics</button><button class="btn-outline" onclick="docsOpen()">📄 Documents</button>':''}${isOffice&&hasBk&&bkAccount()&&!previewing?backupControl():(dept==='calls'&&isOffice?downloadWeekControl():'')}${plOn()&&!previewing?'<button class="btn-outline" onclick="plSettings()">🧩 Planner settings</button>':''}${isAdmin&&!pkOn()?'<button class="btn-outline" onclick="openTeamModal()">👥 Manage team</button>':''}</div>`;
   $('dash-body').innerHTML = `
     <div class="stats">
       <div class="stat"><div class="n">${open}</div><div class="l">Open jobs</div></div>
@@ -5087,7 +5114,7 @@ function openHistModal(id){
     ${calls.map((c,i)=>`<tr><td><b>${ordN(i+1)} call</b></td><td>${esc(niceDate(c.date))}</td><td>${esc(firstName(c.man||''))}</td>
       <td><span class="oc-t ${OC_DOT[c.outcome]||''}">${ocText(c.outcome)}</span>${c.note?`<div class="hm-note">“${esc(c.note)}”</div>`:''}</td>
       <td class="hm-act">${c.imp||c.src==='live'?`<button class="btn-outline" onclick="closeModal();openJob('${j.id}',${i})">📄 Open</button>`:isOffice&&!previewing?`<button class="btn-outline" onclick="closeModal();openImport('${j.id}','${c.key}')">📥 Import</button>`:'<span class="hm-ni">Not imported</span>'}
-      ${isOffice&&!previewing?`<button class="hm-x" title="Not the same customer" onclick="histSkip('${j.id}','${c.key}')">Not the same customer</button>${isAdmin&&c.src!=='live'?`<button class="hm-del" title="Remove this call from the history for good" onclick="histRemove('${j.id}','${c.key}')">🗑 Remove</button>`:isAdmin?'<span class="hm-ni">still on the system</span>':''}`:''}</td></tr>`).join('')}
+      ${isOffice&&!previewing?`<button class="hm-x" title="Not the same customer" onclick="histSkip('${j.id}','${c.key}')">Not the same customer</button>${isAdmin&&!pkOn()&&c.src!=='live'?`<button class="hm-del" title="Remove this call from the history for good" onclick="histRemove('${j.id}','${c.key}')">🗑 Remove</button>`:isAdmin?'<span class="hm-ni">still on the system</span>':''}`:''}</td></tr>`).join('')}
     <tr class="cur"><td><b>Current call</b></td><td>${esc(niceDate(jobDay(j)))}</td><td>${esc(firstName(prof(j.serviceman_id).full_name))}</td><td><span class="oc-t ${OC_DOT[jobOutcome(j)]||''}">${jobOutcome(j)?ocText(jobOutcome(j)):'Open'}</span></td><td class="hm-act"><button class="btn-primary" onclick="closeModal();openJob('${j.id}')">Open job</button></td></tr></table></div>
     <div class="modal-actions">${isOffice&&!previewing&&calls.some(c=>!c.imp&&c.src!=='live')?`<button class="btn-outline" onclick="closeModal();openImport('${j.id}')">📥 Import old jobs from computer</button>`:''}<button class="btn-primary" onclick="closeModal()">Close</button></div>`);
 }
@@ -5154,7 +5181,7 @@ function hcPick(i){
 }
 async function hcOpenCall(c, i){
   const v=$('hc-view'); $('job-view').classList.add('hc-old'); v.classList.remove('hidden');
-  const head=`<div class="hc-ro">🔒 <span><b>${hcLabel(i)} · ${esc(shortDate(c.date))} · ${esc(firstName(c.man||''))} · ${ocText(c.outcome)}</b>. Read-only — go to <b>Current call</b> to work on the job.</span>${isAdmin&&!previewing&&c.src!=='live'&&c.src!=='bk'?`<button class="hc-del" onclick="histRemove('${job.id}','${c.key}')">🗑 Remove from history</button>`:''}</div>`;
+  const head=`<div class="hc-ro">🔒 <span><b>${hcLabel(i)} · ${esc(shortDate(c.date))} · ${esc(firstName(c.man||''))} · ${ocText(c.outcome)}</b>. Read-only — go to <b>Current call</b> to work on the job.</span>${isAdmin&&!pkOn()&&!previewing&&c.src!=='live'&&c.src!=='bk'?`<button class="hc-del" onclick="histRemove('${job.id}','${c.key}')">🗑 Remove from history</button>`:''}</div>`;
   if(!c.imp && c.src==='hist' && c.srcJob && c.srcJob===job.id) c={...c, src:'live', job:jobs.find(x=>x.id===job.id)||job, upTo:c.date, same:true};   // an earlier visit of THIS job: show its sheet, mark-ups, photos + chat up to that day (read-only)
   if(!c.imp && c.src==='hist' && c.srcJob && c.srcJob!==job.id && jobs.some(x=>x.id===c.srcJob)) c={...c, src:'live', job:jobs.find(x=>x.id===c.srcJob)};   // that job is still in SashDash → show it, no backup needed
   if(!c.imp && c.src!=='live'){
@@ -5248,7 +5275,7 @@ async function ecRemoveCurrent(){ const j=jobs.find(x=>x.id===job.id); if(!j) re
   }catch(e){ toast('Could not remove it: '+(e.message||e),7000); }
 }
 async function histRemove(jobId, key){
-  if(!isAdmin || previewing) return toast('Only the office can remove calls from the history.');
+  if(!isAdmin || previewing || pkOn()) return toast('Only the office can remove calls from the history.');
   const j=jobs.find(x=>x.id===jobId); if(!j) return; const all=pastCalls(j), i=all.findIndex(c=>c.key===key), c=all[i]; if(!c) return;
   const ok=await confirmBox({icon:'🗑', title:`Remove the ${ordN(i+1)} call?`, body:`<b>${esc(niceDate(c.date))} · ${esc(firstName(c.man||''))} · ${ocText(c.outcome)}</b><br>This permanently removes it from <b>${esc(custLabel(j))}</b>'s call history — it won't show on this or any future job, and any imported copy is deleted. This can't be undone.<br><span style="font-size:12px">(The zip on your computer isn't touched.)</span>`, ok:'🗑 Remove for good', okClass:'btn-danger'});
   if(!ok) return;
@@ -5444,7 +5471,7 @@ function importPathsFor(jobIds){ return callImports.filter(i=>jobIds.includes(i.
 let hasPhones=true;   // 📞 men's numbers live in staff_phones — only the office / service department can read them (update-27)
 let hasBk=true, bkRows=[], bkJobs=[], bkDevs=[], bkBusy=false, bkIdx=null;
 const BK_DIR='bkDir';
-function bkAccount(){ const r=(realMe||me||{}).role; return r==='admin'?'office':r==='service_office'?'service':null; }
+function bkAccount(){ const r=(realMe||me||{}).role; if(pkOn()) return null; return r==='admin'?'office':r==='service_office'?'service':null; }   // a ✅ Picked login never runs the office backups
 function bkSideName(a){ return a==='office'?'Office':'Service'; }
 function bkOther(a){ return a==='office'?'service':'office'; }
 function bkHasService(){ return profiles.some(p=>p.role==='service_office'); }
@@ -5938,7 +5965,7 @@ async function peekClose(){ const ov=$('peek-view'); if(ov){ ov.classList.add('h
 let hasOc=true, ocView='jobs';                       // the man's page: 📅 Jobs | 💬 Office chat
 const ocMsgs=new Map(), ocLoaded=new Set(), ocReads=new Map(), ocDraft={};   // techId → messages · techId → my last read
 let ocSummary=[], ocChan=null, ocSending=false;
-const ocIsOfficeSide=uid=>{ const p=prof(uid); return p.role==='admin'||p.role==='service_office'; };
+const ocIsOfficeSide=uid=>{ const p=prof(uid); return p.role==='admin'||p.role==='service_office'||p.role==='picked'; };
 async function ocLoadSummary(){
   if(!hasOc || !me) return;
   const since=new Date(Date.now()-60*864e5).toISOString();
@@ -6872,7 +6899,7 @@ async function downloadWeek(week){
 const WEEKS_BACK=3, WEEKS_AHEAD=7;
 let weeksBusy=false; const weeksTried=new Set();
 async function ensureWeeks(_retry, onlyTech){
-  if(previewing || !realMe || !['admin','service_office'].includes(realMe.role) || weeksBusy) return;
+  if(previewing || !realMe || !['admin','service_office'].includes(realMe.role) || weeksBusy || pkOn()) return;
   weeksBusy=true;
   try{
     const mon=mondayOf(new Date()), fails=[]; let made=0;
@@ -6897,7 +6924,7 @@ async function ensureWeeks(_retry, onlyTech){
 // Monday clean-up: office or service department login, on a computer
 async function checkCleanupDue(){
   if(hasBk && bkAccount()){ try{ if(await bkMondayCheck()) return; }catch(e){ console.warn(e); } }
-  if(previewing || !realMe || !['admin','service_office'].includes(realMe.role)) return;   // office or service department
+  if(previewing || !realMe || !['admin','service_office'].includes(realMe.role) || pkOn()) return;   // office or service department (not a ✅ Picked login)
   if(!window.matchMedia('(pointer:fine)').matches) return;            // a computer, not a phone
   const cutoff=cleanupCutoff();
   const dd=cleanupDueDays(cutoff), ddIds=new Set(dd.map(x=>x.id));
@@ -7422,7 +7449,7 @@ function openTeamModal(){   // 2 parts, folded in the tidy-up (Stage 3) — each
 };
   // ════ 👥 Manage team — SashDash Service: Production logins are not listed; any person can be given a Production type ════
   const part1=function(){ const all=profiles; let r;
-  try{ profiles=all.filter(p=>!PROD_ROLES[p.role]); r=part0.apply(this,arguments); } finally { profiles=all; }
+  try{ profiles=all.filter(p=>!PROD_ROLES[p.role]&&p.role!=='picked'); r=part0.apply(this,arguments); } finally { profiles=all; }   // ✅ Picked logins are in Production → 👥 Manage team
   try{ document.querySelectorAll('.team-row .tr-role').forEach(s=>{ if(s.querySelector('[value="prod_oa"]')) return; s.insertAdjacentHTML('beforeend',`<optgroup label="SashDash Production — moves them to Production → 👥 Manage team">${U83_TYPES[2][1].map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</optgroup>`); }); }catch(e){ console.warn(e); }
   return r; };
   return part1.apply(this,arguments);
@@ -9182,12 +9209,12 @@ async function cancelUndo(id){ const j=jobs.find(x=>x.id===id); if(!j||!isOffice
 
 // 🔐 Login details (update-51) — Office (full access) only, never for Office (full access) logins (Sean, Kenny)
 let staffLogins={}, hasLogins=true;   // id → {login, pw}
-async function loadLogins(){ if(!hasLogins||!isAdmin||previewing) return false;
+async function loadLogins(){ if(!hasLogins||!isAdmin||previewing||pkOn()) return false;
   try{ const [n,p]=await Promise.all([sb.rpc('staff_login_names'), sb.from('staff_logins').select('user_id,pw_note')]);
     if(n.error||p.error){ if(/staff_login/i.test((n.error||p.error).message||'')) hasLogins=false; return false; }
     const m={}; (n.data||[]).forEach(r=>{ m[r.user_id]={login:r.login, pw:''}; }); (p.data||[]).forEach(r=>{ (m[r.user_id]=m[r.user_id]||{login:''}).pw=r.pw_note||''; }); staffLogins=m; return true;
   }catch(e){ console.warn('logins',e); return false; } }
-function loginRow(p){ if(!isAdmin||previewing||p.role==='admin'||!hasLogins) return ''; const L=staffLogins[p.id]||{};
+function loginRow(p){ if(!isAdmin||previewing||pkOn()||p.role==='admin'||!hasLogins) return ''; const L=staffLogins[p.id]||{};
   return `<div class="tr-login" data-lid="${p.id}"><span class="tl-k">🔐 Login</span><code class="tl-u">${esc(L.login||'—')}</code>
     <span class="tl-k">Password</span><input class="tl-pw" type="password" value="${esc(L.pw||'')}" placeholder="type it in to keep a note" autocomplete="new-password" onchange="loginSave('${p.id}',this)">
     <button type="button" class="tl-eye" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁 Show':'🙈 Hide'">👁 Show</button>
@@ -9433,7 +9460,7 @@ const OA_KEY='sashdash-oa-v2';
 const OA_TYPES={private:{label:'Private clients',icon:'👤',col:'#2563eb'}, builder:{label:'Builders',icon:'🔨',col:'#c2410c'}, site:{label:'Sites',icon:'🏢',col:'#15803d'}};
 const OA_STAGES=[['received','📥','Order received'],['account','👤','Account made'],['factory','🏭','Sent to manufacturing'],['ready','🚚','Ready for fitting'],['paid','💶','Paid in full']];
 const OA_LATE=14;   // days in one stage before it's flagged
-function oaAllowed(){ return !!(realMe && realMe.role==='admin' && !previewing && typeof pvIsSean==='function' && pvIsSean()); }
+function oaAllowed(){ return !!(realMe && realMe.role==='admin' && !previewing && typeof pvIsSean==='function' && pvIsSean() && (!pkOn()||!!pk('oa'))); }
 function oaWho(){ return (realMe&&realMe.full_name)||'Office'; }
 function oaEur(n){ return '€'+(Math.round((+n||0)*100)/100).toLocaleString('en-IE',{minimumFractionDigits:0,maximumFractionDigits:2}); }
 function oaDate(t){ const d=new Date(t); return d.toLocaleDateString('en-IE',{day:'2-digit',month:'2-digit',year:'2-digit'}); }
@@ -9793,7 +9820,7 @@ const FIT_PRODS=[['upvc','🪟','uPVC windows'],['comp','🚪','Composite doors'
 const FIT_COLS=['#0f766e','#2563eb','#c2410c','#7c3aed','#db2777','#ca8a04','#0891b2','#65a30d','#9333ea','#dc2626','#475569','#16a34a'];
 const FIT_ST={new:['🆕','New','#facc15','#422006'],unf:['⟲','Unfinished','#dbeafe','#1e40af'],snag:['⚠','Snag','#fef3c7','#92400e'],mfg:['🏭','Being made','#ede9fe','#5b21b6'],ready:['🚚','Ready to fit','#fef3c7','#92400e'],booked:['📅','Booked','#dcfce7','#166534'],fitted:['✅','Fitted','#ccfbf1','#115e59'],sd:['🛠️','Sent to service dept','#fce7f3','#9d174d']};
 // fitAllowed: replaced in a later update — the earlier version could never run and was removed in the tidy-up (Stage 2)
-function fitAllowed(){ const r=u83Role(); if(r) return r!=='prod_oa'; return _u83OaA(); }
+function fitAllowed(){ const r=u83Role(); if(r) return r!=='prod_oa'; if(pkOn()) return !previewing&&!!pk('fitting'); return _u83OaA(); }
 // fitProd: replaced in a later update — the earlier version could never run and was removed in the tidy-up (Stage 2)
 function fitProd(k){ return FIT_PRODS.find(p=>p[0]===k)||FIT_PRODS[FIT_PRODS.length-1]; }
 function fitDL(v){ return parseYmd(v).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'}); }
@@ -11458,7 +11485,9 @@ function prodGate(el){ if(prodSt==='ready') return false; if(prodSt==='idle') se
 
 // ── saving: only orders / settings that changed, a version check per order ──
 function prodDoc(id,o,fd){ fd=fd||fitData; return {data:o, fit:(fd&&fd.jobs&&fd.jobs[id])||null, bookings:(fd?fd.bookings:[]).filter(b=>b.oid===id)}; }
-function prodQueue(){ if(prodSt!=='ready') return; clearTimeout(prodTimer); prodTimer=setTimeout(prodSync,350); prodPill('saving'); }
+function prodQueue(){ if(prodSt!=='ready') return;
+  if(pkOn()&&(oaOn||fitOn)&&pkRo()){ pkNo(); if(navigator.userActivation&&navigator.userActivation.isActive) setTimeout(()=>prodLoad(true),600); return; }   // ✅ Update 160: 👁 Read only — nothing saved, the screen goes back
+  clearTimeout(prodTimer); prodTimer=setTimeout(prodSync,350); prodPill('saving'); }
 function prodSync(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=async function(){ if(prodSt!=='ready') return; if(prodBusy){ prodTimer=setTimeout(prodSync,300); return; } prodBusy=1; let bad=0;
   try{
@@ -11753,7 +11782,7 @@ function u83Role(){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
 }
 function u83R(){ return PROD_ROLES[u83Role()]||null; }
 function u83Can(what){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=function(what){ const r=(realMe&&realMe.role)||''; if(r==='admin') return true;
+  const part0=function(what){ const r=(realMe&&realMe.role)||''; if(r==='admin') return !pkOn()||pkCan(what);   // ✅ Update 160: money only with 🧾 Office Administration ticked
   return {money:['prod_oa'],orders:['prod_oa'],state:['prod_oa','prod_fit'],files:['prod_oa','prod_fit','prod_pvc','prod_hw','prod_alu']}[what].includes(r); };
   // yard ticks loading (prod_state "yard"), so it saves settings like the fitting manager
   const part1=function(what){ if(what==='state'&&realMe&&realMe.role==='prod_yard') return true; return part0.apply(this,arguments); };
@@ -11767,7 +11796,7 @@ function u83DeptOpen(){ const R=u83R(); return fxRowOrders().filter(o=>fitFJ(o.i
 
 // ── home page for each login ──
 function u83Home(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=function(){ const R=u83R(); if(!R) return false;
+  const part0=function(){ const R=u83R(); if(!R) return pkHome();
   if(R.kind==='oa') oaOpen(); else fitOpen(R.kind==='fit'?'diary':R.kind==='dept'?'alloc':'tab'); return true; };
   const part1=function(){ const R=u83R(); if(R&&R.kind==='team'){ fitPhJob=null; fitPhTeam=R.team; fitOpen('phone'); return true; } if(R&&R.kind==='yard'){ fitOpen('load'); return true; } return part0.apply(this,arguments); };
   return part1.apply(this,arguments);
@@ -11776,7 +11805,7 @@ function u83Home(){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
 
 // ── the bar at the top of Office Administration / Fitting ──
 const _u83Bar=FX_BAR; FX_BAR=function(){ const R=u83R(), who=esc(prodWho());
-  if(!R){ const h=_u83Bar.apply(this,arguments); return realMe&&realMe.role==='admin'&&!previewing?h.replace('<span class="spacer"></span>','<span class="spacer"></span><button class="btn-outline pm-btn" onclick="u83Team()">👥 Manage team</button>'):h; }
+  if(!R){ const h=_u83Bar.apply(this,arguments); return realMe&&realMe.role==='admin'&&!previewing&&!pkOn()?h.replace('<span class="spacer"></span>','<span class="spacer"></span><button class="btn-outline pm-btn" onclick="u83Team()">👥 Manage team</button>'):h; }
   const txt=R.kind==='oa'?`🧾 <b>Office Administration</b> — logged in as ${who}. Everything saves to SashDash straight away.`
     :R.kind==='fit'?`🔧 <b>Fitting</b> — logged in as ${who}. Everything saves to SashDash straight away.`
     :`${R.ic} <b>${R.btn}</b> — logged in as ${who}. You see the ${R.depts.map(fxDeptShort).join(' and ')} page${R.depts.length>1?'s':''} and tablet${R.tabs.length>1?'s':''} ${R.tabs.join(', ').replace(/, (\d)$/,' and $1')}.`;
@@ -11813,7 +11842,7 @@ function u83TabRender(){   // 3 parts, folded in the tidy-up (Stage 2) — each 
 setInterval(()=>{ try{ const R=u83R(); if(R&&R.kind==='tab'&&fitOn&&!document.querySelector('#modal-root .modal')&&!(document.activeElement&&document.activeElement.id==='f12q')) fitRender(); }catch(e){} },60000);
 
 // ════ 👥 Manage team — SashDash Production (Office full access only) ════
-const U83_TYPES=[['SashDash Service',[['serviceman','Service man'],['service_office','Service Department office']]],['Both',[['admin','🔑 Office (full access)']]],
+const U83_TYPES=[['SashDash Service',[['serviceman','Service man'],['service_office','Service Department office']]],['Both',[['admin','🔑 Office (full access)'],['picked','✅ Pick what they see…']]],
   ['SashDash Production',[['prod_oa',PROD_ROLES.prod_oa.lab],['prod_fit',PROD_ROLES.prod_fit.lab],['prod_pvc',PROD_ROLES.prod_pvc.lab],['prod_hw',PROD_ROLES.prod_hw.lab],['prod_alu',PROD_ROLES.prod_alu.lab],...[1,2,3,4,5].map(n=>['prod_tab'+n,PROD_ROLES['prod_tab'+n].lab])]]];
 function u83TypeOpts(sel){ return U83_TYPES.map(([g,l])=>`<optgroup label="${g}">${l.map(([k,t])=>`<option value="${k}" ${k===sel?'selected':''}>${t}</option>`).join('')}</optgroup>`).join(''); }
 function u83Sees(r){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
@@ -11833,6 +11862,7 @@ function u83Sees(r){   // 2 parts, folded in the tidy-up (Stage 2) — each part
   return part1.apply(this,arguments);
 }
 const U83_GRPS=[['full','🔑 Office (full access)','Sean and Kenny — everything, Service and Production',r=>r==='admin'],
+  ['picked','✅ Picked by you','Only the areas you tick — each one ✎ Can change or 👁 Read only. Money only with 🧾 Office Administration ticked',r=>r==='picked'],
   ['oa','🧾 Office Administration','Orders, stamps, payments, 💶 money collected, 🔴 customer cancelled — nothing else',r=>r==='prod_oa'],
   ['fit','🔧 Fitting manager','Diary, Map, To allocate, Manufacturing, Loading, After install, Teams, Team phone — never money amounts',r=>r==='prod_fit'],
   ['dept','🏭 Departments','PVC &amp; Composite doors · Hardwood · Aluminium — their Manufacturing page and their tablets',r=>['prod_pvc','prod_hw','prod_alu'].includes(r)],
@@ -11840,15 +11870,15 @@ const U83_GRPS=[['full','🔑 Office (full access)','Sean and Kenny — everythi
 function u83Row(p){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(p,isNew){ const own=p.id===realMe.id;
   return `<div class="pm-row ${isNew?'pm-new':''}" data-id="${p.id}"><input type="color" value="${esc(p.colour||'#0f766e')}" title="Colour"><input type="text" class="pm-n" value="${esc(p.full_name||'')}" placeholder="Name"><input type="tel" class="pm-ph" value="${esc(p.phone||'')}" placeholder="Phone">
-    <select class="pm-role" ${own?'disabled title="You can\'t change your own type"':''} onchange="this.closest('.pm-row').querySelector('.pm-sees').innerHTML='<b>Sees:</b> '+u83Sees(this.value)">${u83TypeOpts(p.role)}</select>
-    <div class="pm-sees"><b>Sees:</b> ${u83Sees(p.role)}</div>${isNew?'<div class="pm-movenote">⬅ Moving across from SashDash Service — pick their Production type, then Save</div>':''}${loginRow(p)}</div>`; };
+    <select class="pm-role" ${own?'disabled title="You can\'t change your own type"':''} onchange="pkRoleChange(this)">${u83TypeOpts(p.role)}</select>
+    ${PK_BOX_ROLES.includes(p.role)&&!own?pkBox(p):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(p.role)}</div>`}${isNew?'<div class="pm-movenote">⬅ Moving across from SashDash Service — pick their Production type, then Save</div>':''}${loginRow(p)}</div>`; };
   // a team login's name is just "Team n"
   const part1=function(p){ const R=PROD_ROLES[p.role]; return part0.apply(this,[R&&R.kind==='team'?Object.assign({},p,{full_name:'Team '+R.team}):p].concat([].slice.call(arguments,1))); };
   return part1.apply(this,arguments);
 }
 function u83Team(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=async function(){ if(blockPreview()) return; if(!(realMe&&realMe.role==='admin')) return;
-  const prodP=profiles.filter(p=>p.role==='admin'||PROD_ROLES[p.role]), svc=profiles.filter(p=>!(p.role==='admin'||PROD_ROLES[p.role]));
+  const part0=async function(){ if(blockPreview()) return; if(!(realMe&&realMe.role==='admin')||pkOn()) return;
+  const prodP=profiles.filter(p=>p.role==='admin'||p.role==='picked'||PROD_ROLES[p.role]), svc=profiles.filter(p=>!(p.role==='admin'||p.role==='picked'||PROD_ROLES[p.role]));
   const sec=([k,t,s,f])=>{ const L=prodP.filter(p=>f(p.role)); return `<div class="td-sec pm-sec pm-${k}"><div class="td-h"><b>${t}</b> <span class="td-n">${L.length}</span><small>${s}</small></div>${L.map(p=>u83Row(p)).join('')||'<div class="pm-empty">Nobody yet — see “Adding someone” below</div>'}</div>`; };
   openModal(`<h2>👥 Manage team <span class="pm-tag">SASHDASH PRODUCTION</span></h2><div class="pm-intro">Who can use Office Administration and Fitting, and what each person sees. Change someone's type on the right — a Service type moves them over to SashDash Service → Manage team.</div>
    <div class="td-wrap">${U83_GRPS.map(sec).join('')}
@@ -11872,16 +11902,35 @@ function u83Pull(){   // 2 parts, folded in the tidy-up (Stage 2) — each part 
   const part1=function(){ const r=part0.apply(this,arguments); document.querySelectorAll('.pm-row .pm-role').forEach(s=>{ const R=PROD_ROLES[s.value], n=s.closest('.pm-row').querySelector('.pm-n'); if(n) n.readOnly=!!(R&&R.kind==='team'); }); return r; };
   return part1.apply(this,arguments);
 }
-async function u83Save(){ const bt=$('pm-save'); if(bt) bt.disabled=true;
+async function u83Save(){ const bt=$('pm-save');
+  for(const r of document.querySelectorAll('.pm-row')){ const b=r.querySelector('.pk-box'); if(b&&!Object.keys(pkRead(b)).length){ toast('Tick at least one area for '+(r.querySelector('.pm-n').value.trim()||'this person')+' — or pick another type',6000); return; } }
+  if(bt) bt.disabled=true;
   for(const r of document.querySelectorAll('.pm-row')){ const id=r.dataset.id, p=profiles.find(x=>x.id===id)||{};
     const row={colour:r.querySelector('input[type=color]').value, full_name:r.querySelector('.pm-n').value.trim()}; const rs=r.querySelector('.pm-role'); if(!rs.disabled) row.role=rs.value;
+    if(!rs.disabled){ const b=r.querySelector('.pk-box'); if(b){ const k=pkRead(b); row.role=pkCollapse(k); if('sees' in p) row.sees=row.role==='picked'?k:null; else if(row.role==='picked'){ if(bt) bt.disabled=false; return toast('Run update-160-pick-what-they-see.sql in Supabase first',9000); } } else if(p.sees) row.sees=null; }   // ✅ Update 160
     const phone=r.querySelector('.pm-ph').value.trim()||null;
     if(hasPhones){ if(phone!==(p.phone||null)){ const q=phone?await sb.from('staff_phones').upsert({id,phone,updated_at:new Date().toISOString()},{onConflict:'id'}):await sb.from('staff_phones').delete().eq('id',id);
         if(q.error){ if(bt) bt.disabled=false; return toast('Error: '+q.error.message,5000); } } }
     else row.phone=phone;
     const { error }=await sb.from('profiles').update(row).eq('id',id);
-    if(error){ if(bt) bt.disabled=false; return toast('Not saved: '+error.message+(/check|enum|invalid input/i.test(error.message)?' — run update-83-production-logins.sql in Supabase first':''),9000); } }
+    if(error){ if(bt) bt.disabled=false; return toast('Not saved: '+error.message+(/sees|picked/i.test(error.message)?' — run update-160-pick-what-they-see.sql in Supabase first':/check|enum|invalid input/i.test(error.message)?' — run update-83-production-logins.sql in Supabase first':''),9000); } }
   closeModal(); await loadData(); renderDeptBar(); if(oaOn) oaRender(); if(fitOn) fitRender(); toast('Team updated'); }
+// ✅ Update 160 — tick what they can open; each ticked area ✎ Can change or 👁 Read only
+const PK_BOX_ROLES=['picked','prod_oa','prod_fit'];
+function pkStart(p){ if(p.role==='prod_oa') return {oa:'rw'}; if(p.role==='prod_fit') return {fitting:'rw'}; return Object.assign({},p.sees||{}); }
+function pkBox(p,k){ k=k||pkStart(p); const nm=esc((p.full_name||'').trim()||'them'), plain=p.role!=='picked';
+  return `<div class="pm-sees pk-box"><div class="pk-h">Tick what <b>${nm}</b> can open — everything else is hidden. Click <b>✎ Can change</b> to make that area <b>👁 Read only</b>.</div>
+    ${PK_AREAS.map(([a,t])=>{ const v=k[a]==='rw'||k[a]==='ro'?k[a]:''; return `<span class="pk-c ${v?'on':''}" data-a="${a}" data-v="${v||'rw'}"><label><input type="checkbox" ${v?'checked':''} onchange="pkTick(this)"> ${t}</label><button type="button" class="pk-ro ${v==='ro'?'yes':''}" onclick="pkFlip(this)">${v==='ro'?'👁 Read only':'✎ Can change'}</button></span>`; }).join('')}
+    <div class="pk-sub">${plain?'Ticking more areas (or making one 👁 Read only) turns this login into a ✅ Picked one — the login itself stays the same.':'Money (order totals and payments) only with 🧾 Office Administration ticked.'}</div></div>`; }
+function pkTick(cb){ const c=cb.closest('.pk-c'); c.classList.toggle('on',cb.checked); }
+function pkFlip(b){ const c=b.closest('.pk-c'), ro=c.dataset.v!=='ro'; c.dataset.v=ro?'ro':'rw'; b.classList.toggle('yes',ro); b.textContent=ro?'👁 Read only':'✎ Can change'; }
+function pkRead(box){ const k={}; box.querySelectorAll('.pk-c').forEach(c=>{ if(c.querySelector('input').checked) k[c.dataset.a]=c.dataset.v==='ro'?'ro':'rw'; }); return k; }
+// the plain types stay plain: only 🧾 OA ✎ → Office Administration, only 🔧 Fitting ✎ → Fitting manager; anything else is ✅ Picked
+function pkCollapse(k){ const a=Object.keys(k); if(a.length===1&&k[a[0]]==='rw'){ if(a[0]==='oa') return 'prod_oa'; if(a[0]==='fitting') return 'prod_fit'; } return 'picked'; }
+function pkRoleChange(sel){ const row=sel.closest('.pm-row'), old=row.querySelector('.pm-sees'), p=profiles.find(x=>x.id===row.dataset.id)||{};
+  const k=old&&old.classList.contains('pk-box')?pkRead(old):null, nm=row.querySelector('.pm-n').value;
+  const h=PK_BOX_ROLES.includes(sel.value)?pkBox({full_name:nm,role:sel.value,sees:p.sees},sel.value==='picked'&&k&&Object.keys(k).length?k:null):`<div class="pm-sees"><b>Sees:</b> ${u83Sees(sel.value)}</div>`;
+  old.outerHTML=h; }
 
 
 
@@ -11889,12 +11938,12 @@ async function u83Save(){ const bt=$('pm-save'); if(bt) bt.disabled=true;
 let prodAs=null;   // {id, role, full_name} — the Production login Sean / Kenny is looking through; changes still save as them (realMe)
 function u84Classes(){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
   const part0=function(){ const R=u83R(), b=document.body; b.classList.toggle('prod-role',!!R); b.classList.toggle('prod-dept',!!R&&R.kind==='dept'); b.classList.toggle('prod-tablet',!!R&&R.kind==='tab'); b.classList.toggle('prod-as',!!prodAs);
-  const rb=$('role-badge'); if(rb&&realMe&&realMe.role==='admin'){ rb.classList.remove('hidden'); rb.textContent=prodAs&&R?'👁 '+R.badge:'OFFICE'; } };
+  const rb=$('role-badge'); if(rb&&realMe&&realMe.role==='admin'){ rb.classList.remove('hidden'); rb.textContent=prodAs&&R?'👁 '+R.badge:pkOn()?'PICKED':'OFFICE'; } };
   // a team login: the phone fills the screen, no second SashDash header
   const part1=function(){ const r=part0.apply(this,arguments); const R=u83R(); document.body.classList.toggle('prod-team',!!R&&R.kind==='team'); return r; };
   return part1.apply(this,arguments);
 }
-function u84Enter(role,id){ if(!(realMe&&realMe.role==='admin')||previewing) return; const p=id&&profiles.find(x=>x.id===id);
+function u84Enter(role,id){ if(!(realMe&&realMe.role==='admin')||previewing||pkOn()) return; const p=id&&profiles.find(x=>x.id===id);
   prodAs={id:p?p.id:'', role, full_name:p?(p.full_name||'(no name)'):PROD_ROLES[role].lab.replace(/^\S+\s/,'')}; u84Close();
   if(document.querySelector('#modal-root .modal')) closeModal(); u84Classes(); renderDeptBar(); u83Home(); window.scrollTo(0,0); }
 function u84Exit(){ const wasOa=oaOn; prodAs=null; u84Close(); if(document.querySelector('#modal-root .modal')) closeModal(); u84Classes(); renderDeptBar(); if(wasOa) oaOpen(); else fitOpen('diary'); window.scrollTo(0,0); }
@@ -11923,7 +11972,7 @@ function u84Banner(){ const R=u83R(); if(!prodAs||!R) return '';
 // the Production bar: 👁 View as beside 👥 Manage team; while viewing, the banner on top and their name in the bar
 const _u84Bar=FX_BAR; FX_BAR=function(){ let h=_u84Bar.apply(this,arguments);
   if(prodAs&&u83R()) return u84Banner()+h.replace('logged in as '+esc(prodWho()),'logged in as '+esc(prodAs.full_name));
-  if(realMe&&realMe.role==='admin'&&!previewing) h=h.replace('<button class="btn-outline pm-btn"','<span class="u84wrap"><button class="btn-outline pm-btn u84btn" onclick="u84Menu(this)">👁 View as ▾</button></span><button class="btn-outline pm-btn"');
+  if(realMe&&realMe.role==='admin'&&!previewing&&!pkOn()) h=h.replace('<button class="btn-outline pm-btn"','<span class="u84wrap"><button class="btn-outline pm-btn u84btn" onclick="u84Menu(this)">👁 View as ▾</button></span><button class="btn-outline pm-btn"');
   return h; };
 
 
@@ -11946,7 +11995,7 @@ document.addEventListener('change',e=>{ const s=e.target; if(!s.classList||!s.cl
 
 // ════ 🔐 team logins and passwords on 👥 Teams (fitting manager + Office full access) ════
 let u85L=null, u85Busy=false, u85Show={}, u85Err='';
-function u85CanLogins(){ const r=realMe&&realMe.role; return (r==='admin'||r==='prod_fit')&&!previewing; }
+function u85CanLogins(){ const r=realMe&&realMe.role; return (r==='admin'||r==='prod_fit')&&!previewing&&(!pkOn()||pk('fitting')==='rw'); }
 async function u85Load(){ if(u85Busy||!u85CanLogins()) return; u85Busy=true;
   try{ const r=await sb.rpc('prod_team_logins'); if(r.error){ u85Err=/prod_team_logins|function|schema cache/i.test(r.error.message)?'sql':r.error.message; u85L={}; }
     else { u85Err=''; u85L={}; (r.data||[]).forEach(x=>u85L[x.team]=x); } }catch(e){ u85Err=e.message; u85L={}; }
@@ -12279,7 +12328,7 @@ function u97Open(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each pa
 }
 
 // ════ Update 97 — departments, tablets, the yard and the teams: order type (New / Repl / NMG / S/O …) is read-only, and nothing about money ════
-function u98Ro(){ const R=typeof u83R==='function'&&u83R(); return !!R&&['dept','tab','yard','team'].includes(R.kind); }
+function u98Ro(){ if(pkOn()&&(oaOn||fitOn)) return pkRo(); const R=typeof u83R==='function'&&u83R(); return !!R&&['dept','tab','yard','team'].includes(R.kind); }
 
 // ════ Update 98 — departments: "📤 Send to saw" instead of "⚙ Start"; ⚙ In production only comes from the tablet (or the fitting manager / office) ════
 function u99Dept(){ const R=typeof u83R==='function'&&u83R(); return !!R&&R.kind==='dept'; }
@@ -12344,7 +12393,7 @@ function u102TabFor(l){ const k=fxDept(l), g=FX_GROUPS[k]||[]; const t=(fitData.
 
 
 // ════════ Update 102 — 👁 View as for Sites / Service Department moves off the top bar onto the Sites and Service Department pages, styled like Production's ════════
-function u103Can(){ return !!(realMe&&['admin','service_office'].includes(realMe.role)); }
+function u103Can(){ return !!(realMe&&['admin','service_office'].includes(realMe.role))&&!pkOn(); }
 function u103Close(){ document.querySelectorAll('.u103menu').forEach(m=>m.remove()); }
 function u103Menu(btn,e){ if(e) e.stopPropagation(); if(document.querySelector('.u103menu')){ u103Close(); return; }
   renderViewAsMenu(); const m=document.createElement('div'); m.className='menu va-menu u103menu';
@@ -12367,7 +12416,7 @@ function u104Fix(oid){ try{ const o=oaFind(oid), j=fitFJ(oid); if(!o||!o.stamps|
 function u105Pages(o){ return (o&&o.priv&&o.priv.pages)||[]; }
 function u105Txt(P){ return P.length===1?'page '+P[0]:'pages '+P.slice(0,-1).join(', ')+' and '+P[P.length-1]; }
 function u105Real(){ return !!(realMe&&['admin','prod_oa','prod_fit'].includes(realMe.role)); }            // this login can open the full PDF
-function u105Office(){ const r=(typeof prodAs!=='undefined'&&prodAs)?prodAs.role:(realMe&&realMe.role); return !previewing&&(r==='admin'||r==='prod_oa'); }   // can choose the pages
+function u105Office(){ const r=(typeof prodAs!=='undefined'&&prodAs)?prodAs.role:(realMe&&realMe.role); return !previewing&&(r==='admin'||r==='prod_oa')&&(!pkOn()||pk('oa')==='rw'); }   // can choose the pages
 function u105Ro(){ return typeof u98Ro==='function'&&u98Ro(); }                                           // the screen is drawn for a department / tablet / team / yard
 // when Office views as a department / tablet / team / the yard, they're shown the copy those logins get
 const u105Cut={};
@@ -12601,7 +12650,7 @@ const QC_MAXPG=40;   // pages of the job sheet loaded for the quality check (was
 function qcDefault(){ return {lines:QC_DEF.map((x,i)=>({id:'q'+(i+1),t:x[0],flag:x[1],req:!!x[2],pdf:!!x[3]})),comments:true,client:true,fitter:true,snag:false,at:null,by:''}; }
 PROD_STATE_KEYS.push('qc');
 function qcT(){ const q=fitData&&fitData.qc; return (q&&Array.isArray(q.lines))?q:qcDefault(); }
-function qcCanEdit(){ const r=realMe&&realMe.role; return r==='admin'||r==='prod_fit'; }
+function qcCanEdit(){ const r=realMe&&realMe.role; return (r==='admin'||r==='prod_fit')&&(!pkOn()||pk('fitting')==='rw'); }
 function qcBad(l){ return !!l.ans&&((l.flag==='yes'&&l.ans==='yes')||(l.flag==='no'&&l.ans==='no')); }
 function qcAnsTxt(a){ return a==='yes'?'Yes':a==='no'?'No':a==='na'?'N/A':'—'; }
 
@@ -12900,7 +12949,7 @@ let qcCapturing=false;
 // Office full access (admin) + the Office Admin login (prod_oa) only. Vans, renewals, services, weekly van checks, documents, log.
 // A service man only sees his own van's weekly check — when the office has switched it on for him (vans.phone_check).
 let vnOn=false, vnHas=true, vnVans=[], vnLastChk={}, vnSet={svcKm:5000, cvrtDays:61, taxDays:30, insDays:30, checkDays:7, kmDays:14}, vnSel=null, vnTab='over', vnDet={}, vnMine=null, vnToastDone=false;
-const vnAllowed=()=>!!(realMe&&['admin','prod_oa'].includes(realMe.role)&&!previewing);
+const vnAllowed=()=>!!(realMe&&['admin','prod_oa'].includes(realMe.role)&&!previewing&&(!pkOn()||!!pk('vehicles')));
 const vnToday=()=>todayYmd();
 const vnD=(a,b)=>Math.round((parseYmd(b)-parseYmd(a))/864e5);
 const vnDate=s=>s?parseYmd(String(s).slice(0,10)).toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -13010,7 +13059,7 @@ async function vnUp(file,vanId){ const ext=(file.name.match(/\.\w+$/)||['.jpg'])
   const path=`officechat/van-${vanId}/${uuid()}${e2}`; const r=await sb.storage.from(BUCKET).upload(path,blob,{contentType:type}); if(r.error) throw r.error; return {path, name:file.name, bytes:blob.size}; }
 const vnMe=()=>(realMe||me).full_name||'';
 async function vnLog(vanId,what){ try{ await sb.from('van_log').insert({van_id:vanId, what, by_name:vnMe(), created_by:realMe.id}); }catch(e){} }
-async function vnSave(id,patch,what){ const r=await sb.from('vans').update(Object.assign({},patch,{updated_at:new Date().toISOString(), updated_by:realMe.id})).eq('id',id);
+async function vnSave(id,patch,what){ if(pkNo('vehicles')) return; const r=await sb.from('vans').update(Object.assign({},patch,{updated_at:new Date().toISOString(), updated_by:realMe.id})).eq('id',id);
   if(r.error){ toast('Not saved: '+r.error.message,7000); return false; } const v=vnVans.find(x=>x.id===id); if(v) Object.assign(v,patch); if(what) await vnLog(id,what); return true; }
 const vnVal=id=>{ const e=$(id); return e?String(e.value||'').trim():''; };
 // ── add / edit a van ──
@@ -13039,7 +13088,7 @@ function vnEdit(id){ const v=id?vnVans.find(x=>x.id===id):{svc_every:20000}; vnD
     <div class="full"><label>Notes</label><textarea id="vf-notes" rows="2">${esc(v.notes||'')}</textarea></div></div>
     <div class="modal-actions">${id?`<button class="btn-outline" style="margin-right:auto;color:#b91c1c" onclick="vnArchive('${id}')">🗑 Remove van</button>`:''}<button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" id="vf-save" onclick="vnEditSave(${id?`'${id}'`:'null'})">✓ ${id?'Save':'Add van'}</button></div>`); }
 function vnDrvSwap(){ document.querySelectorAll('.vn-seg button').forEach((b,i)=>b.classList.toggle('on',(i===0)===(vnDrvMode==='app'))); document.querySelector('.vn-drv-app').classList.toggle('hidden',vnDrvMode!=='app'); document.querySelector('.vn-drv-other').classList.toggle('hidden',vnDrvMode!=='other'); }
-async function vnEditSave(id){ const reg=vnVal('vf-reg').toUpperCase(); if(!reg) return toast('Type the registration.');
+async function vnEditSave(id){ if(pkNo('vehicles')) return; const reg=vnVal('vf-reg').toUpperCase(); if(!reg) return toast('Type the registration.');
   const d=k=>vnVal('vf-'+k)||null, n=k=>vnNum(vnVal('vf-'+k));
   const row={reg, kind:vnFormKind, make:d('make'), year:n('year'), colour:d('colour'), vin:d('vin'), km:n('km'), svc_every:n('svc_every')||20000, last_svc_km:n('last_svc_km'), last_svc_date:d('last_svc_date'),
     cvrt_due:d('cvrt_due'), tax_due:d('tax_due'), ins_due:d('ins_due'), insurer:d('insurer'), policy_no:d('policy_no'), breakdown:d('breakdown'), breakdown_due:d('breakdown_due'),
@@ -13080,7 +13129,7 @@ function vnSvcBox(){ const v=vnSel; openModal(`<h2>🔧 Add a service — ${esc(
   <div class="full"><label>📌 For the next service</label><input id="vs-nextnote" value="" placeholder="e.g. front tyres"></div>
   <div class="full"><label>Invoice / photos</label><input type="file" id="vs-files" multiple accept="image/*,application/pdf"></div></div>
   <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" id="vs-save" onclick="vnSvcSave()">✓ Save service</button></div>`); }
-async function vnSvcSave(){ const v=vnSel, km=vnNum(vnVal('vs-km')), date=vnVal('vs-date'); if(!date) return toast('Pick the date.'); $('vs-save').disabled=true; $('vs-save').innerHTML='<span class="spin"></span> Saving…';
+async function vnSvcSave(){ if(pkNo('vehicles')) return; const v=vnSel, km=vnNum(vnVal('vs-km')), date=vnVal('vs-date'); if(!date) return toast('Pick the date.'); $('vs-save').disabled=true; $('vs-save').innerHTML='<span class="spin"></span> Saving…';
   const files=[]; try{ for(const fl of Array.from($('vs-files').files||[])) files.push(await vnUp(fl,v.id)); }catch(e){ $('vs-save').disabled=false; $('vs-save').textContent='✓ Save service'; return toast('Invoice not uploaded: '+(e.message||e),7000); }
   const did=[...document.querySelectorAll('.vs-did:checked')].map(x=>x.value), next=vnNum(vnVal('vs-next'));
   const r=await sb.from('van_services').insert({van_id:v.id, date, km, garage:vnVal('vs-garage')||null, did, notes:vnVal('vs-notes')||null, cost:vnVal('vs-cost')||null, next_km:next, files, by_name:vnMe(), created_by:realMe.id});
@@ -13093,7 +13142,7 @@ function vnCheckBox(){ const v=vnSel; vnChk={}; openModal(`<h2>✅ Weekly van ch
   <div class="vn-form" style="margin-top:10px"><div class="full"><label>Fault details</label><textarea id="vc-note" rows="2"></textarea></div><div class="full"><label>Photos</label><input type="file" id="vc-files" multiple accept="image/*"></div></div>
   <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" id="vc-save" onclick="vnCheckSave()">✓ Save check</button></div>`); }
 function vnChkSet(k,s){ vnChk[k]=s; const e=$('vc-'+k); if(e){ e.children[0].className=s==='ok'?'g':''; e.children[1].className=s==='bad'?'r':''; } }
-async function vnCheckSave(){ const v=vnSel; if(Object.keys(vnChk).length<VN_ITEMS.length) return toast('Tick ✓ or ✗ for each line.'); const faults=Object.values(vnChk).filter(s=>s==='bad').length, km=vnNum(vnVal('vc-km'));
+async function vnCheckSave(){ if(pkNo('vehicles')) return; const v=vnSel; if(Object.keys(vnChk).length<VN_ITEMS.length) return toast('Tick ✓ or ✗ for each line.'); const faults=Object.values(vnChk).filter(s=>s==='bad').length, km=vnNum(vnVal('vc-km'));
   if(faults&&!vnVal('vc-note')) return toast('Say what the fault is.'); $('vc-save').disabled=true;
   const files=[]; try{ for(const fl of Array.from($('vc-files').files||[])) files.push(await vnUp(fl,v.id)); }catch(e){ $('vc-save').disabled=false; return toast('Photo not uploaded: '+(e.message||e),7000); }
   const r=await sb.from('van_checks').insert({van_id:v.id, date:vnToday(), km, items:vnChk, faults, note:vnVal('vc-note')||null, files, by_name:vnVal('vc-by')||vnMe(), source:'office', created_by:realMe.id});
@@ -13105,19 +13154,19 @@ function vnAddDoc(kind){ const v=vnSel; openModal(`<h2>📎 Add a document — $
   <div><label>What is it?</label><select id="vd-kind">${[['ins','🛡 Insurance cert'],['cvrt','🛠 CVRT / 🚘 NCT cert'],['tax','🧾 Motor tax'],['logbook','📘 Logbook (VLC)'],['breakdown','🚨 Breakdown cover'],['invoice','🔧 Invoice'],['photo','📷 Photo / damage'],['other','📄 Other']].map(([k,l])=>`<option value="${k}" ${kind===k?'selected':''}>${l}</option>`).join('')}</select></div>
   <div><label>Title</label><input id="vd-title" placeholder="e.g. FBD cert to May 2027"></div><div class="full"><label>File</label><input type="file" id="vd-file" multiple accept="image/*,application/pdf"></div></div>
   <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" id="vd-save" onclick="vnDocSave()">✓ Add</button></div>`); }
-async function vnDocSave(){ const v=vnSel, fl=Array.from($('vd-file').files||[]); if(!fl.length) return toast('Pick a file.'); $('vd-save').disabled=true; $('vd-save').innerHTML='<span class="spin"></span> Uploading…';
+async function vnDocSave(){ if(pkNo('vehicles')) return; const v=vnSel, fl=Array.from($('vd-file').files||[]); if(!fl.length) return toast('Pick a file.'); $('vd-save').disabled=true; $('vd-save').innerHTML='<span class="spin"></span> Uploading…';
   const kind=vnVal('vd-kind'), label=$('vd-kind').selectedOptions[0].textContent.replace(/^\S+\s/,'');
   try{ for(const f of fl){ const u=await vnUp(f,v.id); const r=await sb.from('van_files').insert({van_id:v.id, kind, title:vnVal('vd-title')||label, path:u.path, bytes:u.bytes, created_by:realMe.id}); if(r.error) throw r.error; } }
   catch(e){ $('vd-save').disabled=false; $('vd-save').textContent='✓ Add'; return toast('Not uploaded: '+(e.message||e),7000); }
   await vnLog(v.id,`📎 ${vnVal('vd-title')||label} added`); closeModal(); delete vnDet[v.id]; vnOpenVan(v.id,'docs'); }
-async function vnDelDoc(id){ const v=vnSel, f=(vnDet[v.id].files||[]).find(x=>x.id===id); if(!f) return; const ok=await confirmBox({icon:'🗑', title:`Delete ${esc(f.title||'this document')}?`, body:'The file is removed.', ok:'Delete', okClass:'btn-danger'}); if(!ok) return;
+async function vnDelDoc(id){ if(pkNo('vehicles')) return; const v=vnSel, f=(vnDet[v.id].files||[]).find(x=>x.id===id); if(!f) return; const ok=await confirmBox({icon:'🗑', title:`Delete ${esc(f.title||'this document')}?`, body:'The file is removed.', ok:'Delete', okClass:'btn-danger'}); if(!ok) return;
   await sb.from('van_files').delete().eq('id',id); try{ await sb.storage.from(BUCKET).remove([f.path]); }catch(e){} await vnLog(v.id,`🗑 ${f.title||'Document'} deleted`); delete vnDet[v.id]; vnOpenVan(v.id,'docs'); }
 function vnSettings(){ const s=vnSet, f=(k,l,u)=>`<div><label>${l}</label><div style="display:flex;gap:6px;align-items:center"><input id="vset-${k}" inputmode="numeric" value="${esc(String(s[k]))}" style="width:110px"> <span style="color:var(--slate)">${u}</span></div></div>`;
   openModal(`<h2>🔔 Vehicle reminder settings</h2><div class="vn-form">${f('svcKm','🔧 Service — remind when within','km')}${f('cvrtDays','🛠 CVRT (DOE) / 🚘 NCT — remind','days before')}
     ${f('taxDays','🧾 Motor tax — remind','days before')}${f('insDays','🛡 Insurance & breakdown — remind','days before')}${f('checkDays','✅ Weekly check — remind if none for','days')}${f('kmDays','🔢 Kilometres — remind if not updated for','days')}</div>
     <p class="vn-note">Reminders show on 🚗 Vehicles (red = overdue, amber = coming up), as a dot on the 🚗 Vehicles button, and as a message when the office or office admin opens SashDash. 📱 Men with the van check switched on get it on their phone every Monday until it's done.</p>
     <div class="modal-actions"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-primary" onclick="vnSettingsSave()">✓ Save</button></div>`); }
-async function vnSettingsSave(){ const n={}; ['svcKm','cvrtDays','taxDays','insDays','checkDays','kmDays'].forEach(k=>{ const x=vnNum(vnVal('vset-'+k)); if(x!=null) n[k]=x; });
+async function vnSettingsSave(){ if(pkNo('vehicles')) return; const n={}; ['svcKm','cvrtDays','taxDays','insDays','checkDays','kmDays'].forEach(k=>{ const x=vnNum(vnVal('vset-'+k)); if(x!=null) n[k]=x; });
   const r=await sb.from('van_settings').upsert({id:'global', data:Object.assign({},vnSet,n), updated_by:realMe.id, updated_at:new Date().toISOString()},{onConflict:'id'}); if(r.error) return toast('Not saved: '+r.error.message,7000);
   Object.assign(vnSet,n); closeModal(); toast('🔔 Saved'); renderDeptBar(); vnSel?vnOpenVan(vnSel.id):vnRender(); }
 // ── 📱 a service man's phone: his weekly van check (only when the office has switched it on for him) ──
@@ -13311,7 +13360,7 @@ function u154Undo(){ let n=0; (oaOrders||[]).forEach(o=>{ const F=o.stamps&&o.st
     fxLog(o.id,'↩','🧾 Sage','Back to Office Administration — no order scan yet. It comes to the fitting manager once the order is scanned (QR cover sheet) or a PDF is added.'); n++; });
   return n; }
 // ↩ Send back to Jobs not allocated (Office Administration order) — asks twice
-function u154Can(){ return !!(realMe&&['admin','prod_oa'].includes(realMe.role))&&!previewing&&!(typeof u98Ro==='function'&&u98Ro()); }
+function u154Can(){ return !!(realMe&&['admin','prod_oa'].includes(realMe.role))&&!previewing&&(!pkOn()||pk('oa')==='rw')&&!(typeof u98Ro==='function'&&u98Ro()); }
 function u154Bk(id){ const L=fitData.bookings.filter(b=>b.oid===id), m=L.find(b=>!b.second)||L[0]; return m?`Team ${m.team} · ${fitDL(m.start)}${fxDates(m).length>1?' – '+fitDL(fxDates(m).slice(-1)[0]):''}${L.length>1?' (+ '+(L.length-1)+' more crew)':''}`:''; }
 function u154SB(id){ const o=oaFind(id); if(!o) return; const bk=u154Bk(id);
   openModal(`<h2>↩ Send ${esc(oaTitle(o))} back to Jobs not allocated?</h2>
@@ -14715,9 +14764,9 @@ function tcPaint(){ let el=$('tc-panel'); if(!tcOpen){ if(el) el.remove(); retur
     const u=tcWho(m.author_id), mine=m.author_id===realMe.id, cont=prev&&prev.author_id===m.author_id&&new Date(m.created_at)-new Date(prev.created_at)<600000; prev=m;
     return h+`<div class="tc-m ${mine?'me':''} ${cont?'cont':''}" data-id="${m.id}">${mine||cont?'':tcAv(u)}<div class="tc-b">${mine||cont?'':`<div class="tc-n" style="color:${u.col}">${esc(u.name)}</div>`}
       ${m.body?`<div class="tc-t">${tcText(m.body)}</div>`:''}${tcRefHtml(m.job_ref)}${tcFileHtml(m)}
-      <div class="tc-time">${tcTime(m.created_at)}${mine||isAdmin?` <button class="tc-del" title="Delete" onclick="tcDel('${m.id}')">🗑</button>`:''}</div></div></div>`; }).join('');
+      <div class="tc-time">${tcTime(m.created_at)}${mine||(isAdmin&&!pkOn())?` <button class="tc-del" title="Delete" onclick="tcDel('${m.id}')">🗑</button>`:''}</div></div></div>`; }).join('');
   el.innerHTML=`<div class="tc-hd"><div><b>💬 Office team chat</b><div class="tc-sub">Office Admin, Fitting &amp; Service office · <span id="tc-onn">${U.filter(u=>tcOnline(u.id)).length}</span> on now</div></div>
-      ${isAdmin&&!previewing?`<button class="tc-ic" title="Chat names" onclick="tcNames()">⚙</button>`:''}<button class="tc-ic" title="Close" onclick="tcToggle(false)">✕</button></div>
+      ${isAdmin&&!previewing&&!pkOn()?`<button class="tc-ic" title="Chat names" onclick="tcNames()">⚙</button>`:''}<button class="tc-ic" title="Close" onclick="tcToggle(false)">✕</button></div>
     <div class="tc-who" id="tc-who">${tcWhoHtml(U)}</div>
     <div class="tc-list" id="tc-list">${list||'<div class="tc-empty">No messages yet — say hello 👋<br><small>Only the office logins see this chat.</small></div>'}<div class="tc-seen" id="tc-seen"></div></div>
     ${tcRef?`<div class="tc-pend">${tcRef.kind==='order'?'🧾':'📋'} <b>${esc(tcRef.label)}</b>${tcRef.sub?' · '+esc(tcRef.sub):''}<button onclick="tcRef=null;tcPaint()">✕</button></div>`:''}
@@ -14786,7 +14835,7 @@ function tcOpenRef(kind,id){
   if(realMe.role==='prod_fit'||(realMe.role!=='prod_oa'&&typeof fitOn!=='undefined'&&fitOn&&typeof fitOpenJob==='function')) return fitOpenJob(id);
   oaOpenOrder(id); }
 // ⚙ Chat names — how each office login shows in the chat (Sean / Kenny only)
-function tcNames(){ if(!isAdmin||previewing) return; const U=tcUsers(), RL={admin:'Office (full access)',prod_oa:'Office Administration',prod_fit:'Fitting manager',service_office:'Service office'};
+function tcNames(){ if(!isAdmin||previewing||pkOn()) return; const U=tcUsers(), RL={admin:'Office (full access)',prod_oa:'Office Administration',prod_fit:'Fitting manager',service_office:'Service office'};
   openModal(`<h2>💬 Chat names</h2><p class="s-sub" style="margin-top:-4px">How each office login shows in the Office team chat. Only these logins can use it — service men, teams, the yard, PVC and tablets never see it.</p>
   <table class="tc-nt"><tr><th></th><th>Login</th><th>Shows in the chat as</th><th>Colour</th><th>In the chat</th></tr>
   ${U.map(u=>`<tr data-u="${u.id}"><td>${tcAv(u,30)}</td><td class="s-sub">${esc((tcProfs.find(p=>p.id===u.id)||prof(u.id)).full_name||'')}<br><small>${RL[u.role]||''}</small></td>
