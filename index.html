@@ -2783,7 +2783,7 @@ function notesBadge(j){ const {notes,photos}=manNotes(j); if(!notes&&!photos&&!j
   return `<div class="note-badges" title="Notes on this job from the office and the service man — open it to read">${notes?`<span class="nb">💬 ${notes} note${notes===1?'':'s'}</span>`:''}${photos?`<span class="nb">📷 ${photos} photo${photos===1?'':'s'}</span>`:''}${j.marked_path?'<span class="nb">✏️ Marked up</span>':''}</div>`; }
 function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
 // ── Auto-update: phones pick up a new version as soon as it's on GitHub ──
-const APP_BUILD='2026-12-17-1300';   // bump on every release (YYYY-MM-DD-HHMM)
+const APP_BUILD='2026-12-17-1400';   // bump on every release (YYYY-MM-DD-HHMM)
 let updating=false;
 async function checkForUpdate(){
   if(updating || !navigator.onLine) return;
@@ -9929,7 +9929,7 @@ function fitRender(){   // 24 parts, folded in the tidy-up (Stage 2) — each pa
   const part8=function(){ const r=part7.apply(this,arguments); try{ const v=$('view-fit'); if(fitOn&&(fitView==='after'||u93Aft())&&v&&!fitQ.trim()){
     v.querySelectorAll('table.oa-table tr.r').forEach(tr=>{ const m=fyRowM(tr), td=tr.lastElementChild; if(!m||!td||td.querySelector('.u86b')) return; const oid=m[1], n=u86Sheets(oid).reduce((a,s)=>a+s.n,0);
       td.querySelectorAll('button[onclick^="fitReport"]').forEach(b=>{ const nx=b.nextSibling; b.remove(); if(nx&&nx.nodeName==='BR') nx.remove(); });
-      td.insertAdjacentHTML('afterbegin',`<div class="u86b"><button class="btn-outline ft-sm" onclick="u86Open('${oid}')">📄 Job sheet${n?` <em>✏️ ${n}</em>`:''}</button><button class="btn-outline ft-sm" onclick="u86Report('${oid}')">🖨 Print report</button></div>`); }); } }catch(e){ console.warn(e); } return r; };
+      td.insertAdjacentHTML('afterbegin',`<div class="u86b"><button class="btn-outline ft-sm" onclick="u86Open('${oid}')">📄 Job sheet${n?` <em>✏️ ${n}</em>`:''}</button><button class="btn-outline ft-sm" onmouseenter="u156Warm('${oid}')" onclick="u86Report('${oid}')">🖨 Print report</button></div>`); }); } }catch(e){ console.warn(e); } return r; };
   const part9=function(){ const r=part8.apply(this,arguments); try{ const v=$('view-fit'); if(!fitOn||!v) return r;
     if((fitView==='after'||u93Aft())&&!fitQ.trim()) v.querySelectorAll('table.oa-table tr.r').forEach(tr=>{ const m=fyRowM(tr); if(!m) return; const oid=m[1];
         tr.querySelectorAll('button').forEach(bt=>{ if(/Re-book team/.test(bt.textContent)) bt.setAttribute('onclick',`event.stopPropagation();u87Start('${oid}')`); });
@@ -9960,7 +9960,7 @@ function fitRender(){   // 24 parts, folded in the tidy-up (Stage 2) — each pa
   }catch(e){ console.warn(e); } return r; };
   const part13=function(){ const r=part12.apply(this,arguments); try{ u95Dom($('view-fit')); }catch(e){} return r; };
   const part14=function(){ try{ u97Keep(); }catch(e){} let r; try{ r=part13.apply(this,arguments); } finally { try{ u97Put(); }catch(e){} }
-  try{ const v=$('view-fit'), tb=v&&v.querySelector('.ta-pdf .js-tabs'); if(tb&&!tb.querySelector('.u97open')&&fxTaSel){ const s=oaScans[fxTaSel]; tb.insertAdjacentHTML('beforeend',`${u150Can()?`<button class="u150eb" onclick="u150Open('${fxTaSel}')" title="Add, hide, turn or move pages — opens in a new tab">✎ Edit PDF</button>`:''}<button class="u97open" ${s&&s.url?'':'disabled'} onclick="u97Open('${fxTaSel}')" title="Open the order full size in a new tab — zoom, print or save there">↗ Open PDF</button>`); } }catch(e){} return r; };
+  try{ const v=$('view-fit'), tb=v&&v.querySelector('.ta-pdf .js-tabs'); if(tb&&!tb.querySelector('.u97open')&&fxTaSel){ const s=oaScans[fxTaSel]; tb.insertAdjacentHTML('beforeend',`${u150Can()?`<button class="u150eb" onclick="u150Open('${fxTaSel}')" title="Add, hide, turn or move pages">✎ Edit PDF</button>`:''}<button class="u97open" ${s&&s.url?'':'disabled'} onclick="u97Open('${fxTaSel}')" title="Open the order full size in a new tab — zoom, print or save there">↗ Open PDF</button>`); } }catch(e){} return r; };
   const part15=function(){ const r=part14.apply(this,arguments); try{ if(u99Dept()) $('view-fit').querySelectorAll('button.f8pb').forEach(b=>{ const m=(b.getAttribute('onclick')||'').match(/f8Prod\('([^']+)','([^']+)',0\)/); if(!m) return; const l=fxLine(m[1],m[2]); if(!l) return;
     b.outerHTML=l.made||l.ready?`<span class="f8pb on u99" title="${esc('⚙ In production · '+(l.madeBy||'')+' '+(l.madeAt?oaDT(l.madeAt):''))}">⚙ In production</span>`
       :l.saw?`<span class="f8pb u99 sent" title="Sent ${esc(l.sawAt?oaDT(l.sawAt):'')} — goes ⚙ In production when the tablet taps it">📤 Sent · waiting for the tablet</span>`
@@ -10014,7 +10014,7 @@ const FIT_ORDER={new:0,unf:1,snag:2,ready:3,mfg:4,booked:5,sd:6,fitted:7};
 
 // ── one job (fitting manager) ──
 function fitOpenJob(oid){   // 3 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=function(oid){ fitJobId=oid; fitView='job'; fitRender(); window.scrollTo(0,0); };
+  const part0=function(oid){ fitJobId=oid; fitView='job'; fitRender(); window.scrollTo(0,0); setTimeout(()=>u156Warm(oid),1200); };   // Update 156: the report is got ready in the background
   const part1=function(oid){ if(u83Dept()) return fxJS(oid); return part0.apply(this,arguments); };
   const part2=function(oid){ const k=u85K(); if(k==='yard') return fxJS(oid); if(k==='team'){ fitPhOpen(oid); return; } return part1.apply(this,arguments); };
   return part2.apply(this,arguments);
@@ -10432,9 +10432,8 @@ function fitReport(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
    ${j.chat.some(m=>(m.photos||[]).length)?`<h2>Photos</h2>${j.chat.flatMap(m=>m.photos||[]).map(p=>`<img class="photo" src="${p}">`).join('')}`:''}
    ${fitConvHtml(j)}`); };   // replaced the original
   const part1=function(oid){ const j=fitFJ(oid);
-  if(j&&j.qc&&qcHasSheet(j)&&!qcImg[qcImgKey(oid)]&&!qcCapturing){ const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to see the report'); return; }
-    w.document.write('<p style="font-family:Arial;padding:20px">⏳ Getting the report ready — drawing the job sheet with the team\'s highlights…</p>');
-    qcEnsure(oid).then(()=>{ const keep=window.open; window.open=()=>w; try{ w.document.open(); fitReport(oid); }finally{ window.open=keep; } }); return; }
+  if(j&&j.qc&&qcHasSheet(j)&&!qcImg[qcImgKey(oid)]&&!qcCapturing){ toast('⏳ Getting the report ready — drawing the job sheet with the team\'s highlights…',4000);   // Update 156: no waiting tab (Update 155 prints inside SashDash)
+    qcEnsure(oid).then(()=>fitReport(oid)); return; }
   if(!j||!j.qc) return part0.apply(this,arguments);
   const keep=fyPrint; fyPrint=function(div,title,sub,body){ let b=body; const qh=qcReportHtml(oid), sg=qcSignBlock(j);
       b=b.replace(/<h2>Customer sign-off<\/h2><div class="box">[\s\S]*?<\/div>/,'');
@@ -12011,7 +12010,8 @@ function u86Src(oid,k){   // 3 parts, folded in the tidy-up (Stage 2) — each p
 }
 // draws the sheet (page 1 — the page the team marks on the phone) with every mark on top, at a good print size
 // u86Canvas: replaced in a later update — the earlier version could never run and was removed in the tidy-up (Stage 2)
-async function u86Canvas(oid,k,W){ W=W||1100; const s=await u86Src(oid,k); const c=document.createElement('canvas'), x=c.getContext('2d'); let r1=1;
+async function u86Canvas(oid,k,W){ W=W||1100; const ck=u156Key(oid,k,W); if(u156Cv[ck]) return u156Cv[ck];   // Update 156: a sheet drawn once is kept
+  const s=await u86Src(oid,k); const c=document.createElement('canvas'), x=c.getContext('2d'); let r1=1;
   if(s&&(/pdf/.test(s.type||'')||!/image/.test(s.type||''))){ if(!window.pdfjsLib) return {c:null,why:'The PDF viewer didn\'t load — check the internet'};
     try{ const doc=await pdfjsLib.getDocument(s.url).promise, pages=[]; for(let p=1;p<=doc.numPages;p++){ const pg=await doc.getPage(p), v0=pg.getViewport({scale:1}), vp=pg.getViewport({scale:W/v0.width}), pc=document.createElement('canvas'); pc.width=Math.round(vp.width); pc.height=Math.round(vp.height); await pg.render({canvasContext:pc.getContext('2d'),viewport:vp}).promise; pages.push(pc); }
       c.width=W; c.height=pages.reduce((a,p)=>a+p.height,0); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); let y=0; pages.forEach(p=>{ x.drawImage(p,0,y); y+=p.height; }); r1=pages[0].height/c.height; c._pages=pages.map(p=>p.height); }
@@ -12021,11 +12021,11 @@ async function u86Canvas(oid,k,W){ W=W||1100; const s=await u86Src(oid,k); const
   else return {c:null,why:'This sheet isn\'t on SashDash'};
   const j=fitFJ(oid), L=(j.marks||{})[k]||[], old=!(j.mkv&&j.mkv[k]), sc=c.width/360;
   L.forEach(m=>{ x.beginPath(); x.lineCap='round'; x.lineJoin='round'; x.strokeStyle=m.col; x.globalAlpha=m.tool==='hl'?.35:1; x.lineWidth=(m.tool==='hl'?16:3)*sc; (m.pts||[]).forEach((p,i)=>{ const yy=(old?p[1]*r1:p[1])*c.height; i?x.lineTo(p[0]*c.width,yy):x.moveTo(p[0]*c.width,yy); }); x.stroke(); });
-  x.globalAlpha=1; return {c}; }
+  x.globalAlpha=1; u156Cv[ck]={c}; return {c}; }
 
 // ── 📄 the viewer ──
 let u86V={oid:null,k:null};
-function u86Open(oid,k){ const S=u86Sheets(oid), o=oaFind(oid); if(!o) return; if(!k) k=(S[0]||{}).k; u86V={oid,k}; const j=fitFJ(oid), b=fitBk(oid);
+function u86Open(oid,k){ const S=u86Sheets(oid), o=oaFind(oid); if(!o) return; setTimeout(()=>u156Warm(oid),600); if(!k) k=(S[0]||{}).k; u86V={oid,k}; const j=fitFJ(oid), b=fitBk(oid);
   const res={done:'✅ All done',unf:'⟲ Unfinished',snag:'⚠ Snag'}[j.outcome]||'';
   openModal(`<h2>📄 Job sheet — ${esc(oaTitle(o))}</h2>
    <div class="u86sub">${b?'👷 Team '+b.team+' · '+fxDates(b).map(fitDL).join(', '):''}${res?' · '+res:''}${j.out&&j.out.text?' — “'+esc(j.out.text)+'”':''}${j.sig?(j.sig.name?' · ✍️ Signed by '+esc(j.sig.name):' · ⚠️ Not signed'):''}</div>
@@ -12038,8 +12038,8 @@ function u86Open(oid,k){ const S=u86Sheets(oid), o=oaFind(oid); if(!o) return; i
 
 // ── 🖨 Print report: the fitting report + every marked sheet drawn with its mark-ups ──
 function u86Report(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each part runs the one before it
-  const part0=async function(oid){ const o=oaFind(oid); if(!o) return; const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print'); return; }
-  w.document.write('<p style="font-family:Arial;padding:20px;font-size:16px">⏳ Getting the report ready…</p>');
+  const part0=async function(oid){ const o=oaFind(oid); if(!o) return; toast('⏳ Getting the report ready…',4000);   // Update 157: printed inside SashDash, not in a new tab
+  const w={document:{_h:'',open(){ this._h=''; },write(h){ this._h+=h; },close(){ u155PrintHtml(this._h); }},close(){}};
   let cap=null; const keep=fyPrint; fyPrint=function(div,title,sub,body){ cap={div,title,sub,body}; };
   try{ fitReport(oid); }finally{ fyPrint=keep; } if(!cap){ w.close(); return; }
   let body=cap.body, conv=''; const ci=body.indexOf('<h2>Conversation</h2>'); if(ci>=0){ conv=body.slice(ci+'<h2>Conversation</h2>'.length); body=body.slice(0,ci); }
@@ -12049,7 +12049,8 @@ function u86Report(oid){   // 2 parts, folded in the tidy-up (Stage 2) — each 
   let photos=''; { const pi=body.indexOf('<h2>Photos</h2>'); if(pi>=0){ photos=body.slice(pi); body=body.slice(0,pi); } }   // photos go after the job sheets
   const wf=body.indexOf('<h2>What was fitted</h2>'), te=wf>=0?body.indexOf('</table>',wf):-1; if(te>=0) body=body.slice(0,te+8)+reps+body.slice(te+8); else { const kvEnd=body.indexOf('</div>',body.indexOf('<div class="kv">'))+6; body=body.slice(0,kvEnd)+reps+body.slice(kvEnd); }
   const S=u86Sheets(oid).filter(s=>s.n>0), parts=[];
-  for(const s of S){ const r=await u90Timeout(u86Canvas(oid,s.k,1000),20000);
+  const RS=await Promise.all(S.map(s=>u90Timeout(u86Canvas(oid,s.k,1000),20000)));   // Update 156: every sheet at the same time
+  for(const [si,s] of S.entries()){ const r=RS[si];
     if(!r.c){ parts.push(`<div class="sh"><h3>📄 ${esc(s.name)}</h3><div class="box">⚠ ${esc(r.why)}</div></div>`); continue; }
     const H=r.c._pages||[r.c.height]; let y=0; H.forEach((h,i)=>{ const pc=document.createElement('canvas'); pc.width=r.c.width; pc.height=Math.round(h); pc.getContext('2d').drawImage(r.c,0,y,r.c.width,h,0,0,r.c.width,h); y+=h;
       parts.push(`<div class="sh"><h3>📄 ${esc(s.name)}${H.length>1?` — page ${i+1} of ${H.length}`:''} · ✏️ marked up by the team</h3><img src="${pc.toDataURL('image/jpeg',.82)}"></div>`); }); }
@@ -12069,8 +12070,7 @@ async function lbBlob(){ const src=document.getElementById('lbi').src; return aw
 async function lbSave(){ try{ const bl=await lbBlob(), a=document.createElement('a'), ext=/png/.test(bl.type)?'png':'jpg'; a.href=URL.createObjectURL(bl); a.download=document.title.replace(/[\\/:*?"<>|]+/g,'-')+' - photo '+document.getElementById('lb').dataset.n+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ document.getElementById('lbm').textContent='Right-click the photo → Save image as…'; } }
 async function lbCopy(){ const m=document.getElementById('lbm'); try{ const im=document.getElementById('lbi'), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); const bl=await new Promise(r=>c.toBlob(r,'image/png')); await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]); m.textContent='✔ Copied — paste it into an email or WhatsApp'; }catch(e){ m.textContent='Right-click the photo → Copy image'; } }
 <\/script><script>window.onload=()=>setTimeout(()=>print(),300)<\/script>`); w.document.close(); };   // replaced the original
-  const part1=async function(oid){ const j=fitFJ(oid); if(qcHasSheet(j)&&!qcImg[qcImgKey(oid)]){ const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print'); return; }
-    w.document.write('<p style="font-family:Arial;padding:20px">⏳ Getting the report ready…</p>'); await qcEnsure(oid); const keep=window.open; window.open=()=>w; try{ qcCapturing=true; return await part0.apply(this,arguments); }finally{ window.open=keep; qcCapturing=false; } }
+  const part1=async function(oid){ const j=fitFJ(oid); if(qcHasSheet(j)&&!qcImg[qcImgKey(oid)]){ toast('⏳ Getting the report ready…',4000); await u156Warm(oid); }
   qcCapturing=true; try{ return await part0.apply(this,arguments); }finally{ qcCapturing=false; } };
   return part1.apply(this,arguments);
 }
@@ -12862,7 +12862,7 @@ function qcImgKey(oid){ const q=fitFJ(oid).qc; return oid+'|'+(q?q.at:'')+'|'+(q
 async function qcEnsure(oid){ const j=fitFJ(oid); if(!qcHasSheet(j)) return; const k=qcImgKey(oid); if(qcImg[k]) return;   // Update 142: one picture per highlighted page, per flag
   try{ const src=await qcSrc(oid,{blob:j.qc.sheetBlob||null}); if(!src) throw new Error('The job sheet isn\'t on SashDash');
     const d=await qcDoc(src,j.qc.pages||8); if(!d) throw new Error('The job sheet is empty');   // checks before Update 142 were marked on the first 8 pages
-    const W=1000, hs=d.pdf?d.pg.map(p=>{ const v=p.getViewport({scale:1}); return W*v.height/v.width; }):[W*d.im.naturalHeight/d.im.naturalWidth];
+    const W=1600, hs=d.pdf?d.pg.map(p=>{ const v=p.getViewport({scale:1}); return W*v.height/v.width; }):[W*d.im.naturalHeight/d.im.naturalWidth];
     const H=hs.reduce((a,h)=>a+h,0), top=[]; hs.reduce((a,h,i)=>{ top[i]=a; return a+h; },0);
     const pgOf=y=>{ const px=y*H; for(let i=hs.length-1;i>=0;i--) if(px>=top[i]) return i; return 0; };
     const by={}; j.qc.marks.forEach(m=>{ new Set((m.pts||[]).map(p=>pgOf(p[1]))).forEach(i=>{ const f=by[m.li]=by[m.li]||{}; (f[i]=f[i]||[]).push(m); }); });
@@ -12886,7 +12886,7 @@ function qcReportHtml(oid){ const j=fitFJ(oid), q=j.qc; if(!q) return ''; const 
   const oph=others.length?`<h2>📷 Other photos from the check</h2>${others.map(l=>`<div style="font-size:12px;margin:4px 0">${L.indexOf(l)+1}. ${esc(l.t)}</div>${l.photos.map(p=>`<img class="photo" src="${p}">`).join('')}`).join('')}`:'';
   // Update 142: the checklist (heading, summary and table) is never split across two pages; tighter rows; very long lists get smaller text
   const css=`<style>.qcg{break-inside:avoid;page-break-inside:avoid}.qcg table td,.qcg table th{padding:3px 6px;font-size:12px}.qcg.s table td,.qcg.s table th{padding:1px 5px;font-size:10px}
-   .qcfl{break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}.qcpg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}.qcpg figure{margin:0;min-width:0;position:relative;border:1px solid #94a3b8;break-inside:avoid;page-break-inside:avoid}.qcpg figure img{width:100%;display:block}.qcpg figure span{position:absolute;top:0;right:0;background:#0f172a;color:#fff;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:0 0 0 5px}</style>`;
+   .qcfl{break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}.qcpg{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 6px}.qcpg figure{margin:0;min-width:0;position:relative;border:1px solid #94a3b8;break-inside:avoid;page-break-inside:avoid}.qcpg figure img{width:100%;max-height:205mm;object-fit:contain;display:block}.qcpg figure span{position:absolute;top:0;right:0;background:#0f172a;color:#fff;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:0 0 0 5px}</style>`;
   return `${css}<div class="qcg${L.length>36?' s':''}"><h2>✅ Quality control</h2><div style="font-size:12.5px;margin:0 0 6px"><b style="color:#166534">${req.filter(l=>l.ans).length} of ${req.length} required answered</b> · ${bad.length?`<b style="color:#9a3412">⚑ ${bad.length} to check</b>`:'<b style="color:#166534">nothing flagged</b>'} · checked by ${esc(q.by||'')} · ${oaDT(q.at)}</div>${grid}</div>${flags}${oph}
    ${q.comments?`<h2>Comments</h2><div class="box">${esc(q.comments)}</div>`:''}<!--QC-SIGN-->`; }
 function qcSignBlock(j){ const s=j.sig, f=j.qc&&j.qc.fsig; if(!s&&!f) return '';
@@ -13165,7 +13165,8 @@ function u149Fill(){ let n=0; (oaOrders||[]).forEach(o=>{ const P=u149Nos(o.id);
 // Hidden pages use Update 102's 🔒 private pages: the office and the fitting manager get every page (p:<order>), everyone else the copy without them (s:<order>).
 let u150=null;
 function u150Can(){ return !!(realMe&&['admin','prod_fit','prod_oa'].includes(realMe.role))&&!previewing&&!(typeof prodAs!=='undefined'&&prodAs)&&!(typeof u98Ro==='function'&&u98Ro()); }
-function u150Open(oid){ const w=window.open(location.href.split('#')[0]+'#editpdf='+encodeURIComponent(oid),'_blank'); if(!w) toast('Allow pop-ups to open ✎ Edit PDF in a new tab'); }
+function u150Open(oid){ if(!u150Can()) return; u150Back=fitView==='editpdf'?'toalloc':fitView; u150Start(oid); window.scrollTo(0,0); }   // Update 157: opens in this tab, full screen over SashDash (a second tab closed straight away on Sean's PC)
+let u150Back='toalloc';
 async function u150Start(oid){ const o=oaFind(oid); if(!o){ toast('That job isn\'t on SashDash any more'); return; }
   u150={oid,docs:[],pages:[],orig:'[]',sel:0,thumbs:{},big:{},undo:[],busy:false,loading:true,menu:false,ib:[],zoom:1,gen:0}; fxTaSel=oid; fitQ='';
   try{ document.title='✎ Edit PDF — '+oaTitle(o); }catch(e){}
@@ -13286,7 +13287,8 @@ async function u150Save(){ const U=u150; if(!U||U.busy) return; const oid=U.oid,
 async function u150Fresh(oid){ try{ const r=await sb.from('prod_files').select('*').eq('oid',oid); if(r.error) return;
     Object.keys(prodIdx).forEach(k=>{ if(prodIdx[k]&&prodIdx[k].oid===oid&&/^[sp]:/.test(k)) delete prodIdx[k]; }); (r.data||[]).forEach(x=>prodIdx[x.key]=x);
     delete prodGot['s:'+oid]; delete oaScans[oid]; try{ delete u105Cut[oid]; }catch(e){} await prodPull(oid); await prodDownScan(oid); if(fitOn) fitRender(); }catch(e){ console.warn(e); } }
-function u150Close(){ if(u150Dirty()&&!confirm('The PDF has changes that aren\'t saved. Close without saving?')) return; u150=null; try{ window.close(); }catch(e){} setTimeout(()=>{ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} fitGo('toalloc'); },150); }
+function u150Close(){ if(u150Dirty()&&!confirm('The PDF has changes that aren\'t saved. Close without saving?')) return; const oid=u150&&u150.oid; u150=null; document.title='SashDash';   // Update 157: back to the page it was opened from
+  try{ if(/^#editpdf=/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }catch(e){} if(oid) fxTaSel=oid; fitGo(u150Back||'toalloc'); window.scrollTo(0,0); }
 window.addEventListener('beforeunload',e=>{ if(u150Dirty()){ e.preventDefault(); e.returnValue=''; } });
 // a tab opened with #editpdf=<order> goes straight to ✎ Edit PDF once SashDash has loaded
 (function(){ const m=/^#editpdf=(.+)$/.exec(location.hash||''); if(!m) return; const oid=decodeURIComponent(m[1]); let n=0;
@@ -13346,7 +13348,7 @@ function u155Day(oid,day){ try{ closeModal(); }catch(e){} oaPg='diary'; fitDay=d
     let e=els[0]; if(e){ e=e.closest('.u121job')||e; e.classList.add('u154hl'); e.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>e.classList.remove('u154hl'),6000); } };
   setTimeout(lit,80); setTimeout(lit,450); setTimeout(lit,1200); }
 // 🖨 print inside SashDash (a hidden frame) — a print box in another tab froze SashDash until it was closed
-function u155PrintHtml(h){ h=String(h||'').replace(/<script>\s*setTimeout\(\(\)=>print\(\),\d+\)\s*<\/script>/g,'');
+function u155PrintHtml(h){ h=String(h||'').replace(/<script>\s*(window\.onload=\(\)=>)?setTimeout\(\(\)=>print\(\),\d+\)\s*<\/script>/g,'');   // Update 157: also the report's onload print
   document.querySelectorAll('iframe.u155pf').forEach(x=>x.remove());
   const f=document.createElement('iframe'); f.className='u155pf'; f.setAttribute('aria-hidden','true'); f.title='print'; f.style.cssText='position:fixed;left:-12000px;top:0;width:900px;height:1200px;border:0';
   document.body.appendChild(f); const w=f.contentWindow, d=w.document; d.open(); d.write(h); d.close();
@@ -13387,6 +13389,13 @@ async function u155File(itId,oid){ const it=(u121Ib||[]).find(x=>x.id===itId), o
   if(!o.stamps.factory){ o.stamps.account=o.stamps.account||{at:now,by:who}; o.stamps.factory={at:now,by:who}; fxLog(o.id,'📎',who,'Sent to the fitting manager by its scan'); }
   u121Ib=u121Ib.filter(x=>x.id!==itId); if(fxTaSel==='ib:'+itId) fxTaSel=o.id; fitSave(); oaSave(); closeModal(); try{ await u145FiledLoad(); }catch(e){}
   if(fitOn) fitRender(); else if(oaOn) oaRender(); toast('📎 Scan filed on '+oaTitle(o),6000); }
+// ════════ Update 156 — 🖨 the report: drawn sheets are kept, and got ready in the background ════════
+const u156Cv={}, u156W={};
+function u156Key(oid,k,W){ const j=fitFJ(oid), m=(j.marks||{})[k]||[]; return [oid,k,W,m.length,JSON.stringify(m).length,(j.mkv&&j.mkv[k])||''].join('|'); }
+function u156Warm(oid){ try{ const j=fitFJ(oid); if(!j) return Promise.resolve(); const S=u86Sheets(oid).filter(s=>s.n>0), key=qcImgKey(oid)+'#'+S.map(s=>u156Key(oid,s.k,1000)).join(',');
+    if(u156W[oid]&&u156W[oid].key===key) return u156W[oid].p;
+    const p=Promise.all([qcHasSheet(j)?qcEnsure(oid):null,...S.map(s=>u90Timeout(u86Canvas(oid,s.k,1000),20000))]).catch(e=>console.warn(e));
+    u156W[oid]={key,p}; return p; }catch(e){ console.warn(e); return Promise.resolve(); } }
 function u121Mfg(){ return !!(fitData&&fitData.cfg&&fitData.cfg.mfg); }
 function u121Cfg(){ if(!fitData.cfg||typeof fitData.cfg!=='object') fitData.cfg={mfg:false}; return fitData.cfg; }
 function u121Admin(){ return !!(realMe&&realMe.role==='admin'&&!previewing&&!prodAs); }
